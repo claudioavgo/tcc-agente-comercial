@@ -1,0 +1,13 @@
+{
+  "gerado_em": "2026-10-28T18:22:36+00:00",
+  "git_commit": "f3432b7",
+  "prompt": "prompts/juiz.md",
+  "prompt_sha256": "a7df56b959b262595672e9edbb4538ce75eb50090b75fcb981e76526b04626b8",
+  "parametros": {
+    "modelo": "google/gemini-4-argon",
+    "temperatura": 0,
+    "semente": 20261028,
+    "max_tokens": 16000,
+    "tentativas_json": 3
+  }
+}
