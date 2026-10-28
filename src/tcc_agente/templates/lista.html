@@ -2,18 +2,13 @@
 {% block title %}Avaliador {{ avaliador }}{% endblock %}
 {% block body %}
 <header class="top">
-  <h1>Avaliador {{ avaliador }}{% if conjunto %} · conjunto {{ conjunto }}{% endif %}</h1>
+  <h1>Avaliador {{ avaliador }}</h1>
   <span class="muted" id="progresso">{{ progresso.feitas }} de {{ progresso.total }} julgadas</span>
   <div class="bar"><span style="width: {{ (100 * progresso.feitas / progresso.total) if progresso.total else 0 }}%"></span></div>
-  <span class="spacer"></span>
-  {% if avaliador == 1 %}
-    <a href="{{ url_for('rater1_index', conjunto='final') }}">final</a>
-    <a href="{{ url_for('rater1_index', conjunto='ajuste') }}">ajuste</a>
-  {% endif %}
 </header>
 <main>
   {% if not itens %}
-    <p class="muted">{% if avaliador == 2 %}Nenhuma execução sorteada ainda.{% else %}Nenhuma execução neste conjunto.{% endif %}</p>
+    <p class="muted">Nenhuma execução sorteada ainda. Rode <code>uv run tcc sortear</code>.</p>
   {% else %}
     {% set pendente = itens | rejectattr("completa") | first %}
     {% if pendente %}<p><a href="{{ url_for(endpoint, codigo=pendente.codigo) }}" id="continuar">Continuar pela próxima pendente ({{ pendente.codigo }})</a> <span class="muted">ou tecle n</span></p>{% endif %}

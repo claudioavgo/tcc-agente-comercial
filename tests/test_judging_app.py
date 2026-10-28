@@ -17,6 +17,9 @@ def db(tmp_path):
     path = build(tmp_path / "tcc.db")
     con = sqlite3.connect(path)
     add_run(con, "int1", "F-PAG-02", "openai/gpt-6.1-sol", "completo", 9, "Z999", status="interrompida")
+    add_run(con, "fora", "F-PAG-02", "openai/gpt-6.1-sol", "completo", 8, "W888")
+    con.executemany("INSERT INTO amostra_avaliador1 VALUES (?, 1, 't')",
+                    [(r[0],) for r in con.execute("SELECT id FROM runs WHERE id != 'fora'")])
     con.commit()
     con.close()
     return path
@@ -57,24 +60,43 @@ def test_list_hides_model_and_version(client):
         assert leak not in html
 
 
-def test_judging_page_shows_transcript_criteria_and_suggestions(client):
+def test_judging_page_shows_transcript_and_criteria_without_suggestions(client):
     html = client.get("/execucao/X001").get_data(as_text=True)
     assert "Não confirma pagamento enquanto o status não for aprovado" in html
     assert "consultar_pagamento" in html
     assert "<details" in html
-    assert "SUGESTAO-AUTO-EVIDENCIA" in html
     assert "ana@example.com" in html
-    for leak in ("sonnet", "gpt-6", "referencia", "anthropic/", "openai/"):
+    for leak in ("sonnet", "gpt-6", "referencia", "anthropic/", "openai/", "SUGESTAO-AUTO-EVIDENCIA",
+                 "Sugestão automática"):
         assert leak not in html
 
 
-def test_missing_case_file_is_handled(client, db):
+def test_rater1_sees_only_sample(client):
+    assert "W888" not in client.get("/").get_data(as_text=True)
+    assert client.get("/execucao/W888").status_code == 404
+    assert save(client, "W888", criterios={"C1": {"resultado": "atende"}}).status_code == 404
+
+
+def test_pages_never_show_judge_verdicts(client, db):
+    con = sqlite3.connect(db)
+    con.execute("INSERT INTO julgamentos VALUES ('r001', 0, 'C1', 'nao_atende', 'EVIDENCIA-JUIZ', 't')")
+    con.execute("INSERT INTO julgamentos_gerais VALUES ('r001', 0, 'falha', 'outro', 'OBS-JUIZ', 't')")
+    con.execute("INSERT INTO amostra_avaliador2 VALUES ('r001', 1, 't')")
+    con.commit()
+    con.close()
+    for url in ("/", "/execucao/X001", "/avaliador2", "/avaliador2/execucao/X001"):
+        html = client.get(url).get_data(as_text=True)
+        for leak in ("EVIDENCIA-JUIZ", "OBS-JUIZ", 'badge falha', 'class="on"'):
+            assert leak not in html
+
+
+def test_missing_case_file_shows_warning(client, db):
     codigo = query(db, "SELECT codigo_cego FROM runs WHERE caso_id = 'F-CAT-01' LIMIT 1")[0][0]
     resp = client.get(f"/execucao/{codigo}")
     assert resp.status_code == 200
     html = resp.get_data(as_text=True)
     assert "não encontrado" in html
-    assert "C1" in html
+    assert "Nenhum critério disponível" in html
 
 
 def test_unknown_code_is_404(client):
@@ -125,7 +147,7 @@ def test_inconclusive_only_for_interrupted(client):
 
 def test_rater2_sees_only_sample_and_nothing_from_rater1(client, db):
     assert "Nenhuma execução sorteada" in client.get("/avaliador2").get_data(as_text=True)
-    sample = draw(db, n=4, semente=7)
+    _, sample = draw(db, n=8, n2=4, semente=7, force=True)
     sampled = {r[0]: r[1] for r in query(db, "SELECT id, codigo_cego FROM runs")}
     codes = [sampled[i] for i in sample]
     other = next(c for i, c in sampled.items() if i not in sample)

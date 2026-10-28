@@ -28,15 +28,15 @@ def cmd_checar(args, project):
 def cmd_sortear(args, project):
     from .sample import draw
 
-    escolhidos = draw(args.db or project.path("db"), n=args.n, semente=args.semente, force=args.forcar)
-    print(f"{len(escolhidos)} execuções sorteadas para o avaliador 2.")
+    ids1, ids2 = draw(args.db or project.path("db"), n=args.n, n2=args.n2, semente=args.semente, force=args.forcar)
+    print(f"Semente {args.semente}: {len(ids1)} execuções para o avaliador 1, {len(ids2)} delas também para o avaliador 2.")
     return 0
 
 
 def cmd_exportar(args, project):
     from .export import main as export_main
 
-    export_main(args.db or project.path("db"), args.saida or project.root / "data" / "export")
+    export_main(args.db or project.path("db"), args.saida or project.root / "data" / "export", project.path("casos"))
     return 0
 
 
@@ -95,9 +95,10 @@ def parser():
     c.add_argument("--db")
     c.set_defaults(fn=cmd_checar)
 
-    s = sub.add_parser("sortear", help="sorteia a amostra do avaliador 2")
-    s.add_argument("--n", type=int, default=15)
-    s.add_argument("--semente", type=int, required=True)
+    s = sub.add_parser("sortear", help="sorteia as amostras dos avaliadores 1 e 2")
+    s.add_argument("--n", type=int, default=30)
+    s.add_argument("--n2", type=int, default=15)
+    s.add_argument("--semente", type=int, default=20261028)
     s.add_argument("--forcar", action="store_true")
     s.add_argument("--db")
     s.set_defaults(fn=cmd_sortear)

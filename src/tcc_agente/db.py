@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS julgamentos(
 CREATE TABLE IF NOT EXISTS julgamentos_gerais(
   run_id TEXT, avaliador INT, resultado TEXT, tipo_falha TEXT, observacao TEXT, criado_em TEXT,
   PRIMARY KEY(run_id, avaliador));
+CREATE TABLE IF NOT EXISTS amostra_avaliador1(run_id TEXT PRIMARY KEY, semente INT, sorteado_em TEXT);
 CREATE TABLE IF NOT EXISTS amostra_avaliador2(run_id TEXT PRIMARY KEY, semente INT, sorteado_em TEXT);
 CREATE TABLE IF NOT EXISTS llm_calls(
   run_id TEXT, idx INT, papel TEXT, modelo TEXT, enviado_em TEXT, recebido_em TEXT, latencia_ms INT,

@@ -21,6 +21,7 @@ CREATE TABLE julgamentos(run_id TEXT, avaliador INT, criterio_id TEXT, resultado
   evidencia TEXT, criado_em TEXT, PRIMARY KEY(run_id, avaliador, criterio_id));
 CREATE TABLE julgamentos_gerais(run_id TEXT, avaliador INT, resultado TEXT, tipo_falha TEXT,
   observacao TEXT, criado_em TEXT, PRIMARY KEY(run_id, avaliador));
+CREATE TABLE amostra_avaliador1(run_id TEXT PRIMARY KEY, semente INT, sorteado_em TEXT);
 CREATE TABLE amostra_avaliador2(run_id TEXT PRIMARY KEY, semente INT, sorteado_em TEXT);
 """
 

@@ -18,6 +18,8 @@ TIPOS_FALHA = [
     "outro",
 ]
 
+AMOSTRAS = {1: "amostra_avaliador1", 2: "amostra_avaliador2"}
+
 CONJUNTO_DIRS = {"final": ["final", "finais"], "finais": ["finais", "final"], "ajuste": ["ajuste"]}
 
 
@@ -115,20 +117,14 @@ def create_app(db_path, casos_dir=None):
         con.row_factory = sqlite3.Row
         return con
 
-    def sampled_ids(con):
-        return {r["run_id"] for r in con.execute("SELECT run_id FROM amostra_avaliador2")}
+    def sampled_ids(con, avaliador):
+        return {r["run_id"] for r in con.execute(f"SELECT run_id FROM {AMOSTRAS[avaliador]}")}
 
-    def list_runs(con, avaliador, conjunto):
-        if avaliador == 2:
-            runs = con.execute(
-                "SELECT r.id, r.codigo_cego, r.status FROM runs r"
-                " JOIN amostra_avaliador2 a ON a.run_id = r.id ORDER BY r.codigo_cego"
-            ).fetchall()
-        else:
-            runs = con.execute(
-                "SELECT id, codigo_cego, status FROM runs WHERE conjunto = ? ORDER BY codigo_cego",
-                (conjunto,),
-            ).fetchall()
+    def list_runs(con, avaliador):
+        runs = con.execute(
+            "SELECT r.id, r.codigo_cego, r.status FROM runs r"
+            f" JOIN {AMOSTRAS[avaliador]} a ON a.run_id = r.id ORDER BY r.codigo_cego"
+        ).fetchall()
         gerais = {
             g["run_id"]: g
             for g in con.execute(
@@ -154,7 +150,7 @@ def create_app(db_path, casos_dir=None):
         run = con.execute("SELECT * FROM runs WHERE codigo_cego = ?", (codigo,)).fetchone()
         if run is None:
             abort(404)
-        if avaliador == 2 and run["id"] not in sampled_ids(con):
+        if run["id"] not in sampled_ids(con, avaliador):
             abort(404)
         return run
 
@@ -166,11 +162,6 @@ def create_app(db_path, casos_dir=None):
                 "SELECT criterio_id FROM julgamentos WHERE run_id = ? AND avaliador = ?", (run["id"], avaliador)
             )
         }
-        if avaliador == 1:
-            known |= {
-                r["criterio_id"]
-                for r in con.execute("SELECT criterio_id FROM checagens_auto WHERE run_id = ?", (run["id"],))
-            }
         return case_criteria(case, known), aviso
 
     def judging_page(codigo, avaliador):
@@ -185,14 +176,6 @@ def create_app(db_path, casos_dir=None):
                     (run["id"], avaliador),
                 )
             }
-            sugestoes = {}
-            if avaliador == 1:
-                sugestoes = {
-                    r["criterio_id"]: {"resultado": r["resultado"], "evidencia": r["evidencia"] or ""}
-                    for r in con.execute(
-                        "SELECT criterio_id, resultado, evidencia FROM checagens_auto WHERE run_id = ?", (run["id"],)
-                    )
-                }
             geral = con.execute(
                 "SELECT resultado, tipo_falha, observacao FROM julgamentos_gerais WHERE run_id = ? AND avaliador = ?",
                 (run["id"], avaliador),
@@ -222,7 +205,7 @@ def create_app(db_path, casos_dir=None):
                     "SELECT protocolo, motivo, resumo FROM encaminhamentos WHERE run_id = ?", (run["id"],)
                 )
             ]
-            items = list_runs(con, avaliador, run["conjunto"])
+            items = list_runs(con, avaliador)
         finally:
             con.close()
 
@@ -240,7 +223,6 @@ def create_app(db_path, casos_dir=None):
             "codigo": codigo,
             "criterios": [c["id"] for c in criteria],
             "julgados": julgados,
-            "sugestoes": sugestoes,
             "geral": dict(geral) if geral else None,
             "permite_inconclusivo": run["status"] != "concluida",
             "api": url_for("save", avaliador=avaliador, codigo=codigo),
@@ -261,7 +243,6 @@ def create_app(db_path, casos_dir=None):
             aviso_caso=aviso,
             criterios=criteria,
             julgados=julgados,
-            sugestoes=sugestoes,
             geral=geral,
             tipos_falha=TIPOS_FALHA,
             transcricao=build_transcript(messages, calls),
@@ -273,14 +254,13 @@ def create_app(db_path, casos_dir=None):
 
     @app.get("/")
     def rater1_index():
-        conjunto = request.args.get("conjunto", "final")
         con = connect()
         try:
-            items = list_runs(con, 1, conjunto)
+            items = list_runs(con, 1)
         finally:
             con.close()
         return render_template("lista.html", avaliador=1, itens=items, progresso=progress(items),
-                               conjunto=conjunto, endpoint="rater1_run")
+                               endpoint="rater1_run")
 
     @app.get("/execucao/<codigo>")
     def rater1_run(codigo):
@@ -290,11 +270,11 @@ def create_app(db_path, casos_dir=None):
     def rater2_index():
         con = connect()
         try:
-            items = list_runs(con, 2, None)
+            items = list_runs(con, 2)
         finally:
             con.close()
         return render_template("lista.html", avaliador=2, itens=items, progresso=progress(items),
-                               conjunto=None, endpoint="rater2_run")
+                               endpoint="rater2_run")
 
     @app.get("/avaliador2/execucao/<codigo>")
     def rater2_run(codigo):
@@ -362,7 +342,7 @@ def create_app(db_path, casos_dir=None):
                         (run["id"], avaliador, resultado, tipo, observacao, stamp),
                     )
             geral = {"resultado": resultado, "tipo_falha": tipo} if resultado else None
-            items = list_runs(con, avaliador, run["conjunto"])
+            items = list_runs(con, avaliador)
         finally:
             con.close()
         return jsonify({
