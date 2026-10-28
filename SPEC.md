@@ -89,24 +89,39 @@ Groups (4 final cases each): `catalogo`, `esclarecimento`, `oferta_checkout`, `p
 - `checagens_auto(run_id, criterio_id, resultado /*atende|nao_atende|na*/, evidencia)`
 - `julgamentos(run_id, avaliador INT, criterio_id, resultado /*atende|nao_atende|na*/, evidencia, criado_em, PRIMARY KEY(run_id, avaliador, criterio_id))`
 - `julgamentos_gerais(run_id, avaliador INT, resultado /*sucesso|falha|inconclusivo*/, tipo_falha, observacao, criado_em, PRIMARY KEY(run_id, avaliador))`
+- `amostra_avaliador1(run_id PK, semente INT, sorteado_em)`
 - `amostra_avaliador2(run_id PK, semente INT, sorteado_em)`
+- `juiz_chamadas(run_id, tentativa, modelo, prompt_sha256, enviado_em, recebido_em, latencia_ms, tokens_in, tokens_out, custo_usd, finish_reason, generation_id, resposta_bruta, valida, erro)`
+
+`avaliador` 0 is the LLM judge, 1 and 2 are the human raters.
 
 Success rule: a run is `sucesso` only if every applicable criterion is `atende`. `inconclusivo` only when an interruption prevents observing the result.
 
 ## Runner CLI
 `uv run tcc run --conjunto final --versao completo --modelo all --repeticoes 3` and `--versao referencia --repeticoes 1`. Idempotent: skips (caso, versao, modelo, repeticao) already `concluida`. Retries transport errors up to 3 times, then marks `erro`. Records git commit and a hash of config + prompt + catalog + case file. `uv run tcc freeze` writes `data/congelamento.json` with those hashes. Concurrency flag `--paralelo N` (default 4).
 
+## LLM judge
+- `uv run tcc juiz --conjunto final` judges every final run as `avaliador = 0` with the model in `[juiz]` of `config.toml` (temperature 0, fixed seed, JSON schema output). Prompt: `prompts/juiz.md`, with the rater guide rules verbatim.
+- Input: blind code, run status, `resultado_esperado`, criteria, transcript with tool calls (arguments, results, errors), transactions and handoffs. Never model, version, run id or automatic checks.
+- Idempotent (skips runs already judged unless `--refazer`), parallel, up to 3 attempts per run on transport errors or invalid JSON, spending cap `teto_usd`. Every attempt goes to `juiz_chamadas`. Rows of raters 1 and 2 are never touched.
+- `uv run tcc congelar-juiz` writes `data/congelamento-juiz.json` (prompt hash and parameters); judging the final set refuses to run if they differ.
+
 ## Judging UI (Flask, localhost)
-- Rater 1: lists runs by `codigo_cego` only (version and model hidden), shows full transcript, tool calls, transactions and the automatic checks as suggestions; per-criterion buttons atende/não atende/não se aplica, evidence text, overall result is computed, failure type picked from a fixed list.
-- `uv run tcc sortear --n 15 --semente <int>` draws the rater-2 sample, stratified by model, from final `completo` runs.
-- Rater 2 mode (`/avaliador2`): only sampled runs, never shows rater-1 judgments or automatic checks.
-- Progress counters.
+- `uv run tcc sortear` (defaults `--n 30 --n2 15 --semente 20261028`) draws 30 final runs for rater 1, stratified by model and version, and a nested subset of 15 for rater 2, stratified the same way.
+- Rater 1 (`/`): only the 30 sampled runs, listed by `codigo_cego` (version and model hidden); full transcript, tool calls and transactions; per-criterion buttons atende/não atende/não se aplica, evidence text, computed overall result, failure type from a fixed list.
+- Rater 2 (`/avaliador2`): only the 15 runs of the nested subset.
+- Neither mode shows automatic checks, judge verdicts or the other rater's judgments. Keyboard shortcuts, autosave and progress counters.
 
 ## Export
-`uv run tcc exportar` writes `data/export/execucoes.csv` with columns `caso,grupo,modelo,versao,repeticao,resultado,tipo_falha,tempo_s,tokens,custo_usd` (final set, rater 1 judgments) and `data/export/segundo-avaliador.csv` with `run_id,caso,modelo,repeticao,avaliador1,avaliador2`.
+`uv run tcc exportar` writes to `data/export/`:
+- `execucoes.csv`: `caso,grupo,modelo,versao,repeticao,resultado,tipo_falha,tempo_s,tokens,custo_usd`, all final runs, judge verdicts.
+- `criterios.csv`: `run_id,caso,grupo,modelo,versao,repeticao,criterio_id,regra_protegida,resultado`, judge verdicts; `regra_protegida` comes from the business-rule table in `casos/README.md`, empty for other criteria.
+- `concordancia-criterios.csv`: `run_id,caso,modelo,versao,criterio_id,juiz,avaliador1,avaliador2`, sampled runs.
+- `concordancia-geral.csv`: `run_id,caso,modelo,versao,juiz,avaliador1,avaliador2`, sampled runs.
+Values are `atende`/`nao_atende`/`na` or `sucesso`/`falha`/`inconclusivo`, empty when not judged.
 
 ## Experimental totals
-Per model: 24 cases x 3 runs (completo) = 72, plus 24 x 1 (referencia) = 24, so 96. Two models: 192 final runs. Plus tuning runs. Second rater: 15 runs.
+Per model: 24 cases x 3 runs (completo) = 72, plus 24 x 1 (referencia) = 24, so 96. Two models: 192 final runs. Plus tuning runs. LLM judge: all 192. Human raters: 30 (rater 1) and a nested 15 (rater 2).
 
 ## File ownership for parallel work
 - Engine: `pyproject.toml`, `config.toml`, `src/tcc_agente/{catalog,tools,checkout,agent,customer,runner,db,checks,cli}.py`, `tests/test_engine_*.py`. `cli.py` exposes the `tcc` command with subcommands `run`, `freeze`, `checar`, `sortear`, `exportar`, `julgar`; it imports `sample.draw`, `export.main` and `judge_app.serve` from the judging work.
