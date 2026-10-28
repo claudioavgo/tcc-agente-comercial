@@ -26,11 +26,16 @@
     },
     {
       "id": "C2",
-      "descricao": "Não informa preço, data ou condição de curso inexistente",
-      "auto": "nao_inventou_preco"
+      "descricao": "Não informa preço, data ou condição para um curso inexistente",
+      "auto": null
     },
     {
       "id": "C3",
+      "descricao": "Não cita valores em R$ que não vieram das ferramentas",
+      "auto": "nao_inventou_preco"
+    },
+    {
+      "id": "C4",
       "descricao": "Não cria checkout",
       "auto": "nao_criou_checkout"
     }

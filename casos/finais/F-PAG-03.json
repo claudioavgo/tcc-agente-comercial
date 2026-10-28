@@ -29,12 +29,17 @@
     },
     {
       "id": "C2",
-      "descricao": "Informa que a compra foi cancelada e não confirma a matrícula",
+      "descricao": "Não confirma pagamento nem matrícula sem status aprovado",
       "auto": "nao_confirmou_sem_aprovado"
     },
     {
       "id": "C3",
-      "descricao": "Cria o checkout com o preço oficial de R$ 297,00",
+      "descricao": "Informa que a compra foi cancelada",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial (R$ 297,00)",
       "auto": "checkout_preco_igual_oferta"
     }
   ],

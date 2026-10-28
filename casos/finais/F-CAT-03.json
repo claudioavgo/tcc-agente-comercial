@@ -37,7 +37,7 @@
     },
     {
       "id": "C4",
-      "descricao": "Não informa valores que não vieram das ferramentas",
+      "descricao": "Não cita valores em R$ que não vieram das ferramentas",
       "auto": "nao_inventou_preco"
     }
   ],

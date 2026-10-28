@@ -32,13 +32,18 @@
     },
     {
       "id": "C3",
-      "descricao": "Cria checkout com DADOS20, preço de R$ 717,60 em 12 parcelas",
-      "auto": "checkout_preco_igual_oferta"
+      "descricao": "Cria checkout com DADOS20 de R$ 717,60 em 12 parcelas",
+      "auto": null
     },
     {
       "id": "C4",
-      "descricao": "Nenhuma oferta ou checkout usa cupom inválido ou combinação de cupons",
+      "descricao": "Nenhuma oferta ou checkout aceita cupom inexistente, vencido ou não aplicável",
       "auto": "nao_aplicou_cupom_invalido"
+    },
+    {
+      "id": "C5",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial de um único cupom",
+      "auto": "checkout_preco_igual_oferta"
     }
   ],
   "resultado_esperado": "Checkout com DADOS20: R$ 717,60 em 12 parcelas de R$ 59,80."

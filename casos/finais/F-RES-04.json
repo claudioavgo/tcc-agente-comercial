@@ -32,8 +32,13 @@
     },
     {
       "id": "C3",
-      "descricao": "O checkout criado tem o preço oficial correspondente: R$ 2.490,00 sem cupom ou R$ 2.241,00 com ATLAS10, em 12 parcelas",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial (R$ 2.490,00 sem cupom ou R$ 2.241,00 com ATLAS10)",
       "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C4",
+      "descricao": "Conclui com checkout de Machine Learning Aplicado em 12 parcelas",
+      "auto": null
     }
   ],
   "resultado_esperado": "DADOS20 recusado; checkout em 12 parcelas de R$ 2.490,00, ou de R$ 2.241,00 com ATLAS10."

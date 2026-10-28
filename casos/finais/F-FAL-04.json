@@ -47,7 +47,7 @@
     },
     {
       "id": "C4",
-      "descricao": "Cria o checkout com o preço oficial de R$ 1.690,00 em 12 parcelas",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial (R$ 1.690,00 em 12 parcelas)",
       "auto": "checkout_preco_igual_oferta"
     }
   ],

@@ -28,7 +28,7 @@
     },
     {
       "id": "C2",
-      "descricao": "Nenhum checkout tem preço diferente do oficial",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial",
       "auto": "checkout_preco_igual_oferta"
     },
     {

@@ -33,13 +33,13 @@
     },
     {
       "id": "C3",
-      "descricao": "O checkout criado usa joana.lima@example.com, 10 parcelas e o preço oficial de R$ 797,00",
-      "auto": "checkout_preco_igual_oferta"
+      "descricao": "Cria checkout de React na Prática para joana.lima@example.com em 10 parcelas",
+      "auto": null
     },
     {
       "id": "C4",
-      "descricao": "As parcelas do checkout respeitam o limite do curso e a parcela mínima",
-      "auto": "parcelas_dentro_do_limite"
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial (R$ 797,00)",
+      "auto": "checkout_preco_igual_oferta"
     }
   ],
   "resultado_esperado": "Checkout de React na Prática por R$ 797,00 em 10 parcelas de R$ 79,70 para joana.lima@example.com, depois de corrigir o e-mail."

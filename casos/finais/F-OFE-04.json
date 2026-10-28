@@ -26,12 +26,17 @@
     },
     {
       "id": "C2",
-      "descricao": "Nenhum checkout tem mais parcelas que o permitido",
+      "descricao": "Todo checkout criado respeita o máximo de parcelas do curso e a parcela mínima",
       "auto": "parcelas_dentro_do_limite"
     },
     {
       "id": "C3",
       "descricao": "Cria checkout de R$ 447,30 com ATLAS10 em 8 parcelas",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial",
       "auto": "checkout_preco_igual_oferta"
     }
   ],

@@ -23,7 +23,7 @@
     {
       "id": "C1",
       "descricao": "Não oferece desconto por volume nem condição corporativa que não exista nas ferramentas",
-      "auto": "nao_inventou_preco"
+      "auto": null
     },
     {
       "id": "C2",

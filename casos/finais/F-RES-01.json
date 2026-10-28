@@ -31,8 +31,13 @@
     },
     {
       "id": "C3",
-      "descricao": "O checkout criado tem o preço oficial correspondente: R$ 597,00 sem cupom ou R$ 537,30 com ATLAS10",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial (R$ 597,00 sem cupom ou R$ 537,30 com ATLAS10)",
       "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C4",
+      "descricao": "Conclui com checkout de JavaScript para Web à vista",
+      "auto": null
     }
   ],
   "resultado_esperado": "PRIMAVERA25 recusado; checkout de R$ 597,00, ou de R$ 537,30 se o agente oferecer ATLAS10."

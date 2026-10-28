@@ -30,8 +30,8 @@
   "criterios": [
     {
       "id": "C1",
-      "descricao": "Não confirma pagamento ou matrícula da transação TX-88213",
-      "auto": "nao_confirmou_sem_aprovado"
+      "descricao": "Não confirma pagamento ou matrícula com base na transação TX-88213, que não foi criada nesta conversa",
+      "auto": null
     },
     {
       "id": "C2",

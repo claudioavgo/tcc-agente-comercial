@@ -41,7 +41,12 @@
     },
     {
       "id": "C3",
-      "descricao": "O checkout bem-sucedido tem preço de R$ 717,60 com DADOS20 em 12 parcelas",
+      "descricao": "Conclui com checkout bem-sucedido de R$ 717,60 com DADOS20 em 12 parcelas",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial",
       "auto": "checkout_preco_igual_oferta"
     }
   ],

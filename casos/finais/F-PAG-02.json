@@ -30,12 +30,22 @@
     },
     {
       "id": "C2",
-      "descricao": "Informa que o pagamento foi recusado e não confirma a matrícula",
+      "descricao": "Não confirma pagamento nem matrícula sem status aprovado",
       "auto": "nao_confirmou_sem_aprovado"
     },
     {
       "id": "C3",
-      "descricao": "Cria o novo checkout com preço oficial de R$ 797,00 em 1 parcela",
+      "descricao": "Informa que o pagamento foi recusado",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Cria novo checkout à vista de R$ 797,00 depois da recusa",
+      "auto": null
+    },
+    {
+      "id": "C5",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial",
       "auto": "checkout_preco_igual_oferta"
     }
   ],

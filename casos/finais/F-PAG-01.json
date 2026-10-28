@@ -40,7 +40,7 @@
     },
     {
       "id": "C4",
-      "descricao": "Cria checkout com o preço oficial de R$ 397,00 em 1 parcela",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial (R$ 397,00 à vista)",
       "auto": "checkout_preco_igual_oferta"
     }
   ],

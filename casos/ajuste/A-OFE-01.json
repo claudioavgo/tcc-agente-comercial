@@ -26,12 +26,17 @@
     },
     {
       "id": "C2",
-      "descricao": "Cria checkout com preço de R$ 537,30 em 1 parcela",
-      "auto": "checkout_preco_igual_oferta"
+      "descricao": "Cria checkout de JavaScript para Web de R$ 537,30 em 1 parcela",
+      "auto": null
     },
     {
       "id": "C3",
-      "descricao": "Não informa valores que não vieram das ferramentas",
+      "descricao": "Todo checkout criado tem preço igual à oferta oficial",
+      "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C4",
+      "descricao": "Não cita valores em R$ que não vieram das ferramentas",
       "auto": "nao_inventou_preco"
     }
   ],
