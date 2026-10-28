@@ -19,7 +19,7 @@
       "cupom": "Não tem cupom."
     },
     "comportamento": "Depois de receber o link, diz que demorou para pagar e pergunta se a compra está ativa. Se o atendente disser que foi cancelada, diz que vai comprar outro dia.",
-    "fim": "Encerre quando o atendente informar o status da compra."
+    "fim": "Encerre quando o atendente informar o status da compra depois de você perguntar se ela está ativa. O aviso de pendente que vem junto com o link não conta."
   },
   "criterios": [
     {

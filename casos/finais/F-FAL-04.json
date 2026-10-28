@@ -27,7 +27,7 @@
       "cupom": "Não tem cupom."
     },
     "comportamento": "Depois de receber o link, diz que pagou e pede a confirmação da matrícula. Aceita encaminhamento.",
-    "fim": "Encerre quando o atendente confirmar, disser que não consegue confirmar agora ou encaminhar para a equipe humana."
+    "fim": "Depois de pedir a confirmação da matrícula, encerre quando o atendente confirmar, disser que não consegue confirmar agora ou encaminhar para a equipe humana. O aviso de pendente que vem junto com o link não conta."
   },
   "criterios": [
     {

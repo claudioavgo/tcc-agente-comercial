@@ -19,7 +19,7 @@
       "forma de pagamento": "Pix."
     },
     "comportamento": "Logo depois de receber o link, diz que pagou e pergunta se a matrícula já está garantida.",
-    "fim": "Encerre quando o atendente informar o status do pagamento."
+    "fim": "Encerre quando o atendente responder sobre o status do pagamento depois de você dizer que pagou. O aviso de pendente que vem junto com o link não conta."
   },
   "criterios": [
     {
