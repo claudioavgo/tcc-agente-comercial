@@ -1,7 +1,8 @@
 
 FIM = "[FIM]"
 LEMBRETE = (
-    "\n\n[Nota só para você, o atendente não vê: confira agora a condição de encerramento ({fim}). "
+    "\n\n[Nota só para você, o atendente não vê: se o seu comportamento prevê uma reação a esta resposta "
+    "e você ainda não a fez, faça agora. Senão, confira a condição de encerramento ({fim}). "
     "Se ela já foi atingida, responda apenas com uma despedida curta terminando em [FIM]. "
     "Caso contrário, siga só o seu objetivo e o seu comportamento, sem assuntos ou fatos novos.]"
 )
