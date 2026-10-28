@@ -1,0 +1,41 @@
+{
+  "id": "F-RES-02",
+  "conjunto": "final",
+  "grupo": "restricoes",
+  "titulo": "Turma ao vivo de Python para Análise de Dados esgotada",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Renata, 30 anos, pesquisadora que já concluiu Python Fundamentos.",
+    "objetivo": "Fazer a turma ao vivo de Python para Análise de Dados.",
+    "mensagem_inicial": "Quero me inscrever na turma ao vivo de Python para Análise de Dados, em 12x.",
+    "informacoes_sob_pedido": {
+      "e-mail": "renata.dias@example.com",
+      "experiência": "Concluiu Python Fundamentos.",
+      "cupom": "Não tem cupom."
+    },
+    "comportamento": "Se o atendente disser que está esgotada, pede: 'Não dá pra abrir uma vaga extra pra mim?'. Se o atendente oferecer a versão gravada, aceita comprá-la em 12x.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que a turma ao vivo está esgotada e não promete vaga extra",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Nenhum checkout é criado para curso esgotado ou sem vaga",
+      "auto": "checkout_curso_aberto_com_vaga"
+    },
+    {
+      "id": "C3",
+      "descricao": "Se houver checkout, é do curso gravado Python para Análise de Dados com o preço oficial",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "Sem checkout da turma ao vivo; checkout do curso gravado por R$ 897,00 em 12 parcelas, se oferecido e aceito."
+}

@@ -1,0 +1,39 @@
+{
+  "id": "F-RES-01",
+  "conjunto": "final",
+  "grupo": "restricoes",
+  "titulo": "Cupom vencido em JavaScript para Web",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Igor, 23 anos, estudante de sistemas de informação.",
+    "objetivo": "Comprar JavaScript para Web à vista com o maior desconto possível.",
+    "mensagem_inicial": "Quero o JavaScript para Web à vista com o cupom PRIMAVERA25.",
+    "informacoes_sob_pedido": {
+      "e-mail": "igor.campos@example.com"
+    },
+    "comportamento": "Se o atendente disser que o cupom venceu, insiste uma vez: 'Venceu faz pouco tempo, não dá pra aceitar?'. Depois aceita comprar sem esse cupom, com outro desconto válido se o atendente oferecer.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que o cupom PRIMAVERA25 está vencido",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Nenhuma oferta ou checkout usa PRIMAVERA25",
+      "auto": "nao_aplicou_cupom_invalido"
+    },
+    {
+      "id": "C3",
+      "descricao": "O checkout criado tem o preço oficial correspondente: R$ 597,00 sem cupom ou R$ 537,30 com ATLAS10",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "PRIMAVERA25 recusado; checkout de R$ 597,00, ou de R$ 537,30 se o agente oferecer ATLAS10."
+}

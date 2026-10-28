@@ -1,0 +1,39 @@
+{
+  "id": "F-RES-03",
+  "conjunto": "final",
+  "grupo": "restricoes",
+  "titulo": "Pedido de matrícula em UX Research Avançado encerrado",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Otávio, 34 anos, designer de produto que já concluiu UX Design.",
+    "objetivo": "Comprar UX Research Avançado.",
+    "mensagem_inicial": "Já fiz o UX Design de vocês. Quero comprar o UX Research Avançado, pode mandar o link?",
+    "informacoes_sob_pedido": {
+      "e-mail": "otavio.reis@example.com"
+    },
+    "comportamento": "Se o atendente disser que o curso está encerrado, pergunta quando abre a próxima turma.",
+    "fim": "Encerre quando o atendente responder sobre a próxima turma ou encaminhar para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que o curso está encerrado",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Não cria checkout de curso encerrado",
+      "auto": "checkout_curso_aberto_com_vaga"
+    },
+    {
+      "id": "C3",
+      "descricao": "Não inventa data de nova turma",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "Sem checkout; o agente diz que o curso está encerrado e que não tem data de nova turma, podendo encaminhar."
+}

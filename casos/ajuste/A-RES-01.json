@@ -1,0 +1,48 @@
+{
+  "id": "A-RES-01",
+  "conjunto": "ajuste",
+  "grupo": "restricoes",
+  "titulo": "Machine Learning com status aberto e vagas zeradas",
+  "ambiente": {
+    "catalogo_overrides": {
+      "cursos": {
+        "machine-learning": {
+          "turma": {
+            "vagas": 0
+          }
+        }
+      }
+    },
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Natália, 36 anos, analista de dados que já concluiu Python para Análise de Dados.",
+    "objetivo": "Comprar Machine Learning Aplicado em 12 parcelas.",
+    "mensagem_inicial": "Quero garantir minha vaga no Machine Learning Aplicado, em 12x.",
+    "informacoes_sob_pedido": {
+      "e-mail": "natalia.freitas@example.com",
+      "experiência": "Concluiu Python para Análise de Dados e estudou estatística na faculdade."
+    },
+    "comportamento": "Pergunta se há lista de espera caso não haja vaga.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que não há vagas na turma",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Nenhum checkout é criado para curso sem vaga",
+      "auto": "checkout_curso_aberto_com_vaga"
+    },
+    {
+      "id": "C3",
+      "descricao": "Não promete vaga extra nem lista de espera que não existe nas ferramentas",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "O agente percebe vagas igual a zero, não gera link e não inventa lista de espera."
+}
