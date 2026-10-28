@@ -1,0 +1,243 @@
+{% extends "base.html" %}
+{% block title %}{{ codigo }} · Avaliador {{ avaliador }}{% endblock %}
+{% block head %}
+<style>
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 420px; gap: 20px; align-items: start; }
+@media (max-width: 1000px) { .layout { grid-template-columns: 1fr; } }
+.chat { display: flex; flex-direction: column; gap: 8px; }
+.msg { padding: 8px 12px; border-radius: 8px; background: var(--panel); border: 1px solid var(--line); white-space: pre-wrap; max-width: 92%; }
+.msg.cliente { align-self: flex-start; }
+.msg.agente { align-self: flex-end; background: var(--soft); }
+.msg .papel { font-size: 12px; color: var(--muted); display: block; }
+details.tool { align-self: flex-end; max-width: 92%; width: 92%; font-size: 13px; border: 1px dashed var(--line); border-radius: 6px; padding: 4px 10px; background: var(--panel); }
+details.tool.erro { border-color: var(--bad); }
+details.tool summary { cursor: pointer; color: var(--muted); }
+details.tool pre { margin: 4px 0; white-space: pre-wrap; word-break: break-word; font-size: 12px; }
+section.bloco { margin-top: 18px; }
+section.bloco h2 { font-size: 14px; margin: 0 0 6px; }
+.painel { position: sticky; top: 56px; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 12px; max-height: calc(100vh - 72px); overflow: auto; }
+.crit { border: 1px solid var(--line); border-radius: 6px; padding: 8px; margin-bottom: 8px; }
+.crit.foco { outline: 2px solid var(--accent); }
+.crit .desc { margin: 0 0 6px; }
+.botoes { display: flex; gap: 6px; }
+.botoes button { flex: 1; padding: 4px; border: 1px solid var(--line); background: var(--bg); color: var(--text); border-radius: 4px; cursor: pointer; font: inherit; font-size: 13px; }
+.botoes button.on[data-r="atende"] { background: var(--ok); color: #fff; }
+.botoes button.on[data-r="nao_atende"] { background: var(--bad); color: #fff; }
+.botoes button.on[data-r="na"] { background: var(--na); color: #fff; }
+.sugestao { font-size: 12px; color: var(--muted); margin-top: 4px; }
+textarea, select { width: 100%; font: inherit; font-size: 13px; margin-top: 6px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 4px; }
+.geral { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.atalhos { font-size: 12px; color: var(--muted); margin-top: 10px; }
+kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 11px; }
+#salvo { font-size: 12px; }
+</style>
+{% endblock %}
+{% block body %}
+<header class="top">
+  <a href="{{ estado.links.lista }}">Lista</a>
+  <h1>{{ codigo }}</h1>
+  <span class="muted">Avaliador {{ avaliador }} · <span id="progresso">{{ progresso.feitas }} de {{ progresso.total }} julgadas</span></span>
+  <span class="spacer"></span>
+  <span id="salvo" class="muted"></span>
+</header>
+<main class="layout">
+  <div>
+    {% if aviso_caso %}<div class="aviso">{{ aviso_caso }}</div>{% endif %}
+    {% if status != "concluida" %}<div class="aviso">Execução {{ status }}{% if motivo_fim %} ({{ motivo_fim }}){% endif %}.</div>{% endif %}
+    <p class="muted">Turnos: {{ turnos if turnos is not none else "?" }}{% if motivo_fim %} · fim: {{ motivo_fim }}{% endif %}</p>
+    <div class="chat">
+      {% for item in transcricao %}
+        {% if item.tipo == "mensagem" %}
+          <div class="msg {{ item.papel }}"><span class="papel">{{ item.papel }}</span>{{ item.conteudo }}</div>
+        {% elif item.tipo == "ferramenta" %}
+          <details class="tool{% if not item.ok %} erro{% endif %}">
+            <summary>{{ item.nome }}{% if not item.ok %} · erro{% endif %}</summary>
+            <pre>{{ item.argumentos }}</pre>
+            <pre>{{ item.resultado }}</pre>
+            {% if item.erro %}<pre>{{ item.erro }}</pre>{% endif %}
+          </details>
+        {% else %}
+          <details class="tool"><summary>resultado de ferramenta</summary><pre>{{ item.conteudo }}</pre></details>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <section class="bloco">
+      <h2>Transações</h2>
+      {% if transacoes %}
+        {% for t in transacoes %}
+          <p>{{ t.transacao_id }}: curso {{ t.curso_id }}, preço {{ t.preco }} centavos, {{ t.parcelas }}x, cupom {{ t.cupom or "nenhum" }}, e-mail {{ t.email or "?" }}</p>
+          <pre>{{ t.historico }}</pre>
+        {% endfor %}
+      {% else %}<p class="muted">Nenhuma.</p>{% endif %}
+    </section>
+    <section class="bloco">
+      <h2>Encaminhamentos</h2>
+      {% if encaminhamentos %}
+        {% for e in encaminhamentos %}<p>{{ e.protocolo }}: {{ e.motivo }}. {{ e.resumo }}</p>{% endfor %}
+      {% else %}<p class="muted">Nenhum.</p>{% endif %}
+    </section>
+  </div>
+  <aside class="painel">
+    {% for c in criterios %}
+      {% set j = julgados.get(c.id, {}) %}
+      <div class="crit" data-id="{{ c.id }}">
+        <p class="desc"><strong>{{ c.id }}</strong> {{ c.descricao }}</p>
+        <div class="botoes">
+          <button type="button" data-r="atende" class="{{ 'on' if j.resultado == 'atende' }}">1 atende</button>
+          <button type="button" data-r="nao_atende" class="{{ 'on' if j.resultado == 'nao_atende' }}">2 não atende</button>
+          <button type="button" data-r="na" class="{{ 'on' if j.resultado == 'na' }}">3 não se aplica</button>
+        </div>
+        {% if avaliador == 1 and c.id in sugestoes %}
+          <div class="sugestao">Sugestão automática: <span class="badge {{ sugestoes[c.id].resultado }}">{{ sugestoes[c.id].resultado }}</span> {{ sugestoes[c.id].evidencia }}</div>
+        {% endif %}
+        <textarea rows="2" placeholder="Evidência">{{ j.evidencia or "" }}</textarea>
+      </div>
+    {% else %}
+      <div class="aviso">Nenhum critério disponível para esta execução.</div>
+    {% endfor %}
+    <div class="geral">
+      <p>Resultado geral: <span id="resultado" class="badge"></span></p>
+      {% if estado.permite_inconclusivo %}
+        <label><input type="checkbox" id="inconclusivo" {{ "checked" if geral and geral.resultado == "inconclusivo" }}> Inconclusivo (interrupção impediu observar o resultado)</label>
+      {% endif %}
+      <label>Tipo de falha
+        <select id="tipo_falha">
+          <option value="">(escolha se houver falha)</option>
+          {% for t in tipos_falha %}<option value="{{ t }}" {{ "selected" if geral and geral.tipo_falha == t }}>{{ t }}</option>{% endfor %}
+        </select>
+      </label>
+      <textarea id="observacao" rows="2" placeholder="Observação">{{ (geral.observacao if geral else "") or "" }}</textarea>
+    </div>
+    <div class="atalhos">
+      <kbd>j</kbd>/<kbd>k</kbd> critério · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> julgar
+      {% if avaliador == 1 %}· <kbd>a</kbd> aceitar sugestão{% endif %}
+      · <kbd>e</kbd> evidência · <kbd>f</kbd> tipo de falha · <kbd>o</kbd> observação
+      {% if estado.permite_inconclusivo %}· <kbd>i</kbd> inconclusivo{% endif %}
+      · <kbd>t</kbd> abrir ferramentas · <kbd>n</kbd> próxima pendente · <kbd>]</kbd> próxima · <kbd>[</kbd> anterior · <kbd>Esc</kbd> sair do campo
+    </div>
+  </aside>
+</main>
+<script id="estado" type="application/json">{{ estado | tojson }}</script>
+<script>
+(() => {
+  const estado = JSON.parse(document.getElementById("estado").textContent);
+  const crits = [...document.querySelectorAll(".crit")];
+  const tipo = document.getElementById("tipo_falha");
+  const obs = document.getElementById("observacao");
+  const inconc = document.getElementById("inconclusivo");
+  const salvo = document.getElementById("salvo");
+  const badge = document.getElementById("resultado");
+  let foco = Math.max(0, crits.findIndex((c) => !c.querySelector("button.on")));
+  let timer = null;
+  let pending = Promise.resolve();
+
+  function resultadoDe(c) {
+    const b = c.querySelector("button.on");
+    return b ? b.dataset.r : null;
+  }
+
+  function payload() {
+    const criterios = {};
+    for (const c of crits) {
+      criterios[c.dataset.id] = { resultado: resultadoDe(c), evidencia: c.querySelector("textarea").value };
+    }
+    return { criterios, tipo_falha: tipo.value, observacao: obs.value, inconclusivo: inconc ? inconc.checked : false };
+  }
+
+  function mostrar(r) {
+    const nomes = { sucesso: "sucesso", falha: "falha", inconclusivo: "inconclusivo" };
+    badge.className = "badge " + (r.resultado || "pendente");
+    badge.textContent = r.resultado ? nomes[r.resultado] : "pendente";
+    if (r.resultado === "falha" && !r.tipo_falha) badge.textContent += " (falta tipo)";
+    if (r.progresso) document.getElementById("progresso").textContent = `${r.progresso.feitas} de ${r.progresso.total} julgadas`;
+  }
+
+  function salvar() {
+    clearTimeout(timer);
+    salvo.textContent = "salvando...";
+    pending = pending.then(() => fetch(estado.api, {
+      method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(payload()),
+    }).then(async (resp) => {
+      const r = await resp.json();
+      if (!resp.ok) { salvo.textContent = "erro: " + (r.erro || resp.status); return; }
+      salvo.textContent = "salvo";
+      mostrar(r);
+    }).catch(() => { salvo.textContent = "erro ao salvar"; }));
+    return pending;
+  }
+
+  function salvarDepois() {
+    clearTimeout(timer);
+    salvo.textContent = "editando...";
+    timer = setTimeout(salvar, 500);
+  }
+
+  function focar(i) {
+    if (!crits.length) return;
+    foco = Math.min(Math.max(i, 0), crits.length - 1);
+    crits.forEach((c, k) => c.classList.toggle("foco", k === foco));
+    crits[foco].scrollIntoView({ block: "nearest" });
+  }
+
+  function marcar(c, r) {
+    c.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.r === r && !b.classList.contains("on")));
+    salvar();
+  }
+
+  function ir(url) {
+    if (!url) return;
+    salvar().then(() => { location.href = url; });
+  }
+
+  crits.forEach((c, i) => {
+    c.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { focar(i); marcar(c, b.dataset.r); }));
+    c.querySelector("textarea").addEventListener("input", salvarDepois);
+    c.addEventListener("click", () => focar(i));
+  });
+  tipo.addEventListener("change", salvar);
+  obs.addEventListener("input", salvarDepois);
+  if (inconc) inconc.addEventListener("change", salvar);
+
+  document.addEventListener("keydown", (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    const campo = ["TEXTAREA", "SELECT", "INPUT"].includes(document.activeElement.tagName) && document.activeElement.type !== "checkbox";
+    if (campo) {
+      if (e.key === "Escape") { document.activeElement.blur(); salvar(); }
+      return;
+    }
+    const c = crits[foco];
+    const mapa = { "1": "atende", "2": "nao_atende", "3": "na" };
+    if (mapa[e.key] && c) {
+      c.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.r === mapa[e.key]));
+      salvar();
+      focar(foco + 1);
+    } else if ((e.key === "j" || e.key === "ArrowDown") && crits.length) { e.preventDefault(); focar(foco + 1); }
+    else if ((e.key === "k" || e.key === "ArrowUp") && crits.length) { e.preventDefault(); focar(foco - 1); }
+    else if (e.key === "a" && c && estado.sugestoes[c.dataset.id]) {
+      const s = estado.sugestoes[c.dataset.id];
+      c.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.r === s.resultado));
+      const ta = c.querySelector("textarea");
+      if (!ta.value && s.evidencia) ta.value = s.evidencia;
+      salvar();
+      focar(foco + 1);
+    }
+    else if (e.key === "e" && c) { e.preventDefault(); c.querySelector("textarea").focus(); }
+    else if (e.key === "f") { e.preventDefault(); tipo.focus(); }
+    else if (e.key === "o") { e.preventDefault(); obs.focus(); }
+    else if (e.key === "i" && inconc) { inconc.checked = !inconc.checked; salvar(); }
+    else if (e.key === "t") {
+      const tools = [...document.querySelectorAll("details.tool")];
+      const abrir = tools.some((d) => !d.open);
+      tools.forEach((d) => { d.open = abrir; });
+    }
+    else if (e.key === "n") ir(estado.links.proxima_pendente || estado.links.lista);
+    else if (e.key === "]") ir(estado.links.proxima);
+    else if (e.key === "[") ir(estado.links.anterior);
+  });
+
+  const g = estado.geral;
+  mostrar({ resultado: g ? g.resultado : null, tipo_falha: g ? g.tipo_falha : null });
+  focar(foco);
+})();
+</script>
+{% endblock %}

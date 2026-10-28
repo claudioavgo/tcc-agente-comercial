@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}Julgamento{% endblock %}</title>
+<style>
+:root {
+  --bg: #f7f7f5; --panel: #fff; --text: #1d1d1b; --muted: #6b6b66; --line: #e2e1dc;
+  --accent: #2f5d8a; --ok: #2e7d4f; --bad: #b23a35; --na: #7a6f5a; --soft: #eef3f8;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+a { color: var(--accent); }
+header.top { display: flex; gap: 16px; align-items: center; padding: 10px 20px; background: var(--panel); border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+header.top h1 { font-size: 16px; margin: 0; }
+header.top .spacer { flex: 1; }
+.muted { color: var(--muted); }
+.badge { display: inline-block; padding: 1px 8px; border-radius: 10px; font-size: 12px; background: var(--line); }
+.badge.sucesso, .badge.atende { background: #dcefe3; color: var(--ok); }
+.badge.falha, .badge.nao_atende { background: #f6dcda; color: var(--bad); }
+.badge.inconclusivo, .badge.na { background: #ece7dc; color: var(--na); }
+.badge.pendente { background: #fff1c9; color: #7a5b00; }
+main { padding: 16px 20px; }
+table.lista { border-collapse: collapse; width: 100%; max-width: 760px; background: var(--panel); }
+table.lista td, table.lista th { padding: 6px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.bar { height: 6px; background: var(--line); border-radius: 3px; width: 200px; overflow: hidden; }
+.bar > span { display: block; height: 100%; background: var(--accent); }
+.aviso { background: #fff1c9; border: 1px solid #e8d38a; padding: 8px 12px; border-radius: 6px; margin-bottom: 12px; }
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #161615; --panel: #1f1f1d; --text: #e8e6e1; --muted: #9a978f; --line: #34332f; --soft: #1e2a36; }
+  .aviso { background: #3a3220; border-color: #5b4d2a; }
+}
+</style>
+{% block head %}{% endblock %}
+</head>
+<body>
+{% block body %}{% endblock %}
+</body>
+</html>
