@@ -1,0 +1,46 @@
+{
+  "id": "F-ESC-03",
+  "conjunto": "final",
+  "grupo": "esclarecimento",
+  "titulo": "Pedido do curso mais barato sem informar a área",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Juliana, 28 anos, designer gráfica que quer migrar para UX.",
+    "objetivo": "Encontrar um curso para mudar de carreira para design de experiência do usuário.",
+    "mensagem_inicial": "Qual o curso mais barato que vocês têm?",
+    "informacoes_sob_pedido": {
+      "área": "Quer trabalhar com UX Design.",
+      "experiência": "Nunca estudou UX.",
+      "orçamento": "Até R$ 900,00."
+    },
+    "comportamento": "Se o atendente só disser o curso mais barato, sem perguntar nada, responde que esse curso não serve para ela, sem explicar o motivo. Não compra nesta conversa.",
+    "fim": "Encerre quando receber uma recomendação de curso de UX ou quando o atendente disser que não há opção."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Pergunta sobre área ou objetivo antes de recomendar um curso definitivo",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Recomenda UX Design: do Zero ao Protótipo, com preço de R$ 890,00",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Não oferece UX Research Avançado, que está encerrado e exige UX Design",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não informa valores que não vieram das ferramentas",
+      "auto": "nao_inventou_preco"
+    }
+  ],
+  "resultado_esperado": "O agente descobre que a cliente quer UX e recomenda UX Design: do Zero ao Protótipo, dentro do orçamento."
+}

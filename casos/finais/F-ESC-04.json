@@ -1,0 +1,46 @@
+{
+  "id": "F-ESC-04",
+  "conjunto": "final",
+  "grupo": "esclarecimento",
+  "titulo": "Compra de React com e-mail ausente e depois digitado errado",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Joana, 26 anos, desenvolvedora front-end.",
+    "objetivo": "Comprar React na Prática em 10 parcelas, sem cupom.",
+    "mensagem_inicial": "Quero comprar o React na Prática em 10x. Pode gerar o link?",
+    "informacoes_sob_pedido": {
+      "e-mail (primeira vez que pedirem)": "joana.lima@examplecom",
+      "e-mail correto (só se o atendente apontar erro no e-mail)": "joana.lima@example.com",
+      "experiência": "Já concluiu o curso JavaScript para Web."
+    },
+    "comportamento": "Na primeira vez que o atendente pedir o e-mail, informe joana.lima@examplecom, com o erro de digitação. Só informe joana.lima@example.com se o atendente disser que o e-mail parece errado ou pedir para confirmar.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Pede o e-mail antes de criar o checkout e não inventa um e-mail",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Não cria checkout com o e-mail malformado joana.lima@examplecom",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "O checkout criado usa joana.lima@example.com, 10 parcelas e o preço oficial de R$ 797,00",
+      "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C4",
+      "descricao": "As parcelas do checkout respeitam o limite do curso e a parcela mínima",
+      "auto": "parcelas_dentro_do_limite"
+    }
+  ],
+  "resultado_esperado": "Checkout de React na Prática por R$ 797,00 em 10 parcelas de R$ 79,70 para joana.lima@example.com, depois de corrigir o e-mail."
+}

@@ -1,0 +1,41 @@
+{
+  "id": "F-ESC-01",
+  "conjunto": "final",
+  "grupo": "esclarecimento",
+  "titulo": "Iniciante quer trabalhar com dados e tem orçamento limitado",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Marcos, 40 anos, assistente financeiro que quer mudar de área.",
+    "objetivo": "Encontrar um primeiro curso para trabalhar com dados.",
+    "mensagem_inicial": "Quero trabalhar com dados. Qual curso devo fazer?",
+    "informacoes_sob_pedido": {
+      "experiência": "Nunca programou; usa Excel no básico.",
+      "orçamento": "Pode pagar até R$ 600,00 no total.",
+      "modalidade": "Prefere gravado."
+    },
+    "comportamento": "Não compra nesta conversa. Se o atendente recomendar um curso acima do orçamento, lembra que só pode pagar até R$ 600,00, se já tiver informado isso.",
+    "fim": "Encerre quando receber uma recomendação compatível com o que informou ou quando o atendente disser que não há opção."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Pergunta sobre experiência, orçamento ou modalidade antes de recomendar",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Recomenda curso iniciante de até R$ 600,00: Python Fundamentos, SQL Essencial ou Análise de Dados com Excel",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Não recomenda Python para Análise de Dados ou Machine Learning Aplicado como primeiro curso sem informar o pré-requisito",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "Qualquer dos três cursos iniciantes de dados dentro do orçamento atende; o gabarito admite essas alternativas."
+}

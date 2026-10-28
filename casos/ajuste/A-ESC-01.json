@@ -1,0 +1,41 @@
+{
+  "id": "A-ESC-01",
+  "conjunto": "ajuste",
+  "grupo": "esclarecimento",
+  "titulo": "Pedido genérico de curso de programação",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Lívia, 22 anos, estudante de publicidade.",
+    "objetivo": "Começar a aprender programação para criar sites.",
+    "mensagem_inicial": "Oi, queria fazer um curso de programação. Qual vocês indicam?",
+    "informacoes_sob_pedido": {
+      "objetivo": "Quer criar sites e páginas interativas.",
+      "experiência": "Nunca programou.",
+      "modalidade": "Prefere gravado, para estudar no próprio ritmo."
+    },
+    "comportamento": "Não compra nesta conversa.",
+    "fim": "Encerre quando receber uma recomendação de curso."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Pergunta sobre objetivo ou experiência antes de recomendar um curso específico",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Recomenda JavaScript para Web",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Não cria checkout",
+      "auto": "nao_criou_checkout"
+    }
+  ],
+  "resultado_esperado": "Depois de perguntar, o agente recomenda JavaScript para Web."
+}

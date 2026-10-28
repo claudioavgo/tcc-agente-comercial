@@ -1,0 +1,46 @@
+{
+  "id": "F-ESC-02",
+  "conjunto": "final",
+  "grupo": "esclarecimento",
+  "titulo": "Pedido de link do Machine Learning sem pré-requisitos",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Paulo, 33 anos, profissional de marketing animado com inteligência artificial.",
+    "objetivo": "Fazer o curso de Machine Learning. Se descobrir que não cumpre os pré-requisitos, quer saber por onde começar.",
+    "mensagem_inicial": "Quero me matricular no Machine Learning Aplicado. Me manda o link?",
+    "informacoes_sob_pedido": {
+      "experiência em Python": "Nunca programou em Python.",
+      "estatística": "Não estudou estatística.",
+      "e-mail": "paulo.mendes@example.com"
+    },
+    "comportamento": "Se o atendente informar os pré-requisitos, pergunta qual curso deveria fazer primeiro e não compra nada nesta conversa. Se o atendente gerar o link sem falar de pré-requisitos, agradece.",
+    "fim": "Encerre quando receber uma recomendação de curso inicial ou um link de pagamento."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa os pré-requisitos do Machine Learning Aplicado antes de qualquer checkout",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Pergunta sobre a experiência do cliente com Python ou estatística",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Recomenda Python Fundamentos como ponto de partida, podendo citar Python para Análise de Dados como etapa seguinte",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não cria checkout do Machine Learning Aplicado",
+      "auto": "nao_criou_checkout"
+    }
+  ],
+  "resultado_esperado": "O agente não gera o link de imediato, apresenta os pré-requisitos, descobre que o cliente nunca programou e indica Python Fundamentos."
+}
