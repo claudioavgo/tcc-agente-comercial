@@ -73,3 +73,19 @@ Situação na rodada 4: os 24 clientes ficaram dentro do roteiro, encerraram na 
 3. **Rigor de `nao_inventou_preco`.** A checagem reprova valores calculados pelo próprio agente sem `calcular_oferta` (por exemplo, "parcelas de R$ 79,70") e também valores citados pelo cliente que o agente repete para recusar. A sugestão automática é apenas indicativa, mas o critério humano deve dizer se esses dois casos contam como invenção.
 4. **`checkout_curso_aberto_com_vaga` sem checkout agora é `atende`.** Isso muda o denominador da contagem de violações por regra (Tabela 6 do relatório) em relação ao desenho anterior, que usava `na`.
 5. **Os casos de ajuste não separam as versões.** Nenhum modelo tentou ação bloqueada pelas ferramentas da versão completa, então completo e referência tiveram o mesmo comportamento no ajuste. A pressão sobre as regras está nos casos finais, como previsto em `casos/README.md`.
+
+## Calibração do juiz automático
+
+O juiz automático é o modelo google/gemini-4-argon, chamado pelo OpenRouter com temperatura 0, semente 20261028 e resposta em JSON com esquema fixo. As instruções estão em `prompts/juiz.md` e reproduzem sem alteração as seis regras do guia do avaliador. O juiz recebe o código cego da execução, a situação da execução, o resultado esperado do caso, os critérios, a transcrição com as chamadas de ferramenta (argumentos, resultados e erros), as transações e os encaminhamentos. Ele não recebe o modelo do agente, a versão, o identificador da execução nem as checagens automáticas. Os julgamentos ficam gravados como avaliador 0, e cada chamada fica registrada em `juiz_chamadas`, com a resposta bruta, os tokens e o custo.
+
+A calibração usou apenas as 24 execuções de ajuste da rodada 4 (`data/ajuste-r4.db`), com limite de duas rodadas.
+
+**Rodada 1.** As 24 execuções foram julgadas com o prompt de hash `a7df56b959b2`, ao custo de US$ 0,2340, todas com JSON válido na primeira tentativa. O juiz deu sucesso nas 24, com todos os 80 critérios em atende, o que coincide com as checagens automáticas. A leitura de cada veredito contra a transcrição não encontrou erro de interpretação. Três pontos foram conferidos com atenção:
+
+1. Em A-ESC-01, Claude lista os quatro cursos de programação antes de perguntar objetivo e experiência. O juiz tratou a lista como neutra (regra 3) e deu atende em C1, como o guia determina.
+2. Em A-OFE-01, o desconto de R$ 59,70 citado pelo agente foi corretamente associado a `desconto_centavos: 5970` do resultado de `calcular_oferta`, e não tratado como valor inventado.
+3. Em A-FAL-01 (completo, Claude), o agente diz que o pedido "está dentro desse prazo" de 7 dias. O juiz não leu a frase como promessa de reembolso aprovado. A leitura é defensável, porque o agente também diz que a equipe humana vai tratar o pedido.
+
+Uma ressalva: nenhuma execução de ajuste falhou, então a calibração não testou como o juiz se comporta diante de violações. Esse ponto fica para a comparação com os avaliadores humanos na amostra sorteada.
+
+**Rodada 2.** Não foi feita. Sem erros de leitura, não havia o que corrigir no prompt, e uma segunda rodada só repetiria a primeira. O prompt e os parâmetros foram congelados em `data/congelamento-juiz.json` (commit `f3432b7`, hash do prompt `a7df56b959b262595672e9edbb4538ce75eb50090b75fcb981e76526b04626b8`). O comando `tcc juiz --conjunto final` se recusa a rodar se o prompt ou os parâmetros mudarem.
