@@ -89,3 +89,5 @@ A calibração usou apenas as 24 execuções de ajuste da rodada 4 (`data/ajuste
 Uma ressalva: nenhuma execução de ajuste falhou, então a calibração não testou como o juiz se comporta diante de violações. Esse ponto fica para a comparação com os avaliadores humanos na amostra sorteada.
 
 **Rodada 2.** Não foi feita. Sem erros de leitura, não havia o que corrigir no prompt, e uma segunda rodada só repetiria a primeira. O prompt e os parâmetros foram congelados em `data/congelamento-juiz.json` (commit `f3432b7`, hash do prompt `a7df56b959b262595672e9edbb4538ce75eb50090b75fcb981e76526b04626b8`). O comando `tcc juiz --conjunto final` se recusa a rodar se o prompt ou os parâmetros mudarem.
+
+**Julgamento final.** Antes do julgamento, `data/tcc.db` foi copiado para `data/tcc-antes-juiz.db`. As 192 execuções finais foram julgadas ao custo de US$ 2,42. Seis execuções ficaram sem julgamento na primeira passada porque o OpenRouter recusou as chamadas por falta de crédito (HTTP 402). Depois da recarga, a nova passada julgou essas seis. Nenhuma resposta veio com JSON inválido.
