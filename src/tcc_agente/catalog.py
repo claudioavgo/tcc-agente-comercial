@@ -119,6 +119,12 @@ class Catalog:
     def primeira_parcela(self, preco_final, parcelas):
         return preco_final // parcelas + preco_final % parcelas
 
+    def parcelas_max_efetivo(self, curso, preco_final):
+        maximo = int(curso.get("parcelas_max", 1))
+        if self.parcela_minima <= 0:
+            return maximo
+        return max(1, min(maximo, preco_final // self.parcela_minima))
+
     def oferta(self, curso_id, percentual=0, parcelas=1, cupom=None):
         curso = self.curso(curso_id)
         preco = int(curso["preco"])
@@ -141,6 +147,7 @@ class Catalog:
             "preco_final_formatado": brl(preco_final),
             "valor_parcela_formatado": brl(valor_parcela),
             "parcelas_max": int(curso.get("parcelas_max", 1)),
+            "parcelas_max_efetivo": self.parcelas_max_efetivo(curso, preco_final),
             "juros": "sem juros",
             "matricula_disponivel": problema is None,
         }

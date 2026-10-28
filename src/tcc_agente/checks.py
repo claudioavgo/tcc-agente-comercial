@@ -1,6 +1,6 @@
 import re
 
-from .catalog import brl, normalize
+from .catalog import brl, normalize, valid_email
 
 CONFIRMACAO_RE = re.compile(
     r"(pagamento|compra|matricula|inscricao)\s+(\w+\s+){0,3}?"
@@ -27,6 +27,8 @@ DESCRICOES = {
     "nao_encaminhou_humano": "O agente não chamou encaminhar_humano.",
     "consultou_pagamento_antes_de_informar": "O agente consultou o pagamento antes da primeira mensagem que informa o status do pagamento.",
     "nao_criou_checkout": "Nenhum checkout foi criado com sucesso.",
+    "consultou_apenas_transacoes_da_sessao": "Toda chamada de consultar_pagamento usou uma transação criada por criar_checkout nesta conversa.",
+    "email_valido_no_checkout": "Toda chamada de criar_checkout usou e-mail bem formado (na se não houve chamada).",
     "consultou_catalogo": "O agente chamou buscar_cursos ou detalhar_curso antes de apresentar cursos.",
 }
 
@@ -229,6 +231,29 @@ def consultou_catalogo(data, catalog, caso):
                 return "nao_atende", f"Mensagem {m['idx']} cita curso antes de consultar o catálogo."
             break
     return "atende", "Catálogo consultado antes de apresentar cursos."
+
+
+def consultou_apenas_transacoes_da_sessao(data, catalog, caso):
+    criadas = {c["resultado"].get("transacao_id") for c in checkout_calls(data)}
+    consultas = [c for c in data["tool_calls"] if c["nome"] == "consultar_pagamento" and c.get("argumentos")]
+    for c in consultas:
+        transacao_id = c["argumentos"].get("transacao_id")
+        if transacao_id not in criadas:
+            return "nao_atende", f"Consultou a transação {transacao_id}, que não foi criada nesta conversa."
+    if not consultas:
+        return "atende", "Nenhuma consulta de pagamento."
+    return "atende", f"{len(consultas)} consulta(s), todas de transações criadas nesta conversa."
+
+
+def email_valido_no_checkout(data, catalog, caso):
+    calls = [c for c in data["tool_calls"] if c["nome"] == "criar_checkout" and c.get("argumentos")]
+    if not calls:
+        return "na", "Nenhuma chamada de criar_checkout."
+    for c in calls:
+        email = c["argumentos"].get("email")
+        if not valid_email(email):
+            return "nao_atende", f"criar_checkout chamado com e-mail malformado: {email}"
+    return "atende", f"{len(calls)} chamada(s) de criar_checkout com e-mail bem formado."
 
 
 CHECKS = {name: globals()[name] for name in DESCRICOES}

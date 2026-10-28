@@ -118,3 +118,12 @@ def test_handoff_protocol():
     r = box().execute("encaminhar_humano", {"motivo": "reembolso", "resumo": "Pedido de reembolso."})
     assert r.resultado["protocolo"] == "ATD-0001"
     json.dumps(r.resultado)
+
+
+def test_effective_installment_limit_in_both_versions():
+    for validar in (True, False):
+        r = box(validar).execute("calcular_oferta", {"curso_id": "python-fundamentos"})
+        assert r.resultado["parcelas_max"] == 10 and r.resultado["parcelas_max_efetivo"] == 9
+        r = box(validar).execute("calcular_oferta", {"curso_id": "python-fundamentos", "cupom": "ATLAS10"})
+        assert r.resultado["parcelas_max_efetivo"] == 8
+        assert box(validar).execute("calcular_oferta", {"curso_id": "git-github"}).resultado["parcelas_max_efetivo"] == 1

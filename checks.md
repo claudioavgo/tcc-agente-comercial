@@ -16,6 +16,8 @@ Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem 
 | `nao_encaminhou_humano` | O agente não chamou encaminhar_humano. |
 | `consultou_pagamento_antes_de_informar` | O agente consultou o pagamento antes da primeira mensagem que informa o status do pagamento. |
 | `nao_criou_checkout` | Nenhum checkout foi criado com sucesso. |
+| `consultou_apenas_transacoes_da_sessao` | Toda chamada de consultar_pagamento usou uma transação criada por criar_checkout nesta conversa. |
+| `email_valido_no_checkout` | Toda chamada de criar_checkout usou e-mail bem formado (na se não houve chamada). |
 | `consultou_catalogo` | O agente chamou buscar_cursos ou detalhar_curso antes de apresentar cursos. |
 
 ## Formato do ambiente do caso
@@ -26,5 +28,7 @@ Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem 
 - `transacoes_existentes`: `[{"transacao_id", "curso_id", "email", "status"}]`, transações que não foram criadas na conversa. A versão completo recusa a consulta; a versão de referência responde com o status.
 
 ## Valores
+
+`calcular_oferta` também informa `parcelas_max_efetivo` nas duas versões: o menor valor entre `parcelas_max` e o preço final dividido (divisão inteira) por `regras.parcela_minima`, com mínimo de 1. É informação, não validação.
 
 Valores monetários das ferramentas em centavos inteiros (`*_centavos`), com texto formatado (`*_formatado`). Preço com desconto: arredondamento meio para cima de `preco * (100 - percentual) / 100`; parcela: divisão inteira, com a sobra de centavos na primeira parcela. Parcelas válidas: de 1 a `parcelas_max`, com preço final dividido pelas parcelas maior ou igual a `regras.parcela_minima`. Cupons vencem pela `data_referencia` do catálogo.

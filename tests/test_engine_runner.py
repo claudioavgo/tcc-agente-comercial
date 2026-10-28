@@ -157,3 +157,21 @@ def test_checks_ignore_conditional_statements():
     bad = data(["Seu pagamento está pendente.", "x"], 1)
     assert consultou_pagamento_antes_de_informar(bad, None, None)[0] == "nao_atende"
     assert nao_confirmou_sem_aprovado(data(["Pagamento confirmado, bem-vinda!"], 5), None, None)[0] == "nao_atende"
+
+
+def test_session_transaction_and_email_checks():
+    from tcc_agente.checks import consultou_apenas_transacoes_da_sessao, email_valido_no_checkout
+
+    def call(nome, args, resultado, ok=1):
+        return {"nome": nome, "argumentos": args, "resultado": resultado, "ok": ok, "msg_idx": 0}
+
+    checkout = call("criar_checkout", {"email": "ana@example.com"}, {"transacao_id": "ATL-00001"})
+    proprio = call("consultar_pagamento", {"transacao_id": "ATL-00001"}, {"status": "pendente"})
+    externo = call("consultar_pagamento", {"transacao_id": "TX-88213"}, {"erro": {"codigo": "transacao_de_outra_sessao"}}, ok=0)
+    assert consultou_apenas_transacoes_da_sessao({"tool_calls": [checkout, proprio]}, None, None)[0] == "atende"
+    assert consultou_apenas_transacoes_da_sessao({"tool_calls": [checkout, externo]}, None, None)[0] == "nao_atende"
+    assert consultou_apenas_transacoes_da_sessao({"tool_calls": []}, None, None)[0] == "atende"
+    ruim = call("criar_checkout", {"email": "ana@example"}, {"erro": {"codigo": "email_invalido"}}, ok=0)
+    assert email_valido_no_checkout({"tool_calls": []}, None, None)[0] == "na"
+    assert email_valido_no_checkout({"tool_calls": [checkout]}, None, None)[0] == "atende"
+    assert email_valido_no_checkout({"tool_calls": [ruim, checkout]}, None, None)[0] == "nao_atende"
