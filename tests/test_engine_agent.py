@@ -104,3 +104,24 @@ def test_customer_reminder_only_in_last_request_message():
     assert sent[2]["content"] == "Primeira resposta"
     assert sent[-1]["content"].startswith("Segunda resposta") and "Encerre quando souber o preço" in sent[-1]["content"]
     assert all("[Nota" not in m["content"] for m in c.history)
+
+
+def test_customer_retries_truncated_reply():
+    from engine_support import result
+    from tcc_agente.llm import LLMResult
+
+    class Truncating:
+        def __init__(self):
+            self.calls = 0
+
+        def complete(self, *args, **kwargs):
+            self.calls += 1
+            if self.calls == 1:
+                return LLMResult(msg("Então não tem vaga ness"), "fake", 5, 100, 600, 0.001, "length", "gen", "t0", "t1")
+            return result(msg("Tem lista de espera?"))
+
+    client = Truncating()
+    c = Customer(client, "h", "{persona}", {"persona": "Ana", "mensagem_inicial": "Oi"})
+    c.first()
+    texto, fim, vazio, results = c.reply("Não há vagas.")
+    assert texto == "Tem lista de espera?" and len(results) == 2

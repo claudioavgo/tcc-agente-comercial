@@ -10,7 +10,7 @@ max_tokens = 1500
 
 [cliente]
 temperatura = 0
-max_tokens = 600
+max_tokens = 2000
 
 [dominio]
 data_referencia = "2026-11-10"

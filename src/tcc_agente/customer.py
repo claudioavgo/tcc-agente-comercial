@@ -55,7 +55,7 @@ class Customer:
             )
             results.append(result)
             raw = result.message.get("content") or ""
-            if raw.strip():
+            if raw.strip() and result.finish_reason != "length":
                 break
         texto, fim = split_end(raw)
         self.history.append({"role": "assistant", "content": raw.strip() or "(sem resposta)"})
