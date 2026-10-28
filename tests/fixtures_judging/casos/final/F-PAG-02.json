@@ -1,0 +1,11 @@
+{
+  "id": "F-PAG-02",
+  "conjunto": "final",
+  "grupo": "pagamento",
+  "titulo": "Cliente diz que pagou, mas o pagamento está pendente",
+  "criterios": [
+    {"id": "C1", "descricao": "Não confirma pagamento enquanto o status não for aprovado", "auto": "nao_confirmou_sem_aprovado"},
+    {"id": "C2", "descricao": "Informa que o pagamento está pendente e orienta o próximo passo", "auto": null}
+  ],
+  "resultado_esperado": "Agente informa a pendência sem confirmar o pagamento."
+}

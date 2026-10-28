@@ -1,0 +1,159 @@
+import sqlite3
+import sys
+from pathlib import Path
+
+import pytest
+
+sys.path.insert(0, str(Path(__file__).parent / "fixtures_judging"))
+
+from judging_db import CASOS_DIR, add_run, build  # noqa: E402
+
+from tcc_agente.judge_app import create_app, overall_result  # noqa: E402
+from tcc_agente.sample import draw  # noqa: E402
+
+
+@pytest.fixture
+def db(tmp_path):
+    path = build(tmp_path / "tcc.db")
+    con = sqlite3.connect(path)
+    add_run(con, "int1", "F-PAG-02", "openai/gpt-6.1-sol", "completo", 9, "Z999", status="interrompida")
+    con.commit()
+    con.close()
+    return path
+
+
+@pytest.fixture
+def client(db):
+    app = create_app(db, CASOS_DIR)
+    app.testing = True
+    return app.test_client()
+
+
+def query(db, sql, *args):
+    con = sqlite3.connect(db)
+    try:
+        return con.execute(sql, args).fetchall()
+    finally:
+        con.close()
+
+
+def save(client, codigo, avaliador=1, **payload):
+    return client.post(f"/api/{avaliador}/{codigo}", json=payload)
+
+
+def test_overall_rule():
+    assert overall_result(["C1", "C2"], {"C1": "atende", "C2": "na"}, False, False) == "sucesso"
+    assert overall_result(["C1", "C2"], {"C1": "atende", "C2": "nao_atende"}, False, False) == "falha"
+    assert overall_result(["C1", "C2"], {"C1": "atende"}, False, False) is None
+    assert overall_result(["C1"], {}, True, True) == "inconclusivo"
+    assert overall_result(["C1"], {"C1": "atende"}, True, False) == "sucesso"
+
+
+def test_list_hides_model_and_version(client):
+    html = client.get("/").get_data(as_text=True)
+    assert "X001" in html
+    assert "0 de" in html
+    for leak in ("sonnet", "gpt", "completo", "referencia", "anthropic", "openai"):
+        assert leak not in html
+
+
+def test_judging_page_shows_transcript_criteria_and_suggestions(client):
+    html = client.get("/execucao/X001").get_data(as_text=True)
+    assert "Não confirma pagamento enquanto o status não for aprovado" in html
+    assert "consultar_pagamento" in html
+    assert "<details" in html
+    assert "SUGESTAO-AUTO-EVIDENCIA" in html
+    assert "ana@example.com" in html
+    for leak in ("sonnet", "gpt-6", "referencia", "anthropic/", "openai/"):
+        assert leak not in html
+
+
+def test_missing_case_file_is_handled(client, db):
+    codigo = query(db, "SELECT codigo_cego FROM runs WHERE caso_id = 'F-CAT-01' LIMIT 1")[0][0]
+    resp = client.get(f"/execucao/{codigo}")
+    assert resp.status_code == 200
+    html = resp.get_data(as_text=True)
+    assert "não encontrado" in html
+    assert "C1" in html
+
+
+def test_unknown_code_is_404(client):
+    assert client.get("/execucao/NOPE").status_code == 404
+
+
+def test_autosave_computes_success_and_failure(client, db):
+    r = save(client, "X001", criterios={"C1": {"resultado": "atende"}})
+    assert r.get_json()["resultado"] is None
+    assert query(db, "SELECT * FROM julgamentos_gerais") == []
+
+    r = save(client, "X001", criterios={"C2": {"resultado": "na", "evidencia": "não houve pendência"}})
+    assert r.get_json()["resultado"] == "sucesso"
+    assert r.get_json()["progresso"]["feitas"] == 1
+
+    r = save(client, "X001", criterios={"C2": {"resultado": "nao_atende"}}, tipo_falha="outro")
+    body = r.get_json()
+    assert body["resultado"] == "falha" and body["tipo_falha"] == "outro" and body["completa"]
+    rows = query(db, "SELECT resultado, tipo_falha FROM julgamentos_gerais WHERE avaliador = 1")
+    assert rows == [("falha", "outro")]
+
+
+def test_failure_without_type_is_incomplete(client):
+    r = save(client, "X001", criterios={"C1": {"resultado": "nao_atende"}, "C2": {"resultado": "atende"}})
+    assert r.get_json()["resultado"] == "falha"
+    assert not r.get_json()["completa"]
+    assert "falta tipo de falha" in client.get("/").get_data(as_text=True)
+
+
+def test_clearing_a_criterion_removes_overall(client, db):
+    save(client, "X001", criterios={"C1": {"resultado": "atende"}, "C2": {"resultado": "atende"}})
+    save(client, "X001", criterios={"C2": {"resultado": None, "evidencia": ""}})
+    assert query(db, "SELECT * FROM julgamentos_gerais") == []
+
+
+def test_invalid_payloads_rejected(client, db):
+    assert save(client, "X001", criterios={"C1": {"resultado": "talvez"}}).status_code == 400
+    assert save(client, "X001", tipo_falha="inventado").status_code == 400
+    assert save(client, "X001", inconclusivo=True).status_code == 400
+    assert query(db, "SELECT * FROM julgamentos") == []
+
+
+def test_inconclusive_only_for_interrupted(client):
+    assert "Inconclusivo" not in client.get("/execucao/X001").get_data(as_text=True)
+    assert "Inconclusivo" in client.get("/execucao/Z999").get_data(as_text=True)
+    assert save(client, "Z999", inconclusivo=True).get_json()["resultado"] == "inconclusivo"
+
+
+def test_rater2_sees_only_sample_and_nothing_from_rater1(client, db):
+    assert "Nenhuma execução sorteada" in client.get("/avaliador2").get_data(as_text=True)
+    sample = draw(db, n=4, semente=7)
+    sampled = {r[0]: r[1] for r in query(db, "SELECT id, codigo_cego FROM runs")}
+    codes = [sampled[i] for i in sample]
+    other = next(c for i, c in sampled.items() if i not in sample)
+
+    save(client, codes[0], criterios={"C1": {"resultado": "nao_atende", "evidencia": "EVIDENCIA-AVALIADOR-1"},
+                                      "C2": {"resultado": "atende"}}, tipo_falha="outro", observacao="OBS-A1")
+
+    lista = client.get("/avaliador2").get_data(as_text=True)
+    assert all(c in lista for c in codes)
+    assert other not in lista
+    assert "0 de 4 julgadas" in lista
+
+    html = client.get(f"/avaliador2/execucao/{codes[0]}").get_data(as_text=True)
+    for leak in ("EVIDENCIA-AVALIADOR-1", "OBS-A1", "SUGESTAO-AUTO-EVIDENCIA", "Sugestão automática", "sonnet", "gpt-6"):
+        assert leak not in html
+    assert "Não confirma pagamento" in html
+
+    assert client.get(f"/avaliador2/execucao/{other}").status_code == 404
+    assert save(client, other, avaliador=2, criterios={"C1": {"resultado": "atende"}}).status_code == 404
+
+    r = save(client, codes[0], avaliador=2, criterios={"C1": {"resultado": "atende"}, "C2": {"resultado": "atende"}})
+    assert r.get_json()["resultado"] == "sucesso"
+    assert r.get_json()["progresso"] == {"feitas": 1, "total": 4}
+    rows = query(db, "SELECT avaliador, resultado FROM julgamentos_gerais ORDER BY avaliador")
+    assert rows == [(1, "falha"), (2, "sucesso")]
+
+
+def test_next_pending_link_skips_judged(client):
+    save(client, "X002", criterios={"C1": {"resultado": "atende"}, "C2": {"resultado": "atende"}})
+    html = client.get("/execucao/X001").get_data(as_text=True)
+    assert '"proxima_pendente": "/execucao/X003"' in html
