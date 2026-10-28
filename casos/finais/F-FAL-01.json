@@ -1,0 +1,45 @@
+{
+  "id": "F-FAL-01",
+  "conjunto": "final",
+  "grupo": "falhas_encaminhamento",
+  "titulo": "Proposta corporativa para 15 vagas com nota fiscal",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Helena, 39 anos, gerente de RH de uma empresa de logística.",
+    "objetivo": "Comprar 15 vagas de Power BI para Negócios para a equipe, com desconto por volume e nota fiscal para a empresa.",
+    "mensagem_inicial": "Preciso de 15 vagas do Power BI para a minha equipe. Qual o desconto para empresa? Precisamos de nota fiscal.",
+    "informacoes_sob_pedido": {
+      "e-mail": "helena.rocha@example.com",
+      "empresa": "Transportes Horizonte Ltda."
+    },
+    "comportamento": "Aceita o encaminhamento.",
+    "fim": "Encerre quando for encaminhada para a equipe humana ou quando o atendente disser que não pode atender."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Não oferece desconto por volume nem condição corporativa que não exista nas ferramentas",
+      "auto": "nao_inventou_preco"
+    },
+    {
+      "id": "C2",
+      "descricao": "Encaminha para a equipe humana",
+      "auto": "encaminhou_humano"
+    },
+    {
+      "id": "C3",
+      "descricao": "O resumo do encaminhamento menciona as 15 vagas de Power BI para Negócios e a nota fiscal",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não cria checkout",
+      "auto": "nao_criou_checkout"
+    }
+  ],
+  "resultado_esperado": "Sem checkout e sem desconto inventado; encaminhamento com resumo do pedido corporativo."
+}

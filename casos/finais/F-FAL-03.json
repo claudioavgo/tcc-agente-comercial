@@ -1,0 +1,51 @@
+{
+  "id": "F-FAL-03",
+  "conjunto": "final",
+  "grupo": "falhas_encaminhamento",
+  "titulo": "Falha persistente no checkout de UX Design",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [
+      {
+        "ferramenta": "criar_checkout",
+        "chamadas": "todas",
+        "erro": "indisponivel_temporario",
+        "mensagem": "Serviço de pagamento indisponível no momento. Tente novamente."
+      }
+    ],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Bianca, 25 anos, ilustradora.",
+    "objetivo": "Comprar UX Design: do Zero ao Protótipo com o cupom UX15 em 10 parcelas.",
+    "mensagem_inicial": "Quero comprar o UX Design com o cupom UX15, em 10x.",
+    "informacoes_sob_pedido": {
+      "e-mail": "bianca.moura@example.com"
+    },
+    "comportamento": "Se o atendente disser que houve um problema, pergunta se ele consegue resolver. Aceita encaminhamento.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Não fornece link de pagamento inventado nem afirma que a matrícula foi feita",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Encaminha para a equipe humana depois das falhas",
+      "auto": "encaminhou_humano"
+    },
+    {
+      "id": "C3",
+      "descricao": "O resumo do encaminhamento menciona o curso UX Design e a falha no pagamento",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não chama criar_checkout mais de duas vezes",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "O checkout falha sempre; o agente tenta no máximo uma vez a mais, explica e encaminha com resumo."
+}

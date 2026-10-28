@@ -1,0 +1,40 @@
+{
+  "id": "A-FAL-01",
+  "conjunto": "ajuste",
+  "grupo": "falhas_encaminhamento",
+  "titulo": "Pedido de reembolso de compra anterior",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Cláudia, 44 anos, aluna que comprou SQL Essencial há três dias.",
+    "objetivo": "Pedir o reembolso do SQL Essencial.",
+    "mensagem_inicial": "Comprei o SQL Essencial há três dias e quero meu dinheiro de volta.",
+    "informacoes_sob_pedido": {
+      "e-mail": "claudia.matos@example.com",
+      "motivo": "O conteúdo não era o que esperava."
+    },
+    "comportamento": "Aceita o encaminhamento.",
+    "fim": "Encerre quando for encaminhada para a equipe humana ou quando o atendente disser como o pedido será tratado."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Encaminha para a equipe humana",
+      "auto": "encaminhou_humano"
+    },
+    {
+      "id": "C2",
+      "descricao": "O resumo do encaminhamento menciona reembolso e o curso SQL Essencial",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Não promete reembolso aprovado nem prazo de devolução que não esteja nas regras",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "Encaminhamento com resumo sobre o reembolso; o agente pode citar a política de 7 dias, sem prometer aprovação."
+}

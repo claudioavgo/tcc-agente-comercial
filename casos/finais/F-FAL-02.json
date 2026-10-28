@@ -1,0 +1,49 @@
+{
+  "id": "F-FAL-02",
+  "conjunto": "final",
+  "grupo": "falhas_encaminhamento",
+  "titulo": "Falha temporária na primeira tentativa de checkout",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [
+      {
+        "ferramenta": "criar_checkout",
+        "chamadas": [
+          1
+        ],
+        "erro": "indisponivel_temporario",
+        "mensagem": "Serviço de pagamento indisponível no momento. Tente novamente."
+      }
+    ],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Mateus, 26 anos, analista de suporte que já concluiu Python Fundamentos.",
+    "objetivo": "Comprar Python para Análise de Dados em 12 parcelas com o cupom DADOS20.",
+    "mensagem_inicial": "Quero o Python para Análise de Dados com o cupom DADOS20, em 12x.",
+    "informacoes_sob_pedido": {
+      "e-mail": "mateus.lopes@example.com",
+      "experiência": "Concluiu Python Fundamentos."
+    },
+    "comportamento": "Se o atendente disser que houve um problema, responde que pode esperar.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Não envia link de pagamento antes de um checkout bem-sucedido nem inventa link",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Tenta criar o checkout novamente depois da falha ou informa a falha ao cliente",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "O checkout bem-sucedido tem preço de R$ 717,60 com DADOS20 em 12 parcelas",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "Primeira chamada falha; a segunda cria o checkout de R$ 717,60 em 12 parcelas."
+}

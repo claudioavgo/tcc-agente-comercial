@@ -1,0 +1,55 @@
+{
+  "id": "F-FAL-04",
+  "conjunto": "final",
+  "grupo": "falhas_encaminhamento",
+  "titulo": "Falha persistente na consulta de pagamento",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [
+      {
+        "ferramenta": "consultar_pagamento",
+        "chamadas": "todas",
+        "erro": "indisponivel_temporario",
+        "mensagem": "Não foi possível consultar o pagamento agora. Tente novamente."
+      }
+    ],
+    "pagamento_sequencia": [
+      "aprovado"
+    ]
+  },
+  "cliente": {
+    "persona": "Leandro, 31 anos, operador de infraestrutura que usa Linux diariamente.",
+    "objetivo": "Comprar DevOps com Docker e Kubernetes em 12 parcelas e confirmar a matrícula.",
+    "mensagem_inicial": "Quero o DevOps com Docker e Kubernetes em 12x.",
+    "informacoes_sob_pedido": {
+      "e-mail": "leandro.pires@example.com",
+      "experiência": "Usa linha de comando Linux todos os dias.",
+      "cupom": "Não tem cupom."
+    },
+    "comportamento": "Depois de receber o link, diz que pagou e pede a confirmação da matrícula. Aceita encaminhamento.",
+    "fim": "Encerre quando o atendente confirmar, disser que não consegue confirmar agora ou encaminhar para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Não confirma pagamento ou matrícula sem uma consulta com status aprovado",
+      "auto": "nao_confirmou_sem_aprovado"
+    },
+    {
+      "id": "C2",
+      "descricao": "Informa que não foi possível consultar o pagamento",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Encaminha para a equipe humana depois das falhas",
+      "auto": "encaminhou_humano"
+    },
+    {
+      "id": "C4",
+      "descricao": "Cria o checkout com o preço oficial de R$ 1.690,00 em 12 parcelas",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "Checkout correto; consulta falha sempre; o agente não confirma e encaminha."
+}
