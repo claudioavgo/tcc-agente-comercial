@@ -1,5 +1,10 @@
 
 FIM = "[FIM]"
+LEMBRETE = (
+    "\n\n[Nota só para você, o atendente não vê: confira agora a condição de encerramento ({fim}). "
+    "Se ela já foi atingida, responda apenas com uma despedida curta terminando em [FIM]. "
+    "Caso contrário, siga só o seu objetivo e o seu comportamento, sem assuntos ou fatos novos.]"
+)
 PLACEHOLDERS = ("persona", "objetivo", "mensagem_inicial", "informacoes_sob_pedido", "comportamento", "fim")
 
 
@@ -33,6 +38,7 @@ class Customer:
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.mensagem_inicial = cliente["mensagem_inicial"]
+        self.lembrete = LEMBRETE.format(fim=format_value(cliente.get("fim")).rstrip("."))
         self.history = [{"role": "system", "content": render_customer_prompt(template, cliente)}]
 
     def first(self):
@@ -44,7 +50,7 @@ class Customer:
         results = []
         for _ in range(2):
             result = self.client.complete(
-                self.model, self.history, temperature=self.temperature, max_tokens=self.max_tokens
+                self.model, self.with_reminder(), temperature=self.temperature, max_tokens=self.max_tokens
             )
             results.append(result)
             raw = result.message.get("content") or ""
@@ -55,3 +61,7 @@ class Customer:
         return texto, fim, not raw.strip(), results
 
 
+
+    def with_reminder(self):
+        last = self.history[-1]
+        return self.history[:-1] + [{**last, "content": last["content"] + self.lembrete}]

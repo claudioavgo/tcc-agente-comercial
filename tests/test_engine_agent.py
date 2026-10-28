@@ -92,3 +92,15 @@ def test_anthropic_cache_breakpoints_do_not_touch_history():
     assert marked[1] == history[1]
     assert marked[3]["content"][0]["text"] == "c"
     assert history[0]["content"] == "s" and history[3]["content"] == "c"
+
+
+def test_customer_reminder_only_in_last_request_message():
+    client = FakeClient([], ["Ok", "Tchau [FIM]"])
+    c = Customer(client, "h", "{persona}", {"persona": "Ana", "mensagem_inicial": "Oi", "fim": "Encerre quando souber o preço."})
+    c.first()
+    c.reply("Primeira resposta")
+    c.reply("Segunda resposta")
+    sent = client.requests[1]["messages"]
+    assert sent[2]["content"] == "Primeira resposta"
+    assert sent[-1]["content"].startswith("Segunda resposta") and "Encerre quando souber o preço" in sent[-1]["content"]
+    assert all("[Nota" not in m["content"] for m in c.history)
