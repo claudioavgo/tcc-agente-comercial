@@ -19,6 +19,7 @@ data_referencia = "2026-11-10"
 url = "https://openrouter.ai/api/v1/chat/completions"
 timeout_s = 180
 tentativas_extras = 3
+cache_anthropic = true
 
 [caminhos]
 db = "data/tcc.db"

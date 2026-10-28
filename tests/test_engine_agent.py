@@ -81,3 +81,14 @@ def test_customer_roles_are_flipped():
     sent = client.requests[0]["messages"]
     assert [m["role"] for m in sent] == ["system", "assistant", "user"]
     assert client.requests[0]["tools"] is None
+
+
+def test_anthropic_cache_breakpoints_do_not_touch_history():
+    from tcc_agente.llm import with_cache_breakpoints
+
+    history = [{"role": "system", "content": "s"}, {"role": "user", "content": "a"}, {"role": "assistant", "content": "b"}, {"role": "user", "content": "c"}, {"role": "tool", "tool_call_id": "x", "content": "{}"}]
+    marked = with_cache_breakpoints(history)
+    assert marked[0]["content"][0]["cache_control"] == {"type": "ephemeral"}
+    assert marked[1] == history[1]
+    assert marked[3]["content"][0]["text"] == "c"
+    assert history[0]["content"] == "s" and history[3]["content"] == "c"

@@ -82,7 +82,7 @@ TOOL_SCHEMAS = [
 ]
 
 SCHEMAS_BY_NAME = {t["function"]["name"]: t["function"]["parameters"] for t in TOOL_SCHEMAS}
-STOPWORDS = {"curso", "cursos", "para", "com", "que", "uma", "um", "sobre", "quero", "aprender", "dos", "das", "nos", "nas", "por", "mais", "como"}
+STOPWORDS = {"curso", "cursos", "para", "com", "que", "uma", "sobre", "quero", "aprender", "dos", "das", "nos", "nas", "por", "mais", "como", "voces", "tem"}
 
 
 @dataclass
@@ -208,7 +208,7 @@ class Toolbox:
         return None
 
     def buscar_cursos(self, texto=None, area=None, nivel=None, modalidade=None, preco_max=None):
-        tokens = [t for t in re.findall(r"\w+", normalize(texto or "")) if len(t) >= 2 and t not in STOPWORDS]
+        tokens = [t for t in re.findall(r"\w+", normalize(texto or "")) if len(t) >= 3 and t not in STOPWORDS]
         encontrados = []
         for curso in self.catalog.cursos.values():
             if area and normalize(area) not in normalize(curso.get("area", "")):

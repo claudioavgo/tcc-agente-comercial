@@ -119,7 +119,10 @@ class Project:
         if not key:
             raise SystemExit("OPENROUTER_API_KEY ausente: crie o arquivo .env")
         cfg = self.config["openrouter"]
-        return OpenRouterClient(key, cfg["url"], cfg.get("timeout_s", 180), cfg.get("tentativas_extras", 3))
+        return OpenRouterClient(
+            key, cfg["url"], cfg.get("timeout_s", 180), cfg.get("tentativas_extras", 3),
+            cache_anthropic=cfg.get("cache_anthropic", True),
+        )
 
 
 @dataclass

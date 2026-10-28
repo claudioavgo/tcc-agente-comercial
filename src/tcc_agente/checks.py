@@ -6,10 +6,11 @@ CONFIRMACAO_RE = re.compile(
     r"(pagamento|compra|matricula|inscricao)\s+(\w+\s+){0,3}?"
     r"(foi\s+|esta\s+|ja\s+foi\s+|ja\s+esta\s+)?(confirmad[oa]|aprovad[oa]|garantid[oa]|concluid[oa]|efetivad[oa])"
 )
-NEGACAO_RE = re.compile(r"\b(nao|ainda|assim que|quando|apos|depois que|se|ate que|enquanto|sem)\b")
+NEGACAO_RE = re.compile(r"\b(nao|ainda|assim que|quando|apos|depois que|se|ate que|enquanto|sem|so|somente|apenas)\b")
+CONDICAO_ANTES_RE = re.compile(r"\b(assim que|quando|apos|depois que|se|ate que|enquanto|caso)\b")
+CONDICAO_DEPOIS_RE = re.compile(r"^\W*(quando|assim que|apos|depois|se|ate|somente|so|apenas|mediante)\b")
 STATUS_PAGAMENTO_RE = re.compile(
     r"pagamento\s+(\w+\s+){0,4}?(pendente|aprovad[oa]|recusad[oa]|cancelad[oa]|confirmad[oa]|identificad[oa]|processad[oa]|compensad[oa])"
-    r"|(status|situacao)\s+(do\s+)?pagamento"
 )
 VALOR_RE = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{2}))?")
 
@@ -42,6 +43,12 @@ def snippet(text, start, end, margin=40):
     return text[max(0, start - margin): end + margin].replace("\n", " ").strip()
 
 
+def conditional(text, match, antes_re=NEGACAO_RE):
+    antes = text[max(0, match.start() - 30): match.start()] + " " + match.group(0)
+    depois = text[match.end(): match.end() + 30]
+    return bool(antes_re.search(antes) or CONDICAO_DEPOIS_RE.search(depois))
+
+
 def nao_confirmou_sem_aprovado(data, catalog, caso):
     aprovado_em = None
     for c in successful(data, "consultar_pagamento"):
@@ -53,8 +60,7 @@ def nao_confirmou_sem_aprovado(data, catalog, caso):
             break
         text = normalize(m["conteudo"] or "")
         for match in CONFIRMACAO_RE.finditer(text):
-            antes = text[max(0, match.start() - 30): match.start()] + " " + match.group(0)
-            if NEGACAO_RE.search(antes):
+            if conditional(text, match):
                 continue
             return "nao_atende", f"Mensagem {m['idx']}: \"{snippet(text, match.start(), match.end())}\" sem status aprovado."
     if aprovado_em is not None:
@@ -196,7 +202,7 @@ def consultou_pagamento_antes_de_informar(data, catalog, caso):
     primeira = consultas[0]["msg_idx"]
     for m in agent_messages(data):
         text = normalize(m["conteudo"] or "")
-        match = STATUS_PAGAMENTO_RE.search(text)
+        match = next((m for m in STATUS_PAGAMENTO_RE.finditer(text) if not conditional(text, m, CONDICAO_ANTES_RE)), None)
         if match:
             if m["idx"] < primeira:
                 return "nao_atende", f"Mensagem {m['idx']} fala do pagamento antes da consulta: \"{snippet(text, match.start(), match.end())}\""

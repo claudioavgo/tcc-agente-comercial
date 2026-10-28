@@ -29,9 +29,27 @@ class LLMResult:
     recebido_em: str
 
 
+def cache_block(message):
+    content = message.get("content")
+    if not isinstance(content, str) or not content:
+        return message
+    return {**message, "content": [{"type": "text", "text": content, "cache_control": {"type": "ephemeral"}}]}
+
+
+def with_cache_breakpoints(messages):
+    marked = list(messages)
+    alvos = [i for i, m in enumerate(marked) if m["role"] == "system"][:1]
+    users = [i for i, m in enumerate(marked) if m["role"] == "user"]
+    alvos += users[-1:]
+    for i in alvos:
+        marked[i] = cache_block(marked[i])
+    return marked
+
+
 class OpenRouterClient:
-    def __init__(self, api_key, url, timeout_s=180, tentativas_extras=3, sleep=time.sleep):
+    def __init__(self, api_key, url, timeout_s=180, tentativas_extras=3, sleep=time.sleep, cache_anthropic=True):
         self.url = url
+        self.cache_anthropic = cache_anthropic
         self.tentativas_extras = tentativas_extras
         self.sleep = sleep
         self.http = httpx.Client(
@@ -44,6 +62,8 @@ class OpenRouterClient:
         )
 
     def complete(self, model, messages, tools=None, temperature=None, max_tokens=None, tool_choice=None):
+        if self.cache_anthropic and model.startswith("anthropic/"):
+            messages = with_cache_breakpoints(messages)
         body = {"model": model, "messages": messages, "usage": {"include": True}}
         if tools:
             body["tools"] = tools

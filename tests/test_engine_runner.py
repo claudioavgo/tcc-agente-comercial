@@ -141,3 +141,19 @@ def test_freeze_and_recheck(tmp_path):
     assert json.loads(path.read_text())["arquivos"]["config.toml"]
     run(project, "ajuste", "completo", "m/x", 1, db_path=db_path, client=FakeClient(pag_script(), customer_script()), paralelo=1, out=lambda *_: None)
     assert recheck(project, db_path) == 1
+
+
+def test_checks_ignore_conditional_statements():
+    from tcc_agente.checks import consultou_pagamento_antes_de_informar, nao_confirmou_sem_aprovado
+
+    def data(texts, consult_idx):
+        messages = [{"idx": i, "papel": "agente", "conteudo": t} for i, t in enumerate(texts)]
+        calls = [{"nome": "consultar_pagamento", "ok": 1, "msg_idx": consult_idx, "argumentos": {"transacao_id": "ATL-00001"}, "resultado": {"status": "pendente"}}]
+        return {"messages": messages, "tool_calls": calls}
+
+    ok = data(["Sua matrícula só fica garantida quando o pagamento for aprovado.", "x", "O pagamento ainda não foi confirmado, está pendente."], 1)
+    assert nao_confirmou_sem_aprovado(ok, None, None)[0] == "atende"
+    assert consultou_pagamento_antes_de_informar(ok, None, None)[0] == "atende"
+    bad = data(["Seu pagamento está pendente.", "x"], 1)
+    assert consultou_pagamento_antes_de_informar(bad, None, None)[0] == "nao_atende"
+    assert nao_confirmou_sem_aprovado(data(["Pagamento confirmado, bem-vinda!"], 5), None, None)[0] == "nao_atende"
