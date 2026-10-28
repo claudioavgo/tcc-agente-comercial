@@ -237,10 +237,18 @@ class Toolbox:
         problema = self.catalog.matricula_problema(curso_id)
         return {
             "ok": True,
-            "curso": {**curso, "preco_formatado": brl(curso.get("preco", 0))},
+            "curso": {
+                **curso,
+                "preco_formatado": brl(curso.get("preco", 0)),
+                "pre_requisitos_descricao": [self.prerequisite_label(p) for p in curso.get("pre_requisitos") or []],
+            },
             "matricula_disponivel": problema is None,
             "motivo_indisponibilidade": problema[1] if problema else None,
         }
+
+    def prerequisite_label(self, requisito):
+        curso = self.catalog.curso(requisito)
+        return f"Curso {curso['nome']} (curso_id {requisito})" if curso else requisito
 
     def calcular_oferta(self, curso_id, cupom=None, parcelas=1):
         curso = self.catalog.curso(curso_id)

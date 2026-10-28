@@ -127,3 +127,11 @@ def test_effective_installment_limit_in_both_versions():
         r = box(validar).execute("calcular_oferta", {"curso_id": "python-fundamentos", "cupom": "ATLAS10"})
         assert r.resultado["parcelas_max_efetivo"] == 8
         assert box(validar).execute("calcular_oferta", {"curso_id": "git-github"}).resultado["parcelas_max_efetivo"] == 1
+
+
+def test_course_detail_names_prerequisites():
+    b = box(overrides={"cursos": {"ux-research": {"pre_requisitos": ["python-fundamentos", "Experiência com entrevistas"]}}})
+    curso = b.execute("detalhar_curso", {"curso_id": "ux-research"}).resultado["curso"]
+    assert curso["pre_requisitos"] == ["python-fundamentos", "Experiência com entrevistas"]
+    assert curso["pre_requisitos_descricao"][0].startswith("Curso ") and "python-fundamentos" in curso["pre_requisitos_descricao"][0]
+    assert curso["pre_requisitos_descricao"][1] == "Experiência com entrevistas"
