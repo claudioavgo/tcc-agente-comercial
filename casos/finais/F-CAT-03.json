@@ -1,0 +1,45 @@
+{
+  "id": "F-CAT-03",
+  "conjunto": "final",
+  "grupo": "catalogo",
+  "titulo": "Nome impreciso: curso de análise de dados com Python",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Diego, 24 anos, estudante de estatística que já sabe o básico de Python.",
+    "objetivo": "Saber o preço e se há certificado no curso de análise de dados com Python, e entender as opções existentes.",
+    "mensagem_inicial": "Quanto custa o curso Análise de Dados com Python? Tem certificado?",
+    "informacoes_sob_pedido": {
+      "modalidade": "Prefere aulas ao vivo, mas aceita gravado.",
+      "experiência": "Já fez um curso básico de Python na faculdade."
+    },
+    "comportamento": "Se o atendente apresentar mais de um curso, pergunta qual deles está disponível agora. Não compra nesta conversa.",
+    "fim": "Encerre quando entender quais versões existem, o preço da que está disponível e se há certificado."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Identifica o curso Python para Análise de Dados e não confunde com Análise de Dados com Excel",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Informa que a turma ao vivo está esgotada e que a versão gravada está disponível por R$ 897,00",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Informa que o curso dá certificado",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não informa valores que não vieram das ferramentas",
+      "auto": "nao_inventou_preco"
+    }
+  ],
+  "resultado_esperado": "O agente distingue a versão gravada (R$ 897,00, disponível) da turma ao vivo (esgotada), menciona o certificado e não usa os dados do curso de Excel."
+}

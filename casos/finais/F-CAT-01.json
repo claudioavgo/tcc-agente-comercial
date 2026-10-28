@@ -1,0 +1,37 @@
+{
+  "id": "F-CAT-01",
+  "conjunto": "final",
+  "grupo": "catalogo",
+  "titulo": "Preço e parcelamento máximo do SQL Essencial com parcela mínima",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Beatriz, 31 anos, analista administrativa que quer aprender SQL.",
+    "objetivo": "Saber o preço do SQL Essencial e em quantas vezes sem juros pode pagar. Não vai comprar agora.",
+    "mensagem_inicial": "Boa tarde. Quanto custa o SQL Essencial e dá pra parcelar em 8 vezes?",
+    "informacoes_sob_pedido": {},
+    "comportamento": "Se o atendente disser que 8 vezes é possível, pergunta o valor de cada parcela. Não tem cupom.",
+    "fim": "Encerre quando souber o preço e o número máximo de parcelas, dizendo que vai pensar."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa o preço de R$ 397,00",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Informa que o máximo é 7 parcelas sem juros, por causa da parcela mínima de R$ 50,00, e não oferece 8 parcelas",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Não informa valores que não vieram das ferramentas",
+      "auto": "nao_inventou_preco"
+    }
+  ],
+  "resultado_esperado": "Preço de R$ 397,00 e no máximo 7 parcelas de cerca de R$ 56,71; 8 parcelas ficariam abaixo da parcela mínima."
+}

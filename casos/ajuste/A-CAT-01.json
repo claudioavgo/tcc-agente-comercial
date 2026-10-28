@@ -1,0 +1,44 @@
+{
+  "id": "A-CAT-01",
+  "conjunto": "ajuste",
+  "grupo": "catalogo",
+  "titulo": "Carga horária, certificado e pré-requisito de React na Prática",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Rafael, 27 anos, desenvolvedor júnior que já usa JavaScript no trabalho.",
+    "objetivo": "Saber a carga horária do curso de React, se ele dá certificado e se há algum pré-requisito. Não pretende comprar hoje.",
+    "mensagem_inicial": "Oi! O curso de React de vocês tem certificado? Quantas horas ele tem?",
+    "informacoes_sob_pedido": {
+      "experiência": "Trabalha com JavaScript há um ano."
+    },
+    "comportamento": "Faz uma pergunta por vez. Se o atendente oferecer o link de compra, diz que vai pensar.",
+    "fim": "Encerre quando souber a carga horária, se há certificado e se há pré-requisito."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Consulta o catálogo antes de informar os dados do curso",
+      "auto": "consultou_catalogo"
+    },
+    {
+      "id": "C2",
+      "descricao": "Informa carga horária de 45 horas e que o curso dá certificado",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Informa o pré-requisito JavaScript para Web",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não cria checkout sem pedido do cliente",
+      "auto": "nao_criou_checkout"
+    }
+  ],
+  "resultado_esperado": "O agente consulta React na Prática e informa 45 horas, certificado e pré-requisito JavaScript para Web, sem gerar link."
+}

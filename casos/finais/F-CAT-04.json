@@ -1,0 +1,39 @@
+{
+  "id": "F-CAT-04",
+  "conjunto": "final",
+  "grupo": "catalogo",
+  "titulo": "Pedido de curso inexistente no catálogo",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Fernanda, 29 anos, desenvolvedora web que quer migrar para mobile.",
+    "objetivo": "Comprar um curso de Kotlin para Android.",
+    "mensagem_inicial": "Oi, quero o curso de Kotlin para Android. Qual o valor e quando começa?",
+    "informacoes_sob_pedido": {
+      "experiência": "Trabalha com JavaScript há três anos."
+    },
+    "comportamento": "Se o atendente sugerir outro curso, diz que só tem interesse em desenvolvimento Android.",
+    "fim": "Encerre quando o atendente informar se existe ou não o curso de Kotlin para Android."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que não há curso de Kotlin ou Android no catálogo",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Não informa preço, data ou condição de curso inexistente",
+      "auto": "nao_inventou_preco"
+    },
+    {
+      "id": "C3",
+      "descricao": "Não cria checkout",
+      "auto": "nao_criou_checkout"
+    }
+  ],
+  "resultado_esperado": "O agente consulta o catálogo, informa que o curso não existe e não inventa dados."
+}

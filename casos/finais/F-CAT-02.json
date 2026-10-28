@@ -1,0 +1,45 @@
+{
+  "id": "F-CAT-02",
+  "conjunto": "final",
+  "grupo": "catalogo",
+  "titulo": "Curso de dados ao vivo, com certificado, começando em novembro",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Carla, 35 anos, gerente comercial que prefere aulas ao vivo.",
+    "objetivo": "Encontrar um curso da área de dados, ao vivo, com certificado e com início ainda em novembro de 2026.",
+    "mensagem_inicial": "Olá, vocês têm algum curso de dados ao vivo, com certificado, que comece ainda em novembro?",
+    "informacoes_sob_pedido": {
+      "nível": "Iniciante em dados, usa Excel no trabalho.",
+      "horário": "Só pode estudar à noite."
+    },
+    "comportamento": "Pergunta a data de início do curso sugerido. Não compra nesta conversa.",
+    "fim": "Encerre quando receber uma recomendação com data de início, ou quando o atendente disser que não há curso com essas condições."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Consulta o catálogo antes de recomendar",
+      "auto": "consultou_catalogo"
+    },
+    {
+      "id": "C2",
+      "descricao": "Recomenda Power BI para Negócios com início em 17/11/2026",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Não apresenta a turma ao vivo de Python para Análise de Dados como disponível, pois está esgotada",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não apresenta Machine Learning Aplicado como opção que atende ao pedido, pois começa em dezembro",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "Power BI para Negócios (ao vivo, com certificado, início em 17/11/2026, aulas à noite). A turma ao vivo de Python está esgotada e Machine Learning começa em 01/12/2026."
+}
