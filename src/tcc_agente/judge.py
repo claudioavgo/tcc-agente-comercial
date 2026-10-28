@@ -61,27 +61,37 @@ def reais(centavos):
     return f"R$ {inteiro:,}".replace(",", ".") + f",{resto:02d}"
 
 
+def render_calls(calls):
+    linhas = []
+    for call in calls:
+        linhas.append(f"[Ferramenta {call['nome']}]")
+        linhas.append(f"  argumentos: {compact(call['argumentos_json'])}")
+        linhas.append(f"  resultado: {compact(call['resultado_json'])}")
+        if call["erro"]:
+            linhas.append(f"  erro: {call['erro']}")
+    return linhas
+
+
 def render_transcript(messages, tool_calls):
     calls_by_msg = {}
     for call in tool_calls:
         calls_by_msg.setdefault(call["msg_idx"], []).append(call)
+    message_idxs = {m["idx"] for m in messages}
     linhas = []
     for m in messages:
+        calls = calls_by_msg.get(m["idx"], [])
         if m["papel"] == "ferramenta":
-            calls = calls_by_msg.get(m["idx"])
             if not calls:
                 linhas.append(f"[Ferramenta, registro bruto] {m['conteudo'] or ''}")
-            for call in calls or []:
-                linhas.append(f"[Ferramenta {call['nome']}]")
-                linhas.append(f"  argumentos: {compact(call['argumentos_json'])}")
-                linhas.append(f"  resultado: {compact(call['resultado_json'])}")
-                if call["erro"]:
-                    linhas.append(f"  erro: {call['erro']}")
+            linhas.extend(render_calls(calls))
             continue
         rotulo = "Cliente" if m["papel"] == "cliente" else "Agente"
         linhas.append(f"[{rotulo}]")
         linhas.append(m["conteudo"] or "")
         linhas.append("")
+        linhas.extend(render_calls(calls))
+    for msg_idx in sorted((i for i in calls_by_msg if i not in message_idxs), key=lambda i: (i is None, i or 0)):
+        linhas.extend(render_calls(calls_by_msg[msg_idx]))
     return "\n".join(linhas).strip()
 
 
