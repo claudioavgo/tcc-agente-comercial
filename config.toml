@@ -31,3 +31,14 @@ congelamento = "data/congelamento.json"
 
 [runner]
 paralelo = 4
+
+[juiz]
+modelo = "google/gemini-4-argon"
+temperatura = 0
+semente = 20261028
+max_tokens = 16000
+tentativas_json = 3
+prompt = "prompts/juiz.md"
+congelamento = "data/congelamento-juiz.json"
+paralelo = 8
+teto_usd = 10.0

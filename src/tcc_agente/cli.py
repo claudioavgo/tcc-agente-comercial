@@ -40,6 +40,32 @@ def cmd_exportar(args, project):
     return 0
 
 
+def cmd_juiz(args, project):
+    from .judge import JudgeConfig, check_frozen, judge_runs
+
+    cfg = JudgeConfig.from_project(project)
+    if args.conjunto == "final":
+        check_frozen(project.root / project.config["juiz"]["congelamento"], cfg)
+    codigos = [c.strip() for c in args.codigos.split(",")] if args.codigos else None
+    estado = judge_runs(
+        args.db or project.path("db"), project.path("casos"), cfg, project.client(), args.conjunto,
+        paralelo=args.paralelo or project.config["juiz"].get("paralelo", 4),
+        teto_usd=args.teto_usd if args.teto_usd is not None else project.config["juiz"].get("teto_usd"),
+        refazer=args.refazer, codigos=codigos,
+    )
+    return 1 if estado["falhas"] or estado["parado"] else 0
+
+
+def cmd_congelar_juiz(args, project):
+    from .judge import JudgeConfig, freeze
+
+    cfg = JudgeConfig.from_project(project)
+    path = project.root / project.config["juiz"]["congelamento"]
+    data = freeze(project, cfg, path)
+    print(f"Juiz congelado em {path} (prompt {data['prompt_sha256'][:12]}, commit {data['git_commit']}).")
+    return 0
+
+
 def cmd_julgar(args, project):
     from .judge_app import serve
 
@@ -80,6 +106,18 @@ def parser():
     e.add_argument("--db")
     e.add_argument("--saida")
     e.set_defaults(fn=cmd_exportar)
+
+    jz = sub.add_parser("juiz", help="julga execuções com o juiz automático")
+    jz.add_argument("--conjunto", choices=["ajuste", "final"], default="final")
+    jz.add_argument("--db")
+    jz.add_argument("--paralelo", type=int)
+    jz.add_argument("--teto-usd", type=float)
+    jz.add_argument("--refazer", action="store_true")
+    jz.add_argument("--codigos", help="códigos cegos separados por vírgula")
+    jz.set_defaults(fn=cmd_juiz)
+
+    cj = sub.add_parser("congelar-juiz", help="grava data/congelamento-juiz.json")
+    cj.set_defaults(fn=cmd_congelar_juiz)
 
     j = sub.add_parser("julgar", help="abre a interface de julgamento")
     j.add_argument("--db")

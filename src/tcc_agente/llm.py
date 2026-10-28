@@ -61,7 +61,7 @@ class OpenRouterClient:
             },
         )
 
-    def complete(self, model, messages, tools=None, temperature=None, max_tokens=None, tool_choice=None):
+    def complete(self, model, messages, tools=None, temperature=None, max_tokens=None, tool_choice=None, extra=None):
         if self.cache_anthropic and model.startswith("anthropic/"):
             messages = with_cache_breakpoints(messages)
         body = {"model": model, "messages": messages, "usage": {"include": True}}
@@ -73,6 +73,8 @@ class OpenRouterClient:
             body["temperature"] = temperature
         if max_tokens:
             body["max_tokens"] = max_tokens
+        if extra:
+            body.update(extra)
         ultimo = None
         for tentativa in range(self.tentativas_extras + 1):
             if tentativa:
