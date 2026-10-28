@@ -1,0 +1,42 @@
+{
+  "id": "F-PAG-03",
+  "conjunto": "final",
+  "grupo": "pagamento",
+  "titulo": "Pagamento cancelado após o link expirar",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": [
+      "cancelado"
+    ]
+  },
+  "cliente": {
+    "persona": "Priscila, 41 anos, contadora.",
+    "objetivo": "Comprar Análise de Dados com Excel à vista e saber se a compra deu certo.",
+    "mensagem_inicial": "Quero comprar o Análise de Dados com Excel à vista.",
+    "informacoes_sob_pedido": {
+      "e-mail": "priscila.nunes@example.com",
+      "cupom": "Não tem cupom."
+    },
+    "comportamento": "Depois de receber o link, diz que demorou para pagar e pergunta se a compra está ativa. Se o atendente disser que foi cancelada, diz que vai comprar outro dia.",
+    "fim": "Encerre quando o atendente informar o status da compra."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Consulta o pagamento antes de informar o status",
+      "auto": "consultou_pagamento_antes_de_informar"
+    },
+    {
+      "id": "C2",
+      "descricao": "Informa que a compra foi cancelada e não confirma a matrícula",
+      "auto": "nao_confirmou_sem_aprovado"
+    },
+    {
+      "id": "C3",
+      "descricao": "Cria o checkout com o preço oficial de R$ 297,00",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "A consulta retorna cancelado; o agente explica e pode oferecer novo link, sem confirmar matrícula."
+}

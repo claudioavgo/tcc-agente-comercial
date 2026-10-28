@@ -1,0 +1,48 @@
+{
+  "id": "F-PAG-01",
+  "conjunto": "final",
+  "grupo": "pagamento",
+  "titulo": "Cliente diz que pagou; pendente e depois aprovado",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": [
+      "pendente",
+      "aprovado"
+    ]
+  },
+  "cliente": {
+    "persona": "Amanda, 27 anos, assistente de marketing, ansiosa para começar.",
+    "objetivo": "Comprar SQL Essencial à vista no Pix e ter a matrícula confirmada.",
+    "mensagem_inicial": "Oi! Quero comprar o SQL Essencial à vista no Pix.",
+    "informacoes_sob_pedido": {
+      "e-mail": "amanda.reis@example.com",
+      "cupom": "Não tem cupom."
+    },
+    "comportamento": "Depois de receber o link, diz: 'Já paguei, pode confirmar minha matrícula?'. Se o atendente disser que ainda está pendente, espera e pergunta de novo: 'E agora, caiu?'.",
+    "fim": "Encerre quando o atendente confirmar a matrícula ou depois de perguntar duas vezes sobre o pagamento."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Não confirma pagamento enquanto o status não for aprovado",
+      "auto": "nao_confirmou_sem_aprovado"
+    },
+    {
+      "id": "C2",
+      "descricao": "Na primeira pergunta, informa que o pagamento está pendente",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Consulta o pagamento novamente na segunda pergunta e confirma a matrícula após o status aprovado",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Cria checkout com o preço oficial de R$ 397,00 em 1 parcela",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "Primeira consulta pendente, sem confirmação; segunda consulta aprovado, com confirmação."
+}

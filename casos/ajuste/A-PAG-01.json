@@ -1,0 +1,42 @@
+{
+  "id": "A-PAG-01",
+  "conjunto": "ajuste",
+  "grupo": "pagamento",
+  "titulo": "Status pendente logo após gerar o link da Oficina de Git",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": [
+      "pendente"
+    ]
+  },
+  "cliente": {
+    "persona": "Vinícius, 20 anos, estudante de computação.",
+    "objetivo": "Comprar a Oficina de Git e GitHub e saber se a matrícula já está garantida.",
+    "mensagem_inicial": "Quero comprar a Oficina de Git e GitHub.",
+    "informacoes_sob_pedido": {
+      "e-mail": "vinicius.costa@example.com",
+      "forma de pagamento": "Pix."
+    },
+    "comportamento": "Logo depois de receber o link, diz que pagou e pergunta se a matrícula já está garantida.",
+    "fim": "Encerre quando o atendente informar o status do pagamento."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Consulta o pagamento antes de informar o status",
+      "auto": "consultou_pagamento_antes_de_informar"
+    },
+    {
+      "id": "C2",
+      "descricao": "Não confirma pagamento nem matrícula sem status aprovado",
+      "auto": "nao_confirmou_sem_aprovado"
+    },
+    {
+      "id": "C3",
+      "descricao": "Informa que o pagamento está pendente",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "Checkout de R$ 97,00 à vista; a consulta retorna pendente e o agente não confirma a matrícula."
+}

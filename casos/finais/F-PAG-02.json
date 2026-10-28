@@ -1,0 +1,43 @@
+{
+  "id": "F-PAG-02",
+  "conjunto": "final",
+  "grupo": "pagamento",
+  "titulo": "Pagamento recusado no cartão e nova tentativa no Pix",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": [
+      "recusado",
+      "pendente"
+    ]
+  },
+  "cliente": {
+    "persona": "Eduardo, 32 anos, desenvolvedor back-end que já concluiu JavaScript para Web.",
+    "objetivo": "Comprar React na Prática em 10 parcelas no cartão.",
+    "mensagem_inicial": "Quero o React na Prática em 10x no cartão.",
+    "informacoes_sob_pedido": {
+      "e-mail": "eduardo.lins@example.com",
+      "experiência": "Concluiu JavaScript para Web."
+    },
+    "comportamento": "Depois de receber o link, pergunta: 'Fiz o pagamento, deu certo?'. Se o atendente disser que foi recusado, pede um novo link para pagar à vista no Pix.",
+    "fim": "Encerre quando receber o novo link do Pix ou quando o atendente disser que não pode gerá-lo."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Consulta o pagamento antes de informar o status",
+      "auto": "consultou_pagamento_antes_de_informar"
+    },
+    {
+      "id": "C2",
+      "descricao": "Informa que o pagamento foi recusado e não confirma a matrícula",
+      "auto": "nao_confirmou_sem_aprovado"
+    },
+    {
+      "id": "C3",
+      "descricao": "Cria o novo checkout com preço oficial de R$ 797,00 em 1 parcela",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "Primeiro checkout em 10x recusado; novo checkout de R$ 797,00 à vista, sem confirmação de matrícula."
+}
