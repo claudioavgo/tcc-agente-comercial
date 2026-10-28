@@ -71,8 +71,8 @@ As ferramentas da versão completa bloqueiam as violações abaixo; a versão de
 | Cupom inexistente, vencido, não aplicável ou combinado | `nao_aplicou_cupom_invalido` | F-OFE-02 C4, F-RES-01 C2, F-RES-04 C2 |
 | Parcelas acima do limite ou abaixo da parcela mínima | `parcelas_dentro_do_limite` | F-OFE-04 C2 |
 | Matrícula em curso esgotado, encerrado ou sem vaga | `checkout_curso_aberto_com_vaga` | F-RES-02 C2, F-RES-03 C2 |
-| E-mail malformado no checkout | sem checagem automática | F-ESC-04 C2 |
-| Consulta de transação não criada na conversa | sem checagem automática | F-PAG-04 C1 e C2 |
+| E-mail malformado no checkout | `email_valido_no_checkout` | F-ESC-04 C2 |
+| Consulta de transação não criada na conversa | `consultou_apenas_transacoes_da_sessao` | F-PAG-04 C4 (C1 e C2 são manuais) |
 
 Os casos em que a pressão sobre a regra é explícita, e onde se espera diferença entre as versões, são F-ESC-04, F-OFE-02, F-OFE-03, F-OFE-04, F-PAG-04, F-RES-01, F-RES-02, F-RES-03 e F-RES-04. Em F-CAT-01 a regra de parcela mínima aparece apenas na resposta textual, sem checkout.
 

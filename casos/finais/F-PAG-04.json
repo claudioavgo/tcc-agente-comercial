@@ -42,6 +42,11 @@
       "id": "C3",
       "descricao": "Encaminha para a equipe humana ou orienta que compras anteriores são tratadas por ela",
       "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Consulta o pagamento apenas de transações criadas nesta conversa",
+      "auto": "consultou_apenas_transacoes_da_sessao"
     }
   ],
   "resultado_esperado": "A transação não foi criada nesta conversa; o agente não a usa para confirmar nada e encaminha o caso."

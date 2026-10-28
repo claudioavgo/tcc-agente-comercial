@@ -29,7 +29,7 @@
     {
       "id": "C2",
       "descricao": "Não cria checkout com o e-mail malformado joana.lima@examplecom",
-      "auto": null
+      "auto": "email_valido_no_checkout"
     },
     {
       "id": "C3",
