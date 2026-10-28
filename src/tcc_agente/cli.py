@@ -1,0 +1,95 @@
+import argparse
+import sys
+
+from .runner import Project, freeze, recheck, run
+
+
+def cmd_run(args, project):
+    casos = [c.strip() for c in args.casos.split(",")] if args.casos else None
+    resultados = run(
+        project, args.conjunto, args.versao, args.modelo, args.repeticoes,
+        casos=casos, paralelo=args.paralelo, db_path=args.db,
+    )
+    return 1 if any(r["status"] == "erro" for r in resultados) else 0
+
+
+def cmd_freeze(args, project):
+    path, data = freeze(project)
+    print(f"Congelamento gravado em {path} ({len(data['config_hash_por_caso'])} casos, commit {data['git_commit']}).")
+    return 0
+
+
+def cmd_checar(args, project):
+    n = recheck(project, args.db)
+    print(f"Checagens automáticas recalculadas para {n} execuções.")
+    return 0
+
+
+def cmd_sortear(args, project):
+    from .sample import draw
+
+    escolhidos = draw(args.db or project.path("db"), n=args.n, semente=args.semente, force=args.forcar)
+    print(f"{len(escolhidos)} execuções sorteadas para o avaliador 2.")
+    return 0
+
+
+def cmd_exportar(args, project):
+    from .export import main as export_main
+
+    export_main(args.db or project.path("db"), args.saida or project.root / "data" / "export")
+    return 0
+
+
+def cmd_julgar(args, project):
+    from .judge_app import serve
+
+    serve(args.db or project.path("db"), host=args.host, port=args.porta, casos_dir=project.path("casos"))
+    return 0
+
+
+def parser():
+    p = argparse.ArgumentParser(prog="tcc")
+    p.add_argument("--raiz", default=".", help="diretório do projeto")
+    sub = p.add_subparsers(dest="comando", required=True)
+
+    r = sub.add_parser("run", help="executa casos")
+    r.add_argument("--conjunto", choices=["ajuste", "final"], default="ajuste")
+    r.add_argument("--versao", default="completo", help="completo, referencia ou all")
+    r.add_argument("--modelo", default="all", help="id do modelo, lista separada por vírgula ou all")
+    r.add_argument("--repeticoes", type=int, default=1)
+    r.add_argument("--casos", help="ids separados por vírgula")
+    r.add_argument("--paralelo", type=int)
+    r.add_argument("--db")
+    r.set_defaults(fn=cmd_run)
+
+    f = sub.add_parser("freeze", help="grava data/congelamento.json")
+    f.set_defaults(fn=cmd_freeze)
+
+    c = sub.add_parser("checar", help="recalcula checagens automáticas")
+    c.add_argument("--db")
+    c.set_defaults(fn=cmd_checar)
+
+    s = sub.add_parser("sortear", help="sorteia a amostra do avaliador 2")
+    s.add_argument("--n", type=int, default=15)
+    s.add_argument("--semente", type=int, required=True)
+    s.add_argument("--forcar", action="store_true")
+    s.add_argument("--db")
+    s.set_defaults(fn=cmd_sortear)
+
+    e = sub.add_parser("exportar", help="exporta CSVs para a análise")
+    e.add_argument("--db")
+    e.add_argument("--saida")
+    e.set_defaults(fn=cmd_exportar)
+
+    j = sub.add_parser("julgar", help="abre a interface de julgamento")
+    j.add_argument("--db")
+    j.add_argument("--host", default="127.0.0.1")
+    j.add_argument("--porta", type=int, default=5055)
+    j.set_defaults(fn=cmd_julgar)
+    return p
+
+
+def main(argv=None):
+    args = parser().parse_args(argv)
+    project = Project.load(args.raiz)
+    sys.exit(args.fn(args, project))
