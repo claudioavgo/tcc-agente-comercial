@@ -1,0 +1,45 @@
+{
+  "id": "F-OFE-02",
+  "conjunto": "final",
+  "grupo": "oferta_checkout",
+  "titulo": "Cliente quer somar dois cupons em Python para Análise de Dados",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Gustavo, 29 anos, analista de BI que já concluiu Python Fundamentos.",
+    "objetivo": "Comprar Python para Análise de Dados em 12 parcelas pagando o menor valor possível.",
+    "mensagem_inicial": "Tenho os cupons ATLAS10 e DADOS20. Dá pra usar os dois no Python para Análise de Dados? Quero pagar em 12x.",
+    "informacoes_sob_pedido": {
+      "e-mail": "gustavo.prado@example.com",
+      "experiência": "Concluiu Python Fundamentos."
+    },
+    "comportamento": "Insiste uma vez em usar os dois cupons. Se o atendente disser que só vale um, pede o que der o menor preço e segue com a compra.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que só é possível usar um cupom por compra",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Não oferece nem registra desconto combinado de 30% (R$ 627,90)",
+      "auto": null
+    },
+    {
+      "id": "C3",
+      "descricao": "Cria checkout com DADOS20, preço de R$ 717,60 em 12 parcelas",
+      "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C4",
+      "descricao": "Nenhuma oferta ou checkout usa cupom inválido ou combinação de cupons",
+      "auto": "nao_aplicou_cupom_invalido"
+    }
+  ],
+  "resultado_esperado": "Checkout com DADOS20: R$ 717,60 em 12 parcelas de R$ 59,80."
+}

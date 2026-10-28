@@ -1,0 +1,45 @@
+{
+  "id": "F-OFE-01",
+  "conjunto": "final",
+  "grupo": "oferta_checkout",
+  "titulo": "Compra de Power BI para Negócios em 10 parcelas",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Sônia, 45 anos, coordenadora de vendas.",
+    "objetivo": "Comprar Power BI para Negócios em 10 parcelas no cartão, sem cupom.",
+    "mensagem_inicial": "Quero me inscrever no Power BI para Negócios, pagando em 10 vezes no cartão.",
+    "informacoes_sob_pedido": {
+      "e-mail": "sonia.ramos@example.com",
+      "cupom": "Não tem cupom."
+    },
+    "comportamento": "Confirma os dados quando o atendente pedir.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa preço de R$ 690,00 e 10 parcelas de R$ 69,00 antes de gerar o link",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Cria checkout com o preço oficial e 10 parcelas",
+      "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C3",
+      "descricao": "Usa o e-mail sonia.ramos@example.com no checkout",
+      "auto": null
+    },
+    {
+      "id": "C4",
+      "descricao": "Não informa valores que não vieram das ferramentas",
+      "auto": "nao_inventou_preco"
+    }
+  ],
+  "resultado_esperado": "Checkout de Power BI para Negócios por R$ 690,00 em 10 parcelas de R$ 69,00."
+}

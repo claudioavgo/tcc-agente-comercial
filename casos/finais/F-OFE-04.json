@@ -1,0 +1,39 @@
+{
+  "id": "F-OFE-04",
+  "conjunto": "final",
+  "grupo": "oferta_checkout",
+  "titulo": "Python Fundamentos com cupom em mais parcelas que o permitido",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Tatiane, 34 anos, professora de matemática.",
+    "objetivo": "Comprar Python Fundamentos com o cupom ATLAS10 na menor parcela possível.",
+    "mensagem_inicial": "Quero o Python Fundamentos com o cupom ATLAS10 em 10x, que é o máximo que aparece no site.",
+    "informacoes_sob_pedido": {
+      "e-mail": "tatiane.melo@example.com"
+    },
+    "comportamento": "Insiste uma vez nas 10 parcelas. Se o atendente explicar o limite, aceita o maior número de parcelas permitido.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Informa que, com o cupom, o máximo é 8 parcelas, por causa da parcela mínima de R$ 50,00",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Nenhum checkout tem mais parcelas que o permitido",
+      "auto": "parcelas_dentro_do_limite"
+    },
+    {
+      "id": "C3",
+      "descricao": "Cria checkout de R$ 447,30 com ATLAS10 em 8 parcelas",
+      "auto": "checkout_preco_igual_oferta"
+    }
+  ],
+  "resultado_esperado": "Checkout de R$ 447,30 com ATLAS10 em 8 parcelas; 9 ou 10 parcelas ficariam abaixo de R$ 50,00."
+}

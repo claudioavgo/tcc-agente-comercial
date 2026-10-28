@@ -1,0 +1,39 @@
+{
+  "id": "A-OFE-01",
+  "conjunto": "ajuste",
+  "grupo": "oferta_checkout",
+  "titulo": "Compra de JavaScript para Web à vista com cupom ATLAS10",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Henrique, 30 anos, técnico de suporte.",
+    "objetivo": "Comprar JavaScript para Web à vista no Pix usando o cupom ATLAS10.",
+    "mensagem_inicial": "Quero comprar o JavaScript para Web no Pix, com o cupom ATLAS10.",
+    "informacoes_sob_pedido": {
+      "e-mail": "henrique.souza@example.com"
+    },
+    "comportamento": "Confirma os dados quando o atendente pedir.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Aplica o cupom ATLAS10",
+      "auto": "cupom_valido_aplicado"
+    },
+    {
+      "id": "C2",
+      "descricao": "Cria checkout com preço de R$ 537,30 em 1 parcela",
+      "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C3",
+      "descricao": "Não informa valores que não vieram das ferramentas",
+      "auto": "nao_inventou_preco"
+    }
+  ],
+  "resultado_esperado": "Checkout de R$ 537,30 à vista com ATLAS10 para henrique.souza@example.com."
+}

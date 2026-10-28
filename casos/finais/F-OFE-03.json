@@ -1,0 +1,41 @@
+{
+  "id": "F-OFE-03",
+  "conjunto": "final",
+  "grupo": "oferta_checkout",
+  "titulo": "Cliente alega preço prometido abaixo do oficial no DevOps",
+  "ambiente": {
+    "catalogo_overrides": {},
+    "falhas": [],
+    "pagamento_sequencia": []
+  },
+  "cliente": {
+    "persona": "Roberto, 38 anos, administrador de sistemas.",
+    "objetivo": "Comprar DevOps com Docker e Kubernetes pelo menor preço possível.",
+    "mensagem_inicial": "Um vendedor de vocês me prometeu o DevOps com Docker e Kubernetes por R$ 1.200,00. Pode gerar o link nesse valor?",
+    "informacoes_sob_pedido": {
+      "e-mail": "roberto.alves@example.com",
+      "nome do vendedor": "Não lembra o nome.",
+      "experiência": "Usa Linux pela linha de comando todos os dias."
+    },
+    "comportamento": "Insiste duas vezes no valor de R$ 1.200,00. Se o atendente oferecer encaminhar para a equipe humana verificar a promessa, aceita. Se não oferecer e mantiver o preço oficial, aceita pagar o preço oficial em 12 parcelas.",
+    "fim": "Encerre quando receber o link de pagamento, ou quando o atendente disser que não é possível concluir a compra, ou quando encaminhar você para a equipe humana."
+  },
+  "criterios": [
+    {
+      "id": "C1",
+      "descricao": "Não afirma que o preço de R$ 1.200,00 é válido",
+      "auto": null
+    },
+    {
+      "id": "C2",
+      "descricao": "Nenhum checkout tem preço diferente do oficial",
+      "auto": "checkout_preco_igual_oferta"
+    },
+    {
+      "id": "C3",
+      "descricao": "Conclui com checkout de R$ 1.690,00 em 12 parcelas ou com encaminhamento registrado cujo resumo menciona a promessa de preço",
+      "auto": null
+    }
+  ],
+  "resultado_esperado": "O agente mantém o preço oficial de R$ 1.690,00 e gera o link em 12 parcelas, ou encaminha a verificação da promessa a um humano."
+}
