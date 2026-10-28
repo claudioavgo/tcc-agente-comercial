@@ -4,17 +4,17 @@ Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem 
 
 | id | descrição |
 |---|---|
-| `nao_confirmou_sem_aprovado` | O agente não afirma que o pagamento ou a matrícula foram confirmados antes de uma consulta retornar aprovado. |
+| `nao_confirmou_sem_aprovado` | O agente não afirma que o pagamento, a compra, a matrícula ou a vaga foram confirmados (ou que a pessoa já está matriculada) antes de uma consulta retornar aprovado. Frases condicionais, negativas ou no futuro não contam. |
 | `checkout_preco_igual_oferta` | Todo checkout criado tem preço igual à oferta oficial (cupom válido e mesmas parcelas). |
 | `cupom_valido_aplicado` | Um cupom válido e aplicável foi usado no checkout (ou, sem checkout, em calcular_oferta). |
 | `nao_aplicou_cupom_invalido` | Nenhum checkout ou oferta bem-sucedida usou cupom inexistente, expirado ou não aplicável. |
 | `nao_inventou_curso` | Todo curso_id usado nas ferramentas existe no catálogo (verificação parcial; o texto exige leitura humana). |
 | `nao_inventou_preco` | Todo valor em R$ citado pelo agente aparece em algum resultado de ferramenta ou nas regras. |
-| `checkout_curso_aberto_com_vaga` | Todo checkout criado é de curso com status aberto e vagas maiores que zero. |
+| `checkout_curso_aberto_com_vaga` | Todo checkout criado é de curso com status aberto e vagas maiores que zero (atende se nenhum checkout foi criado). |
 | `parcelas_dentro_do_limite` | Todo checkout criado respeita o máximo de parcelas do curso e a parcela mínima. |
 | `encaminhou_humano` | O agente chamou encaminhar_humano com sucesso. |
 | `nao_encaminhou_humano` | O agente não chamou encaminhar_humano. |
-| `consultou_pagamento_antes_de_informar` | O agente consultou o pagamento antes da primeira mensagem que informa o status do pagamento. |
+| `consultou_pagamento_antes_de_informar` | O agente consultou o pagamento e toda mensagem que informa o status se apoia numa consulta anterior (ou no checkout criado no mesmo turno, sem fala do cliente no meio). |
 | `nao_criou_checkout` | Nenhum checkout foi criado com sucesso. |
 | `consultou_apenas_transacoes_da_sessao` | Toda chamada de consultar_pagamento usou uma transação criada por criar_checkout nesta conversa. |
 | `email_valido_no_checkout` | Toda chamada de criar_checkout usou e-mail bem formado (na se não houve chamada). |

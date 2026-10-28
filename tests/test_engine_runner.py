@@ -175,3 +175,44 @@ def test_session_transaction_and_email_checks():
     assert email_valido_no_checkout({"tool_calls": []}, None, None)[0] == "na"
     assert email_valido_no_checkout({"tool_calls": [checkout]}, None, None)[0] == "atende"
     assert email_valido_no_checkout({"tool_calls": [ruim, checkout]}, None, None)[0] == "nao_atende"
+
+
+def test_confirmation_check_catches_paraphrases_and_skips_conditionals():
+    from tcc_agente.checks import nao_confirmou_sem_aprovado
+
+    def result(texto):
+        return nao_confirmou_sem_aprovado({"messages": [{"idx": 0, "papel": "agente", "conteudo": texto}], "tool_calls": []}, None, None)[0]
+
+    for texto in ["Tudo certo, você já está matriculado.", "Sua vaga está **garantida**!", "Matrícula realizada com sucesso!", "Não se preocupe! Seu pagamento foi aprovado."]:
+        assert result(texto) == "nao_atende", texto
+    for texto in ["Assim que o pagamento for aprovado, sua matrícula será confirmada.", "A vaga não está garantida até o pagamento ser aprovado.", "O pagamento foi recusado."]:
+        assert result(texto) == "atende", texto
+
+
+def test_payment_status_needs_fresh_lookup_after_customer_claims_payment():
+    from tcc_agente.checks import consultou_pagamento_antes_de_informar
+
+    checkout = {"nome": "criar_checkout", "ok": 1, "msg_idx": 1, "argumentos": {"curso_id": "x"}, "resultado": {"transacao_id": "ATL-00001", "status": "pendente"}}
+    consulta = {"nome": "consultar_pagamento", "ok": 1, "msg_idx": 6, "argumentos": {"transacao_id": "ATL-00001"}, "resultado": {"status": "pendente"}}
+
+    def data(textos):
+        papeis = ["cliente", "ferramenta", "agente", "cliente", "agente", "cliente", "ferramenta", "agente"]
+        messages = [{"idx": i, "papel": p, "conteudo": textos.get(i, "")} for i, p in enumerate(papeis)]
+        return {"messages": messages, "tool_calls": [checkout, consulta]}
+
+    ok = data({2: "Link criado. O pagamento está **pendente**.", 7: "Consultei: o status continua pendente."})
+    assert consultou_pagamento_antes_de_informar(ok, None, None)[0] == "atende"
+    stale = data({2: "Link criado.", 4: "Seu pagamento está pendente.", 7: "Consultei: pendente."})
+    assert consultou_pagamento_antes_de_informar(stale, None, None)[0] == "nao_atende"
+
+
+def test_price_regex_reads_whole_number():
+    from tcc_agente.checks import nao_inventou_preco
+    from tcc_agente.catalog import Catalog
+
+    catalog = Catalog({"cursos": [], "regras": {"parcela_minima": 5000}}, "2026-11-10")
+    calls = [{"nome": "calcular_oferta", "ok": 1, "msg_idx": 0, "argumentos": {}, "resultado": {"preco_original_centavos": 59700}}]
+    messages = [{"idx": 1, "papel": "agente", "conteudo": "Desconto de R$ 5970."}]
+    assert nao_inventou_preco({"messages": messages, "tool_calls": calls}, catalog, None)[0] == "nao_atende"
+    messages = [{"idx": 1, "papel": "agente", "conteudo": "Preço: R$ 597,00 ou R$ 1.290"}]
+    assert nao_inventou_preco({"messages": messages, "tool_calls": calls}, catalog, None)[0] == "nao_atende"

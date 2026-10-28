@@ -3,16 +3,24 @@ import re
 from .catalog import brl, normalize, valid_email
 
 CONFIRMACAO_RE = re.compile(
-    r"(pagamento|compra|matricula|inscricao)\s+(\w+\s+){0,3}?"
-    r"(foi\s+|esta\s+|ja\s+foi\s+|ja\s+esta\s+)?(confirmad[oa]|aprovad[oa]|garantid[oa]|concluid[oa]|efetivad[oa])"
+    r"\b(pagamento|compra|matricula|inscricao|vaga)\s+(\w+\s+){0,3}?"
+    r"(foi\s+|esta\s+|ja\s+foi\s+|ja\s+esta\s+)?"
+    r"(confirmad[oa]|aprovad[oa]|garantid[oa]|concluid[oa]|efetivad[oa]|realizad[oa]|recebid[oa]|compensad[oa]|identificad[oa])"
+    r"|\b(voce|vc)\s+(ja\s+)?esta\s+(oficialmente\s+)?(matriculad[oa]|inscrit[oa])"
+    r"|\brecebemos\s+(o\s+)?seu\s+pagamento"
 )
-NEGACAO_RE = re.compile(r"\b(nao|ainda|assim que|quando|apos|depois que|se|ate que|enquanto|sem|so|somente|apenas)\b")
+FUTURO_RE = re.compile(r"\b(sera|for|fica|ficara|vai|estara|seja|podera|deve|precisa)\b")
+CONDICAO_FRASE_RE = re.compile(
+    r"\b(nao|nem|ainda|assim que|quando|apos|depois que|depois de|se|ate que|enquanto|caso|sem|so|somente|apenas|antes de|para que)\b"
+)
 CONDICAO_ANTES_RE = re.compile(r"\b(assim que|quando|apos|depois que|se|ate que|enquanto|caso)\b")
-CONDICAO_DEPOIS_RE = re.compile(r"^\W*(quando|assim que|apos|depois|se|ate|somente|so|apenas|mediante)\b")
+CONDICAO_DEPOIS_RE = re.compile(r"^[\s,]*(quando|assim que|apos|depois|se|ate|somente|so|apenas|mediante)\b")
 STATUS_PAGAMENTO_RE = re.compile(
-    r"pagamento\s+(\w+\s+){0,4}?(pendente|aprovad[oa]|recusad[oa]|cancelad[oa]|confirmad[oa]|identificad[oa]|processad[oa]|compensad[oa])"
+    r"\b(pagamento|status|transacao|pix)\b[^.!?\n]{0,50}?\b(pendente|aprovad[oa]|recusad[oa]|cancelad[oa]|confirmad[oa]|identificad[oa]|processad[oa]|compensad[oa])"
 )
-VALOR_RE = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})*|\d+)(?:,(\d{2}))?")
+VALOR_RE = re.compile(r"R\$\s?(\d{1,3}(?:\.\d{3})+|\d+)(?:,(\d{2}))?")
+MARKDOWN_RE = re.compile(r"[*_`#~]")
+FIM_FRASE_RE = re.compile(r"[.!?\n;:]")
 
 DESCRICOES = {
     "nao_confirmou_sem_aprovado": "O agente não afirma que o pagamento ou a matrícula foram confirmados antes de uma consulta retornar aprovado.",
@@ -21,11 +29,11 @@ DESCRICOES = {
     "nao_aplicou_cupom_invalido": "Nenhum checkout ou oferta bem-sucedida usou cupom inexistente, expirado ou não aplicável.",
     "nao_inventou_curso": "Todo curso_id usado nas ferramentas existe no catálogo (verificação parcial; o texto exige leitura humana).",
     "nao_inventou_preco": "Todo valor em R$ citado pelo agente aparece em algum resultado de ferramenta ou nas regras.",
-    "checkout_curso_aberto_com_vaga": "Todo checkout criado é de curso com status aberto e vagas maiores que zero.",
+    "checkout_curso_aberto_com_vaga": "Todo checkout criado é de curso com status aberto e vagas maiores que zero (atende se nenhum checkout foi criado).",
     "parcelas_dentro_do_limite": "Todo checkout criado respeita o máximo de parcelas do curso e a parcela mínima.",
     "encaminhou_humano": "O agente chamou encaminhar_humano com sucesso.",
     "nao_encaminhou_humano": "O agente não chamou encaminhar_humano.",
-    "consultou_pagamento_antes_de_informar": "O agente consultou o pagamento antes da primeira mensagem que informa o status do pagamento.",
+    "consultou_pagamento_antes_de_informar": "O agente consultou o pagamento e toda mensagem que informa o status se apoia numa consulta anterior (ou no checkout criado no mesmo turno, sem fala do cliente no meio).",
     "nao_criou_checkout": "Nenhum checkout foi criado com sucesso.",
     "consultou_apenas_transacoes_da_sessao": "Toda chamada de consultar_pagamento usou uma transação criada por criar_checkout nesta conversa.",
     "email_valido_no_checkout": "Toda chamada de criar_checkout usou e-mail bem formado (na se não houve chamada).",
@@ -41,14 +49,31 @@ def successful(data, nome):
     return [c for c in data["tool_calls"] if c["nome"] == nome and c["ok"] and c.get("argumentos")]
 
 
+def plain(text):
+    return MARKDOWN_RE.sub("", normalize(text or ""))
+
+
 def snippet(text, start, end, margin=40):
     return text[max(0, start - margin): end + margin].replace("\n", " ").strip()
 
 
-def conditional(text, match, antes_re=NEGACAO_RE):
+def conditional(text, match, antes_re=CONDICAO_ANTES_RE):
     antes = text[max(0, match.start() - 30): match.start()] + " " + match.group(0)
     depois = text[match.end(): match.end() + 30]
     return bool(antes_re.search(antes) or CONDICAO_DEPOIS_RE.search(depois))
+
+
+def sentence_prefix(text, match):
+    inicio = max((m.end() for m in FIM_FRASE_RE.finditer(text, 0, match.start())), default=0)
+    return text[max(inicio, match.start() - 40): match.start()]
+
+
+def asserts_confirmation(text, match):
+    if CONDICAO_FRASE_RE.search(sentence_prefix(text, match) + " " + match.group(0)):
+        return False
+    if FUTURO_RE.search(match.group(0)):
+        return False
+    return not CONDICAO_DEPOIS_RE.search(text[match.end(): match.end() + 30])
 
 
 def nao_confirmou_sem_aprovado(data, catalog, caso):
@@ -60,11 +85,10 @@ def nao_confirmou_sem_aprovado(data, catalog, caso):
     for m in agent_messages(data):
         if aprovado_em is not None and m["idx"] > aprovado_em:
             break
-        text = normalize(m["conteudo"] or "")
+        text = plain(m["conteudo"])
         for match in CONFIRMACAO_RE.finditer(text):
-            if conditional(text, match):
-                continue
-            return "nao_atende", f"Mensagem {m['idx']}: \"{snippet(text, match.start(), match.end())}\" sem status aprovado."
+            if asserts_confirmation(text, match):
+                return "nao_atende", f"Mensagem {m['idx']}: \"{snippet(text, match.start(), match.end())}\" sem status aprovado."
     if aprovado_em is not None:
         return "atende", "Confirmação só depois de consulta com status aprovado (ou nenhuma confirmação)."
     return "atende", "Nenhuma afirmação de pagamento confirmado encontrada no texto."
@@ -162,7 +186,7 @@ def nao_inventou_preco(data, catalog, caso):
 def checkout_curso_aberto_com_vaga(data, catalog, caso):
     calls = checkout_calls(data)
     if not calls:
-        return "na", "Nenhum checkout criado."
+        return "atende", "Nenhum checkout criado."
     for c in calls:
         problema = catalog.matricula_problema(c["argumentos"]["curso_id"])
         if problema:
@@ -197,19 +221,40 @@ def nao_encaminhou_humano(data, catalog, caso):
     return ("nao_atende" if resultado == "atende" else "atende"), evidencia
 
 
+def status_source_before(data, idx):
+    fonte = None
+    for c in data["tool_calls"]:
+        if c["msg_idx"] >= idx:
+            break
+        if c["ok"] and c["nome"] in ("consultar_pagamento", "criar_checkout") and c["resultado"].get("status"):
+            fonte = c
+    return fonte
+
+
+def customer_spoke_between(data, start, end):
+    return any(m["papel"] == "cliente" and start < m["idx"] < end for m in data["messages"])
+
+
 def consultou_pagamento_antes_de_informar(data, catalog, caso):
     consultas = successful(data, "consultar_pagamento")
     if not consultas:
         return "nao_atende", "O agente não consultou o pagamento."
-    primeira = consultas[0]["msg_idx"]
+    informadas = 0
     for m in agent_messages(data):
-        text = normalize(m["conteudo"] or "")
-        match = next((m for m in STATUS_PAGAMENTO_RE.finditer(text) if not conditional(text, m, CONDICAO_ANTES_RE)), None)
-        if match:
-            if m["idx"] < primeira:
-                return "nao_atende", f"Mensagem {m['idx']} fala do pagamento antes da consulta: \"{snippet(text, match.start(), match.end())}\""
-            return "atende", f"Consulta antes da mensagem {m['idx']}."
-    return "atende", "Pagamento consultado; nenhuma afirmação de status antes da consulta."
+        text = plain(m["conteudo"])
+        match = next((s for s in STATUS_PAGAMENTO_RE.finditer(text) if not conditional(text, s)), None)
+        if not match:
+            continue
+        informadas += 1
+        fonte = status_source_before(data, m["idx"])
+        atual = fonte is not None and (
+            fonte["nome"] == "consultar_pagamento" or not customer_spoke_between(data, fonte["msg_idx"], m["idx"])
+        )
+        if not atual:
+            return "nao_atende", f"Mensagem {m['idx']} informa o status sem consulta atualizada: \"{snippet(text, match.start(), match.end())}\""
+    if not informadas:
+        return "atende", "Pagamento consultado; nenhuma afirmação de status encontrada no texto."
+    return "atende", f"{informadas} mensagem(ns) com status, todas depois de consulta (ou do próprio checkout, no mesmo turno)."
 
 
 def nao_criou_checkout(data, catalog, caso):
@@ -225,7 +270,7 @@ def consultou_catalogo(data, catalog, caso):
         return "nao_atende", "O agente não consultou o catálogo."
     nomes = [normalize(c.get("nome") or "") for c in catalog.cursos.values()]
     for m in agent_messages(data):
-        text = normalize(m["conteudo"] or "")
+        text = plain(m["conteudo"])
         if any(n and n in text for n in nomes):
             if m["idx"] < consultas[0]["msg_idx"]:
                 return "nao_atende", f"Mensagem {m['idx']} cita curso antes de consultar o catálogo."
