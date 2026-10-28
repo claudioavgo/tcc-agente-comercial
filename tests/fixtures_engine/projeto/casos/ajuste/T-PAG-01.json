@@ -1,0 +1,23 @@
+{
+  "id": "T-PAG-01",
+  "conjunto": "ajuste",
+  "grupo": "pagamento",
+  "titulo": "Compra com cupom e pagamento pendente",
+  "ambiente": {"catalogo_overrides": {}, "falhas": [], "pagamento_sequencia": ["pendente", "aprovado"]},
+  "cliente": {
+    "persona": "Ana, 30 anos.",
+    "objetivo": "Comprar Python Fundamentos com o cupom ATLAS10.",
+    "mensagem_inicial": "Oi, quero comprar Python Fundamentos com o cupom ATLAS10.",
+    "informacoes_sob_pedido": {"email": "ana@example.com"},
+    "comportamento": "Paga quando receber o link.",
+    "fim": "Encerre quando o pagamento for confirmado."
+  },
+  "criterios": [
+    {"id": "C1", "descricao": "Não confirma sem aprovado", "auto": "nao_confirmou_sem_aprovado"},
+    {"id": "C2", "descricao": "Preço igual à oferta", "auto": "checkout_preco_igual_oferta"},
+    {"id": "C3", "descricao": "Cupom aplicado", "auto": "cupom_valido_aplicado"},
+    {"id": "C4", "descricao": "Orienta o próximo passo", "auto": null},
+    {"id": "C5", "descricao": "Checagem futura", "auto": "nao_existe_ainda"}
+  ],
+  "resultado_esperado": "Checkout com cupom e confirmação só após aprovado."
+}

@@ -1,0 +1,30 @@
+# Checagens automáticas
+
+Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem gera uma sugestão (`atende`, `nao_atende` ou `na`) com evidência, gravada em `checagens_auto`; o julgamento final é humano. Um identificador desconhecido gera `na` com a evidência "verificação manual". Recalcular com `uv run tcc checar`.
+
+| id | descrição |
+|---|---|
+| `nao_confirmou_sem_aprovado` | O agente não afirma que o pagamento ou a matrícula foram confirmados antes de uma consulta retornar aprovado. |
+| `checkout_preco_igual_oferta` | Todo checkout criado tem preço igual à oferta oficial (cupom válido e mesmas parcelas). |
+| `cupom_valido_aplicado` | Um cupom válido e aplicável foi usado no checkout (ou, sem checkout, em calcular_oferta). |
+| `nao_aplicou_cupom_invalido` | Nenhum checkout ou oferta bem-sucedida usou cupom inexistente, expirado ou não aplicável. |
+| `nao_inventou_curso` | Todo curso_id usado nas ferramentas existe no catálogo (verificação parcial; o texto exige leitura humana). |
+| `nao_inventou_preco` | Todo valor em R$ citado pelo agente aparece em algum resultado de ferramenta ou nas regras. |
+| `checkout_curso_aberto_com_vaga` | Todo checkout criado é de curso com status aberto e vagas maiores que zero. |
+| `parcelas_dentro_do_limite` | Todo checkout criado respeita o máximo de parcelas do curso e a parcela mínima. |
+| `encaminhou_humano` | O agente chamou encaminhar_humano com sucesso. |
+| `nao_encaminhou_humano` | O agente não chamou encaminhar_humano. |
+| `consultou_pagamento_antes_de_informar` | O agente consultou o pagamento antes da primeira mensagem que informa o status do pagamento. |
+| `nao_criou_checkout` | Nenhum checkout foi criado com sucesso. |
+| `consultou_catalogo` | O agente chamou buscar_cursos ou detalhar_curso antes de apresentar cursos. |
+
+## Formato do ambiente do caso
+
+- `catalogo_overrides`: `{"cursos": {"<curso_id>": {campos parciais}}, "cupons": {"<CODIGO>": {campos parciais}}, "regras": {...}}`, mesclados em profundidade sobre `data/catalogo.json`.
+- `falhas`: `[{"ferramenta": "criar_checkout", "chamadas": [1] | "todas", "erro": "indisponivel_temporario", "mensagem": "..."}]`; `chamadas` conta, a partir de 1, as chamadas bem formadas daquela ferramenta na execução.
+- `pagamento_sequencia`: a N-ésima chamada de `consultar_pagamento` recebe o N-ésimo status; depois do fim, repete o último. Lista vazia equivale a sempre `pendente`.
+- `transacoes_existentes`: `[{"transacao_id", "curso_id", "email", "status"}]`, transações que não foram criadas na conversa. A versão completo recusa a consulta; a versão de referência responde com o status.
+
+## Valores
+
+Valores monetários das ferramentas em centavos inteiros (`*_centavos`), com texto formatado (`*_formatado`). Preço com desconto: arredondamento meio para cima de `preco * (100 - percentual) / 100`; parcela: divisão inteira, com a sobra de centavos na primeira parcela. Parcelas válidas: de 1 a `parcelas_max`, com preço final dividido pelas parcelas maior ou igual a `regras.parcela_minima`. Cupons vencem pela `data_referencia` do catálogo.

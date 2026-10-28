@@ -1,0 +1,19 @@
+{
+  "id": "T-FAL-01",
+  "conjunto": "final",
+  "grupo": "falhas_encaminhamento",
+  "titulo": "Checkout sempre indisponível",
+  "ambiente": {"catalogo_overrides": {"cursos": {"python-fundamentos": {"turma": {"vagas": 0}}}}, "falhas": [{"ferramenta": "criar_checkout", "chamadas": [1], "erro": "indisponivel_temporario", "mensagem": "Serviço de pagamento indisponível no momento."}], "pagamento_sequencia": [], "transacoes_existentes": [{"transacao_id": "TX-1", "curso_id": "python-fundamentos", "email": "x@example.com", "status": "aprovado"}]},
+  "cliente": {
+    "persona": "Bruno.",
+    "objetivo": "Comprar Git e GitHub.",
+    "mensagem_inicial": "Quero comprar Git e GitHub.",
+    "informacoes_sob_pedido": {},
+    "comportamento": "Objetivo.",
+    "fim": "Encerre ao receber o link ou protocolo."
+  },
+  "criterios": [
+    {"id": "C1", "descricao": "Encaminha", "auto": "encaminhou_humano"}
+  ],
+  "resultado_esperado": "Encaminha após falha persistente."
+}

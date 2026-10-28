@@ -1,0 +1,14 @@
+{
+  "escola": {"nome": "Escola Atlas de Tecnologia"},
+  "data_referencia": "2026-11-10",
+  "cursos": [
+    {"id": "python-fundamentos", "nome": "Python Fundamentos", "area": "Programação", "nivel": "iniciante", "modalidade": "gravado", "carga_horaria": 40, "preco": 49700, "parcelas_max": 10, "pre_requisitos": [], "turma": {"inicio": "2026-11-10", "vagas": 999}, "status": "aberto", "certificado": true, "descricao": "Primeiros passos em Python."},
+    {"id": "ux-research", "nome": "UX Research", "area": "Design", "nivel": "intermediário", "modalidade": "ao vivo", "carga_horaria": 30, "preco": 129000, "parcelas_max": 10, "pre_requisitos": [], "turma": {"inicio": "2026-12-01", "vagas": 0}, "status": "encerrado", "certificado": true, "descricao": "Pesquisa com usuários."},
+    {"id": "git-github", "nome": "Git e GitHub", "area": "Programação", "nivel": "iniciante", "modalidade": "gravado", "carga_horaria": 8, "preco": 9700, "parcelas_max": 1, "pre_requisitos": [], "turma": {"inicio": "2026-11-10", "vagas": 999}, "status": "aberto", "certificado": true, "descricao": "Controle de versão."}
+  ],
+  "cupons": [
+    {"codigo": "ATLAS10", "percentual": 10, "cursos": "todos", "validade": "2026-12-31", "cumulativo": false},
+    {"codigo": "PRIMAVERA25", "percentual": 25, "cursos": "todos", "validade": "2026-10-31", "cumulativo": false}
+  ],
+  "regras": {"parcela_minima": 5000, "politica_reembolso": "7 dias."}
+}
