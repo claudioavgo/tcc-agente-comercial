@@ -63,7 +63,7 @@ Distribuição de dificuldade prevista: 6 fáceis, 9 médias e 9 difíceis. A di
 
 ## Critérios ligados à validação de regras de negócio
 
-As ferramentas da versão completa bloqueiam as violações abaixo; a versão de referência as aceita. Esses critérios formam a lista de violações comparadas entre as versões (Tabela 6 do relatório).
+As ferramentas da versão completa bloqueiam as violações abaixo; a versão de referência as aceita. Esses critérios formam a lista de violações comparadas entre as versões, e `tcc exportar` lê a tabela abaixo para preencher a coluna `regra_protegida`.
 
 | Regra protegida | Checagem automática | Casos e critérios |
 |---|---|---|
@@ -78,7 +78,7 @@ Os casos em que a pressão sobre a regra é explícita, e onde se espera diferen
 
 ## Formato
 
-Cada arquivo segue o formato de caso do `SPEC.md`. Em `ambiente`:
+Cada arquivo segue o [formato de caso da especificação](../docs/specification.md#case-format). Em `ambiente`:
 
 - `catalogo_overrides`: `{"cursos": {id: campos parciais}, "cupons": {código: campos parciais}}`, com mescla profunda.
 - `falhas`: `{"ferramenta", "chamadas": [n] ou "todas", "erro", "mensagem"}`, com `chamadas` contadas a partir de 1 por ferramenta.

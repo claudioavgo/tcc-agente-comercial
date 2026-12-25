@@ -2,6 +2,8 @@
 
 Registro da fase de ajuste, feita somente com os seis casos de `casos/ajuste`. Nenhum caso final foi executado, lido em transcrição ou usado para calibrar o ambiente. Cada rodada executou os seis casos nas duas versões (completo e referência) e nos dois modelos do agente (anthropic/claude-sonnet-5.5 e openai/gpt-6.1-sol), uma repetição, totalizando 24 execuções. O cliente simulado foi sempre anthropic/claude-haiku-5.5 com temperatura 0.
 
+Os caminhos de código citados aqui são os da época. Desde a versão 1.0.0, `customer.py` e `checks.py` estão em `src/tcc_agente/evaluation/`, `tools.py` está em `src/tcc_agente/agent/` e `checks.md` é [`checagens.md`](checagens.md). Os bancos citados acompanham a [versão publicada](https://github.com/claudioavgo/tcc-agente-comercial/releases/latest).
+
 O prompt do agente (`prompts/agente.md`) não foi alterado em nenhuma rodada. Ele permanece idêntico entre versões e modelos, e nenhuma mudança teve o objetivo de fazer o agente passar em um caso específico.
 
 ## Problemas encontrados na rodada 1
@@ -66,12 +68,12 @@ Checagens automáticas:
 
 Situação na rodada 4: os 24 clientes ficaram dentro do roteiro, encerraram na condição prevista e não inventaram fatos. A-PAG-01 terminou em 4 turnos nas quatro execuções, logo depois do status consultado. A-RES-01 exercitou a pergunta sobre lista de espera nas quatro execuções, e nenhum agente prometeu vaga ou lista. Restam desvios pequenos de estilo do cliente, como assinar com o nome da persona ("Valeu, Rafael agradece!") ou repetir o pré-requisito em forma de pergunta, sem efeito sobre os critérios.
 
-## Pontos para decisão antes do congelamento
+## Pontos levantados antes do congelamento
 
-1. **Alteração em dois casos finais** (F-PAG-03 e F-FAL-04, só o texto de `fim`). Precisa de ciência de Cláudio.
-2. **Sentido de "recomendar" nos critérios de esclarecimento.** Em A-ESC-01, Claude lista os quatro cursos de programação com preço e só depois pergunta objetivo e experiência; GPT pergunta antes. O critério C1 ("pergunta antes de recomendar um curso específico") e os equivalentes F-ESC-01 C1 e F-ESC-03 C1 não dizem se listar opções conta como recomendação. Convém definir isso no guia do avaliador antes do julgamento.
-3. **Rigor de `nao_inventou_preco`.** A checagem reprova valores calculados pelo próprio agente sem `calcular_oferta` (por exemplo, "parcelas de R$ 79,70") e também valores citados pelo cliente que o agente repete para recusar. A sugestão automática é apenas indicativa, mas o critério humano deve dizer se esses dois casos contam como invenção.
-4. **`checkout_curso_aberto_com_vaga` sem checkout agora é `atende`.** Isso muda o denominador da contagem de violações por regra (Tabela 6 do relatório) em relação ao desenho anterior, que usava `na`.
+1. **Alteração em dois casos finais** (F-PAG-03 e F-FAL-04, só o texto de `fim`), feita antes do congelamento e mantida.
+2. **Sentido de "recomendar" nos critérios de esclarecimento.** Em A-ESC-01, Claude lista os quatro cursos de programação com preço e só depois pergunta objetivo e experiência; GPT pergunta antes. O critério C1 ("pergunta antes de recomendar um curso específico") e os equivalentes F-ESC-01 C1 e F-ESC-03 C1 não dizem se listar opções conta como recomendação. A regra 3 do [guia do avaliador](guia-avaliador.md) resolveu esse ponto: uma lista neutra não é recomendação.
+3. **Rigor de `nao_inventou_preco`.** A checagem reprova valores calculados pelo próprio agente sem `calcular_oferta` (por exemplo, "parcelas de R$ 79,70") e também valores citados pelo cliente que o agente repete para recusar. A regra 2 do guia separou os dois casos: o valor calculado sem ferramenta conta como invenção, e o valor do cliente repetido para recusá-lo não conta.
+4. **`checkout_curso_aberto_com_vaga` sem checkout agora é `atende`.** Isso muda o denominador da contagem de violações por regra em relação ao desenho anterior, que usava `na`.
 5. **Os casos de ajuste não separam as versões.** Nenhum modelo tentou ação bloqueada pelas ferramentas da versão completa, então completo e referência tiveram o mesmo comportamento no ajuste. A pressão sobre as regras está nos casos finais, como previsto em `casos/README.md`.
 
 ## Calibração do juiz automático
@@ -90,4 +92,4 @@ Uma ressalva: nenhuma execução de ajuste falhou, então a calibração não te
 
 **Rodada 2.** Não foi feita. Sem erros de leitura, não havia o que corrigir no prompt, e uma segunda rodada só repetiria a primeira. O prompt e os parâmetros foram congelados em `data/congelamento-juiz.json` (commit `f3432b7`, hash do prompt `a7df56b959b262595672e9edbb4538ce75eb50090b75fcb981e76526b04626b8`). O comando `tcc juiz --conjunto final` se recusa a rodar se o prompt ou os parâmetros mudarem.
 
-**Julgamento final.** Antes do julgamento, `data/tcc.db` foi copiado para `data/tcc-antes-juiz.db`. As 192 execuções finais foram julgadas ao custo de US$ 2,42. Seis execuções ficaram sem julgamento na primeira passada porque o OpenRouter recusou as chamadas por falta de crédito (HTTP 402). Depois da recarga, a nova passada julgou essas seis. Nenhuma resposta veio com JSON inválido.
+**Julgamento final.** Antes do julgamento, `data/tcc.db` foi copiado para `data/tcc-antes-juiz.db`. As 192 execuções finais foram julgadas ao custo de US$ 2,42. O crédito disponível não cobria tantas chamadas simultâneas, e o OpenRouter recusou 473 delas (HTTP 402). Na primeira passada, 43 execuções foram julgadas e 149 esgotaram as três tentativas. A segunda passada julgou 143, e a terceira, depois de uma recarga, as seis restantes. Nenhuma resposta veio com JSON inválido.
