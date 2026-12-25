@@ -76,7 +76,7 @@ def test_judging_page_shows_transcript_and_criteria_without_suggestions(client):
         "anthropic/",
         "openai/",
         "SUGESTAO-AUTO-EVIDENCIA",
-        "Sugestão automática",
+        'class="sugestao"',
     ):
         assert leak not in html
 
@@ -183,7 +183,7 @@ def test_rater2_sees_only_sample_and_nothing_from_rater1(client, db):
         "EVIDENCIA-AVALIADOR-1",
         "OBS-A1",
         "SUGESTAO-AUTO-EVIDENCIA",
-        "Sugestão automática",
+        'class="sugestao"',
         "sonnet",
         "gpt-6",
     ):

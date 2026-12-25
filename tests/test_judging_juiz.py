@@ -1,6 +1,7 @@
 import json
 import sqlite3
 import sys
+import time
 from pathlib import Path
 
 import pytest
@@ -210,6 +211,24 @@ def test_stops_at_spending_cap(db):
     estado = run(db, client, paralelo=1, teto_usd=1.0)
     assert estado["parado"] and estado["ok"] == 2 and len(client.requests) == 2
     assert rows(db, "SELECT COUNT(*) FROM julgamentos_gerais WHERE avaliador = 0") == [(2,)]
+
+
+def test_an_interruption_cancels_the_judgments_still_in_the_queue(tmp_path):
+    banco = build(tmp_path / "fila.db", casos=("F-PAG-02",), repeticoes=9)
+
+    class Slow(FakeJudge):
+        def complete(self, *args, **kw):
+            time.sleep(0.02)
+            return super().complete(*args, **kw)
+
+    def interrupt(linha):
+        if linha.startswith("[1/"):
+            raise KeyboardInterrupt
+
+    juiz = Slow()
+    with pytest.raises(KeyboardInterrupt):
+        judge_runs(banco, CASOS_DIR, config(), juiz, "final", paralelo=1, out=interrupt)
+    assert len(juiz.requests) < 20
 
 
 def test_only_requested_set_is_judged(db):

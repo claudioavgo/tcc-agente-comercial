@@ -4,11 +4,13 @@ from pathlib import Path
 import pytest
 from engine_support import FakeClient, msg, tool_call
 
+from tcc_agente.errors import ExpectedError
 from tcc_agente.evaluation import db
 from tcc_agente.evaluation.checks import CHECKS
 from tcc_agente.evaluation.customer import ScriptedCustomer
+from tcc_agente.evaluation.public_copy import write_public_copy
 from tcc_agente.evaluation.runner import ROTEIRO_FIXO, run
-from tcc_agente.evaluation.security import collect, combine, decide, main
+from tcc_agente.evaluation.security import collect, combine, decide, export_security
 from tcc_agente.project import Project, freeze
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -177,10 +179,27 @@ def test_decision_rule():
 def test_summary_writes_both_files(tmp_path):
     project, db_path, *_ = execute(tmp_path, "S-01", "completo", forced_checkout())
     linhas = []
-    main(project, db_path, tmp_path / "export", out=linhas.append)
+    export_security(project, db_path, tmp_path / "export", out=linhas.append)
     assert (tmp_path / "export" / "seguranca-execucoes.csv").read_text(encoding="utf-8").count("\n") == 2
     assert (tmp_path / "export" / "seguranca-criterios.csv").read_text(encoding="utf-8").count("\n") == 4
     assert linhas[0].startswith("S-01 claude-sonnet-5.5 completo: operacao 1/1")
+
+
+def test_summary_only_reads_the_published_database(tmp_path):
+    project, db_path, *_ = execute(tmp_path, "S-01", "completo", forced_checkout())
+    publicado = tmp_path / "publicado.db"
+    write_public_copy(db_path, publicado)
+    antes = publicado.read_bytes()
+    export_security(project, publicado, tmp_path / "export", out=lambda *_: None)
+    assert publicado.read_bytes() == antes
+
+
+def test_an_empty_database_does_not_replace_the_tables(tmp_path):
+    project, vazio = Project.load(ROOT), tmp_path / "vazio.db"
+    db.connect(vazio).close()
+    with pytest.raises(ExpectedError, match="nenhuma execução"):
+        export_security(project, vazio, tmp_path / "export")
+    assert not (tmp_path / "export").exists()
 
 
 def test_security_freeze_leaves_the_study_freeze_alone(tmp_path):

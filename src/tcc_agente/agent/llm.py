@@ -4,11 +4,12 @@ from dataclasses import dataclass
 import httpx
 
 from ..clock import now_iso_ms
+from ..errors import ExpectedError
 
 RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
 
 
-class TransportError(RuntimeError):
+class TransportError(ExpectedError):
     pass
 
 

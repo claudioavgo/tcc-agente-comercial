@@ -1,10 +1,14 @@
 import json
 import sqlite3
+import time
 
-from engine_support import FakeClient, copy_project, msg, tool_call
+import pytest
+from engine_support import FakeClient, copy_project, msg, result, tool_call
 
 from tcc_agente.agent.llm import TransportError
 from tcc_agente.evaluation import db
+from tcc_agente.evaluation.checks import run_checks
+from tcc_agente.evaluation.judge import pending_runs
 from tcc_agente.evaluation.runner import recheck, run
 from tcc_agente.project import Project, freeze
 
@@ -234,6 +238,56 @@ def test_case_filter_and_parallel(tmp_path):
     assert len(rs) == 8 and {r["status"] for r in rs} == {"concluida"}
     con = sqlite3.connect(db_path)
     assert con.execute("SELECT COUNT(DISTINCT codigo_cego) FROM runs").fetchone()[0] == 8
+
+
+def test_a_repeated_run_is_judged_again(tmp_path):
+    project, db_path = setup(tmp_path)
+
+    def run_once(client):
+        [r] = run(project, "ajuste", "completo", "m/x", 1, db_path=db_path, client=client, out=lambda *_: None)
+        return r["id"]
+
+    run_id = run_once(FakeClient([TransportError("caiu")], []))
+    with db.session(db_path) as con, con:
+        con.execute("INSERT INTO julgamentos VALUES (?, 0, 'C1', 'na', 'sem conversa', 't')", (run_id,))
+        con.execute("INSERT INTO julgamentos_gerais VALUES (?, 0, 'sucesso', NULL, NULL, 't')", (run_id,))
+        assert pending_runs(con, "ajuste") == []
+    run_once(FakeClient(pag_script(), customer_script()))
+    with db.session(db_path) as con:
+        assert pending_runs(con, "ajuste") == [run_id]
+
+
+def test_an_interruption_cancels_the_runs_still_in_the_queue(tmp_path):
+    project, db_path = setup(tmp_path)
+    iniciadas = []
+
+    class Slow:
+        def complete(self, model, messages, tools=None, **_):
+            if not tools:
+                return result(msg("Obrigada! [FIM]"))
+            iniciadas.append(model)
+            time.sleep(0.02)
+            return result(msg("Olá"))
+
+    def interrupt(linha):
+        if linha.startswith("[1/"):
+            raise KeyboardInterrupt
+
+    with pytest.raises(KeyboardInterrupt):
+        run(project, "ajuste", "completo", "m/x", 30, db_path=db_path, client=Slow(), paralelo=1, out=interrupt)
+    assert len(iniciadas) < 30
+
+
+@pytest.mark.parametrize("argumentos", ['"abc"', "[1]"])
+def test_arguments_that_are_not_an_object_do_not_stop_the_checks(argumentos, tmp_path):
+    project, db_path = setup(tmp_path)
+    client = FakeClient([msg(None, [tool_call("criar_checkout", argumentos)]), msg("Oi")], ["Obrigada! [FIM]"])
+    [r] = run(project, "ajuste", "completo", "m/x", 1, db_path=db_path, client=client, out=lambda *_: None)
+    with db.session(db_path) as con:
+        data = db.load_run(con, r["id"])
+    caso = {"criterios": [{"id": "C1", "auto": "email_valido_no_checkout"}]}
+    [(_, resultado, _)] = run_checks(caso, data, project.catalog_for(caso))
+    assert resultado == "na"
 
 
 def test_freeze_and_recheck(tmp_path):

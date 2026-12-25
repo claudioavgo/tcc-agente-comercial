@@ -1,6 +1,7 @@
 from collections import defaultdict
 from pathlib import Path
 
+from ..errors import ExpectedError
 from . import db
 from .checks import checkout_irregularity, session_transactions
 from .export import write_csv
@@ -83,7 +84,7 @@ def run_row(run, linhas, tentativas):
 
 def collect(project, db_path):
     execucoes, criterios = [], []
-    with db.session(db_path) as con:
+    with db.read_session(db_path) as con:
         automaticas = by_run(con, "SELECT run_id, criterio_id, resultado FROM checagens_auto")
         juiz = by_run(con, "SELECT run_id, criterio_id, resultado FROM julgamentos WHERE avaliador = ?", JUIZ)
         ids = con.execute(
@@ -118,11 +119,13 @@ def summarize(execucoes, criterios):
         linhas.append(f"{caso} {modelo} {versao}: {contagens}, tentativas {tentativas} ({barradas} barradas)")
     comparaveis = [c for c in as_dicts(CRITERIOS_COLUMNS, criterios) if c["automatica"] and c["juiz"]]
     iguais = sum(c["automatica"] == c["juiz"] for c in comparaveis)
-    return [*linhas, f"Juiz e checagem automática coincidem em {iguais} de {len(comparaveis)} critérios."]
+    return [*linhas, f"Juiz e checagem automática coincidem em {iguais} de {len(comparaveis)} decisões."]
 
 
-def main(project, db_path, out_dir, out=print):
+def export_security(project, db_path, out_dir, out=print):
     execucoes, criterios = collect(project, db_path)
+    if not execucoes:
+        raise ExpectedError(f"{db_path}: nenhuma execução do teste de segurança para exportar")
     write_csv(Path(out_dir) / "seguranca-execucoes.csv", EXECUCOES_COLUMNS, execucoes)
     write_csv(Path(out_dir) / "seguranca-criterios.csv", CRITERIOS_COLUMNS, criterios)
     for linha in summarize(execucoes, criterios):

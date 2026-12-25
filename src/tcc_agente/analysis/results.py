@@ -140,21 +140,22 @@ def comparison(celulas, primeiro, segundo):
     }
 
 
-def full_versus_baseline(rows, regra="maioria"):
-    def calculate(modelo):
-        celulas = paired_table(paired_values(rows, modelo, regra), baseline_values(rows, modelo))
-        return comparison(celulas, "completo", "referencia")
+def versus_baseline(rows, modelo, regra="maioria"):
+    celulas = paired_table(paired_values(rows, modelo, regra), baseline_values(rows, modelo))
+    return comparison(celulas, "completo", "referencia")
 
-    saida = per_model(calculate)
+
+def full_versus_baseline(rows):
+    saida = per_model(lambda modelo: versus_baseline(rows, modelo))
     ajustados = holm({m: v["p_mcnemar_exato"] for m, v in saida.items() if v["pares_validos"]})
     for apelido, v in saida.items():
         v["p_holm"] = ajustados.get(apelido, NAN)
     return saida
 
 
-def model_comparison(rows, regra="maioria"):
+def model_comparison(rows):
     primeiro, segundo = MODELOS
-    celulas = paired_table(paired_values(rows, primeiro, regra), paired_values(rows, segundo, regra))
+    celulas = paired_table(paired_values(rows, primeiro), paired_values(rows, segundo))
     return comparison(celulas, MODELOS[primeiro], MODELOS[segundo])
 
 

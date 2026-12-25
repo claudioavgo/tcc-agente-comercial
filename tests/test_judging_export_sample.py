@@ -10,9 +10,8 @@ sys.path.insert(0, str(Path(__file__).parent / "fixtures_judging"))
 
 from judging_db import CASOS_DIR, MODELOS, add_run, build
 
-from tcc_agente.evaluation.export import main as export_main
-from tcc_agente.evaluation.export import protected_rules
-from tcc_agente.evaluation.sample import SampleExistsError, draw
+from tcc_agente.evaluation.export import export_tables, protected_rules
+from tcc_agente.evaluation.sample import SampleError, draw
 
 
 @pytest.fixture
@@ -53,7 +52,7 @@ def test_draw_is_stratified_nested_reproducible_and_eligible_only(db):
     assert rows(db, "SELECT DISTINCT semente FROM amostra_avaliador1") == [(42,)]
     assert rows(db, "SELECT DISTINCT semente FROM amostra_avaliador2") == [(42,)]
 
-    with pytest.raises(SampleExistsError):
+    with pytest.raises(SampleError, match="já existe uma amostra"):
         draw(db, n=16, n2=8, semente=1)
     assert draw(db, n=16, n2=8, semente=42, force=True) == (first, second)
     assert len(rows(db, "SELECT * FROM amostra_avaliador1")) == 16
@@ -66,11 +65,11 @@ def test_draw_defaults_to_project_seed(db):
 
 
 def test_draw_rejects_bad_sizes_and_missing_seed(db):
-    with pytest.raises(ValueError, match="maior que as"):
+    with pytest.raises(SampleError, match="maior que as"):
         draw(db, n=100, n2=5, semente=1)
-    with pytest.raises(ValueError, match="precisa caber"):
+    with pytest.raises(SampleError, match="precisa caber"):
         draw(db, n=4, n2=5, semente=1)
-    with pytest.raises(ValueError, match="informe a semente"):
+    with pytest.raises(SampleError, match="informe a semente"):
         draw(db, n=5, n2=2, semente=None)
 
 
@@ -123,7 +122,7 @@ def test_export_uses_judge_for_all_runs_and_criteria(db, casos, tmp_path):
     judge(db, "tune", 0, "sucesso")
 
     out = tmp_path / "export"
-    report = export_main(db, out, casos)
+    report = export_tables(db, out, casos)
 
     execucoes = read_csv(out / "execucoes.csv")
     assert execucoes[0] == [
@@ -177,7 +176,7 @@ def test_export_agreement_files_cover_sample_with_blanks(db, casos, tmp_path):
     judge(db, alvo, 2, "falha", "outro", [("C1", "nao_atende")])
 
     out = tmp_path / "export"
-    report = export_main(db, out, casos)
+    report = export_tables(db, out, casos)
 
     geral = read_csv(out / "concordancia-geral.csv")
     assert geral[0] == ["run_id", "caso", "modelo", "versao", "juiz", "avaliador1", "avaliador2"]

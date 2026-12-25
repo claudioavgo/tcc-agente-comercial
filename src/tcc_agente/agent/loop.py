@@ -68,16 +68,13 @@ def normalized_tool_calls(message, offset):
 
 
 class Agent:
-    def __init__(
-        self, client, model, system_prompt, toolbox, temperature=None, max_tokens=None, max_rodadas=8, clock=None
-    ):
+    def __init__(self, client, model, system_prompt, toolbox, temperature=None, max_tokens=None, max_rodadas=8):
         self.client = client
         self.model = model
         self.toolbox = toolbox
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.max_rodadas = max_rodadas
-        self.clock = clock or now_iso_ms
         self.history = [{"role": "system", "content": system_prompt}]
         self.call_counter = 0
 
@@ -93,7 +90,7 @@ class Agent:
 
     def respond(self, cliente_texto):
         inicio = time.perf_counter()
-        turn = AgentTurn(texto="", enviado_em=self.clock())
+        turn = AgentTurn(texto="", enviado_em=now_iso_ms())
         self.history.append({"role": "user", "content": cliente_texto or "(mensagem vazia)"})
         textos = []
         rodadas = 0
@@ -134,11 +131,11 @@ class Agent:
             self.history.append({"role": "assistant", "content": content or "(sem resposta)"})
         turn.texto = "\n\n".join(textos)
         turn.latencia_ms = int((time.perf_counter() - inicio) * 1000)
-        turn.recebido_em = self.clock()
+        turn.recebido_em = now_iso_ms()
         return turn
 
     def run_tool(self, call):
-        enviado = self.clock()
+        enviado = now_iso_ms()
         inicio = time.perf_counter()
         res = self.toolbox.execute(call["function"]["name"], call["function"]["arguments"])
         return ToolCallRecord(
@@ -149,5 +146,5 @@ class Agent:
             erro=res.erro,
             latencia_ms=int((time.perf_counter() - inicio) * 1000),
             enviado_em=enviado,
-            recebido_em=self.clock(),
+            recebido_em=now_iso_ms(),
         )

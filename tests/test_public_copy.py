@@ -49,3 +49,12 @@ def test_leaves_the_source_untouched_and_never_overwrites(banco, tmp_path):
     assert ratings(banco) == antes
     with pytest.raises(FileExistsError):
         write_public_copy(banco, tmp_path / "copia.db")
+
+
+def test_a_failed_copy_leaves_no_file_behind(banco, tmp_path):
+    with db.session(banco) as con, con:
+        con.execute("DROP TABLE julgamentos_gerais")
+    destino = tmp_path / "publico" / "tcc.db"
+    with pytest.raises(sqlite3.OperationalError):
+        write_public_copy(banco, destino)
+    assert list(destino.parent.iterdir()) == []

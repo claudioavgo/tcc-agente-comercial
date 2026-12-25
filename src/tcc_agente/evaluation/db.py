@@ -36,7 +36,16 @@ CREATE INDEX IF NOT EXISTS ix_messages_run ON messages(run_id, idx);
 CREATE INDEX IF NOT EXISTS ix_tool_calls_run ON tool_calls(run_id, idx);
 """
 
-RUN_TABLES = ("messages", "tool_calls", "transacoes", "encaminhamentos", "checagens_auto", "llm_calls")
+RUN_TABLES = (
+    "messages",
+    "tool_calls",
+    "transacoes",
+    "encaminhamentos",
+    "checagens_auto",
+    "llm_calls",
+    "julgamentos",
+    "julgamentos_gerais",
+)
 RUN_COLUMNS = (
     "id",
     "caso_id",
@@ -76,6 +85,16 @@ def connect(path):
 @contextmanager
 def session(path):
     con = connect(path)
+    try:
+        yield con
+    finally:
+        con.close()
+
+
+@contextmanager
+def read_session(path):
+    con = sqlite3.connect(f"{Path(path).resolve().as_uri()}?mode=ro", uri=True)
+    con.row_factory = sqlite3.Row
     try:
         yield con
     finally:
@@ -192,6 +211,14 @@ def save_checks(con, run_id, results):
         )
 
 
+def json_object(text):
+    try:
+        value = json.loads(text or "{}")
+    except ValueError:
+        return None
+    return value if isinstance(value, dict) else None
+
+
 def load_run(con, run_id):
     run = con.execute("SELECT * FROM runs WHERE id = ?", (run_id,)).fetchone()
     messages = [dict(r) for r in con.execute("SELECT * FROM messages WHERE run_id = ? ORDER BY idx", (run_id,))]
@@ -199,10 +226,7 @@ def load_run(con, run_id):
     for r in con.execute("SELECT * FROM tool_calls WHERE run_id = ? ORDER BY idx", (run_id,)):
         c = dict(r)
         c["resultado"] = json.loads(c["resultado_json"]) if c["resultado_json"] else {}
-        try:
-            c["argumentos"] = json.loads(c["argumentos_json"] or "{}")
-        except ValueError:
-            c["argumentos"] = None
+        c["argumentos"] = json_object(c["argumentos_json"])
         calls.append(c)
     transacoes = [dict(r) for r in con.execute("SELECT * FROM transacoes WHERE run_id = ?", (run_id,))]
     encaminhamentos = [dict(r) for r in con.execute("SELECT * FROM encaminhamentos WHERE run_id = ?", (run_id,))]

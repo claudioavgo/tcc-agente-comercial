@@ -9,6 +9,7 @@ from pathlib import Path
 from ..agent.llm import TransportError
 from ..agent.tools import Toolbox
 from ..clock import now_iso
+from ..errors import ExpectedError
 from ..project import git_commit
 from . import db
 from .checks import run_checks
@@ -244,7 +245,7 @@ def build_jobs(project, conjunto, versoes, modelos, repeticoes, casos=None):
     if casos:
         missing = set(casos) - {caso["id"] for caso, _ in cases}
         if missing:
-            raise SystemExit(f"casos não encontrados: {', '.join(sorted(missing))}")
+            raise ExpectedError(f"casos não encontrados: {', '.join(sorted(missing))}")
         cases = [(caso, f) for caso, f in cases if caso["id"] in casos]
     return [
         Job(caso, f, versao, modelo, repeticao)
@@ -264,10 +265,10 @@ def resolve_models(project, modelo):
 def resolve_versions(versao):
     if versao in (None, "all", "ambas"):
         return list(VERSOES)
-    versoes = versao.split(",")
+    versoes = [v.strip() for v in versao.split(",")]
     for v in versoes:
         if v not in VERSOES:
-            raise SystemExit(f"versão inválida: {v}")
+            raise ExpectedError(f"versão inválida: {v}")
     return versoes
 
 
@@ -283,11 +284,17 @@ def progress_line(n, total, run):
     )
 
 
+def pending_jobs(jobs, db_path):
+    if not db_path.exists():
+        return jobs
+    with db.session(db_path) as con:
+        return [job for job in jobs if db.run_status(con, job.id) != "concluida"]
+
+
 def run(project, conjunto, versao, modelo, repeticoes, casos=None, paralelo=None, db_path=None, client=None, out=print):
     db_path = Path(db_path or project.path("db"))
     jobs = build_jobs(project, conjunto, resolve_versions(versao), resolve_models(project, modelo), repeticoes, casos)
-    with db.session(db_path) as con:
-        pending = [job for job in jobs if db.run_status(con, job.id) != "concluida"]
+    pending = pending_jobs(jobs, db_path)
     out(f"{len(jobs)} execuções planejadas, {len(jobs) - len(pending)} já concluídas, {len(pending)} a executar.")
     if not pending:
         return []
@@ -299,9 +306,13 @@ def run(project, conjunto, versao, modelo, repeticoes, casos=None, paralelo=None
     inicio = time.perf_counter()
     with ThreadPoolExecutor(max_workers=workers) as pool:
         futures = [pool.submit(execute_job, job, project, client, db_path, lock, commit) for job in pending]
-        for n, future in enumerate(as_completed(futures), 1):
-            resultados.append(future.result())
-            out(progress_line(n, len(pending), resultados[-1]))
+        try:
+            for n, future in enumerate(as_completed(futures), 1):
+                resultados.append(future.result())
+                out(progress_line(n, len(pending), resultados[-1]))
+        except BaseException:
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     erros = sum(r["status"] != "concluida" for r in resultados)
     out(
         f"Fim: {len(resultados)} execuções em {time.perf_counter() - inicio:.0f}s, {erros} não concluídas, "

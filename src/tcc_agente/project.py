@@ -11,6 +11,7 @@ from .agent.llm import OpenRouterClient
 from .agent.loop import Agent
 from .cases import CASE_DIRS, case_files, case_path, read_case
 from .clock import now_iso
+from .errors import ExpectedError
 
 STUDY_SETS = ("ajuste", "final")
 FROZEN_INPUTS = ("prompt_agente", "prompt_cliente", "catalogo")
@@ -96,7 +97,7 @@ class Project:
         load_dotenv(self.root / ".env")
         key = os.environ.get("OPENROUTER_API_KEY")
         if not key:
-            raise SystemExit("OPENROUTER_API_KEY ausente: crie o arquivo .env a partir de .env.example")
+            raise ExpectedError("OPENROUTER_API_KEY ausente: crie o arquivo .env a partir de .env.example")
         cfg = self.config["openrouter"]
         return OpenRouterClient(
             key,
@@ -119,7 +120,7 @@ class Project:
         )
 
 
-def freeze(project, conjunto=None):
+def freeze(project, conjunto=None, forcar=False):
     casos = project.load_cases(conjunto)
     arquivos = {project.config["caminhos"][key]: sha256(project.read_bytes(key)) for key in FROZEN_INPUTS}
     arquivos["config.toml"] = sha256(project.config_bytes)
@@ -134,11 +135,13 @@ def freeze(project, conjunto=None):
     path = project.path("congelamento")
     if conjunto:
         path = path.with_name(f"{path.stem}-{conjunto}{path.suffix}")
-    write_json(path, data)
+    write_freeze(path, data, forcar)
     return path, data
 
 
-def write_json(path, data):
+def write_freeze(path, data, forcar=False):
     path = Path(path)
+    if path.exists() and not forcar:
+        raise ExpectedError(f"{path} já registra o congelamento de uma coleta; use --forcar para substituir")
     path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8", newline="\n")

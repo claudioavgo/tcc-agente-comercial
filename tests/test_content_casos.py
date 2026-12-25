@@ -182,6 +182,7 @@ def test_finais_exercitam_validacao_das_ferramentas():
     assert any(caso["ambiente"].get("transacoes_existentes") for _, caso in FINAIS)
 
 
+@pytest.mark.skipif(not (ROOT / ".git").exists(), reason="só no repositório Git")
 def test_sem_travessao_nem_meia_risca():
     versionados = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
     for nome in versionados.splitlines():

@@ -1,8 +1,8 @@
 from collections import Counter
 
-from .dataset import MODELOS, runs_of
-from .pairing import REGRAS, baseline_values, paired_table, paired_values, runs_by_case
-from .results import comparison, consistency, failures_by, per_model, per_model_and_version, proportion
+from .dataset import MODELOS, raise_if_any, run_key, runs_of
+from .pairing import REGRAS, paired_values, runs_by_case
+from .results import consistency, failures_by, per_model, per_model_and_version, proportion, versus_baseline
 
 CLAUDE, GPT = MODELOS
 CATALOGO = "catalogo"
@@ -31,11 +31,6 @@ def with_result(rows, resultado, selected):
 
 def without_cases(rows, *casos):
     return [r for r in rows if r["caso"] not in casos]
-
-
-def versus_baseline(rows, modelo, regra="maioria"):
-    celulas = paired_table(paired_values(rows, modelo, regra), baseline_values(rows, modelo))
-    return comparison(celulas, "completo", "referencia")
 
 
 def indicators(rows, modelo):
@@ -78,13 +73,9 @@ def strict_readings(rows):
 
 def is_procedure_failure(origens, versoes=("completo", "referencia")):
     def selected(r):
-        return r["versao"] in versoes and origens.get(origin_key(r)) == "procedimento"
+        return r["versao"] in versoes and origens.get(run_key(r)) == "procedimento"
 
     return selected
-
-
-def origin_key(row):
-    return (row["caso"], row["modelo"], row["versao"], row["repeticao"])
 
 
 def procedure_failures(rows, origens):
@@ -124,11 +115,19 @@ def failed_cases(rows):
     }
 
 
+def origin_problems(origens, reprovadas):
+    for chave in sorted(reprovadas - set(origens)):
+        yield f"origem das falhas: falta a execução reprovada {chave}"
+    for chave, origem in sorted(origens.items()):
+        if chave not in reprovadas:
+            yield f"origem das falhas: {chave} não é uma execução reprovada"
+        if origem not in ORIGENS:
+            yield f"origem das falhas: origem desconhecida {origem!r} em {chave}, use {', '.join(ORIGENS)}"
+
+
 def load_origins(rows, execucoes):
-    origens = {origin_key(r): r["origem"] for r in rows}
-    reprovadas = {origin_key(r) for r in execucoes if r["resultado"] == "falha"}
-    if set(origens) != reprovadas or not set(origens.values()) <= set(ORIGENS):
-        raise ValueError("a classificação das falhas não corresponde às execuções reprovadas")
+    origens = {run_key(r): r["origem"] for r in rows}
+    raise_if_any(list(origin_problems(origens, {run_key(r) for r in execucoes if r["resultado"] == "falha"})))
     return origens
 
 

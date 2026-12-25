@@ -1,10 +1,10 @@
 import csv
 import re
-import sqlite3
-from contextlib import closing
 from pathlib import Path
 
 from ..cases import case_path, read_case
+from ..errors import ExpectedError
+from . import db
 from .rubric import JUIZ
 
 EXECUCOES_COLUMNS = (
@@ -62,7 +62,6 @@ def write_csv(path, header, rows):
 
 class StudyResults:
     def __init__(self, con):
-        con.row_factory = sqlite3.Row
         self.runs = con.execute(
             "SELECT *, COALESCE(tokens_in, 0) + COALESCE(tokens_out, 0) AS tokens FROM runs WHERE conjunto = 'final'"
             " ORDER BY caso_id, modelo_agente, versao, repeticao, id"
@@ -99,11 +98,13 @@ def run_row(results, run):
     ]
 
 
-def main(db_path, out_dir, casos_dir, out=print):
+def export_tables(db_path, out_dir, casos_dir, out=print):
     pasta = Path(out_dir)
     regras = protected_rules(Path(casos_dir) / "README.md")
-    with closing(sqlite3.connect(db_path)) as con:
+    with db.read_session(db_path) as con:
         results = StudyResults(con)
+    if not results.runs:
+        raise ExpectedError(f"{db_path}: nenhuma execução final para exportar")
 
     ids_por_caso = {r["caso_id"]: criteria_ids(casos_dir, r["conjunto"], r["caso_id"]) for r in results.runs}
     execucoes = [run_row(results, run) for run in results.runs]

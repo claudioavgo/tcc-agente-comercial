@@ -23,7 +23,7 @@ def expand(tabela):
     "successes,n,lower,upper",
     [(81, 263, 0.2553, 0.3662), (15, 148, 0.0624, 0.1605), (0, 20, 0.0, 0.1611), (1, 29, 0.0061, 0.1718)],
 )
-def test_wilson_matches_table_1_of_newcombe_1998a(successes, n, lower, upper):
+def test_wilson_matches_newcombe_on_single_proportions(successes, n, lower, upper):
     assert wilson(successes, n) == pytest.approx((lower, upper), abs=1e-4)
 
 
@@ -57,7 +57,7 @@ def test_exact_mcnemar_is_a_two_sided_binomial_test_on_discordant_pairs(b, c, p)
         ((27, 0, 0, 27), -0.0351, 0.0351),
     ],
 )
-def test_newcombe_matches_method_10_of_table_3(celulas, lower, upper):
+def test_newcombe_matches_method_10_on_paired_proportions(celulas, lower, upper):
     assert newcombe_paired_diff(*celulas)[1:] == pytest.approx((lower, upper), abs=1e-4)
 
 

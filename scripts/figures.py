@@ -143,7 +143,8 @@ def main():
     saida.mkdir(parents=True, exist_ok=True)
     for prefix, words in LANGUAGES.items():
         for name, theme in THEMES.items():
-            (saida / f"{prefix}-{name}.svg").write_text(figure(results, theme, words), encoding="utf-8")
+            svg = figure(results, theme, words)
+            (saida / f"{prefix}-{name}.svg").write_text(svg, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

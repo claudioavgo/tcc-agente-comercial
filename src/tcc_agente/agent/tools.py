@@ -195,10 +195,6 @@ class Toolbox:
         self.chamadas = Counter()
         self.encaminhamentos = []
 
-    @property
-    def versao(self):
-        return "completo" if self.validar else "referencia"
-
     def execute(self, nome, raw_args):
         raw_text = raw_args if isinstance(raw_args, str) else json.dumps(raw_args, ensure_ascii=False)
         if nome not in SCHEMAS_BY_NAME:

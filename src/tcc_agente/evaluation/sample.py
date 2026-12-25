@@ -4,12 +4,13 @@ from collections import defaultdict
 from contextlib import closing
 
 from ..clock import now_iso
+from ..errors import ExpectedError
 
 SEMENTE_PADRAO = 20261028
 AMOSTRAS = {1: "amostra_avaliador1", 2: "amostra_avaliador2"}
 
 
-class SampleExistsError(RuntimeError):
+class SampleError(ExpectedError):
     pass
 
 
@@ -30,7 +31,7 @@ def eligible_runs(con):
 def allocate(sizes, n, rng):
     total = sum(sizes.values())
     if n > total:
-        raise ValueError(f"amostra de {n} maior que as {total} execuções elegíveis")
+        raise SampleError(f"amostra de {n} maior que as {total} execuções elegíveis")
     quotas = {s: n * size // total for s, size in sizes.items()}
     remaining = n - sum(quotas.values())
     order = sorted(sizes, key=lambda s: (-(n * sizes[s] % total), rng.random()))
@@ -54,14 +55,14 @@ def flatten(by_stratum):
 
 def draw(db_path, n=30, n2=15, semente=SEMENTE_PADRAO, force=False):
     if semente is None:
-        raise ValueError("informe a semente do sorteio")
+        raise SampleError("informe a semente do sorteio")
     if n2 > n:
-        raise ValueError("a amostra do avaliador 2 precisa caber na do avaliador 1")
+        raise SampleError("a amostra do avaliador 2 precisa caber na do avaliador 1")
     with closing(sqlite3.connect(db_path)) as con, con:
         ensure_tables(con)
         existing = sum(con.execute(f"SELECT COUNT(*) FROM {t}").fetchone()[0] for t in AMOSTRAS.values())
         if existing and not force:
-            raise SampleExistsError("já existe uma amostra sorteada; use --forcar para sortear de novo")
+            raise SampleError("já existe uma amostra sorteada; use --forcar para sortear de novo")
         rng = random.Random(semente)
         primeira = stratified(eligible_runs(con), n, rng)
         segunda = stratified({s: ids for s, ids in primeira.items() if ids}, n2, rng)

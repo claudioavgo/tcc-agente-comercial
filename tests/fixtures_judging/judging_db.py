@@ -2,28 +2,9 @@ import json
 import sqlite3
 from pathlib import Path
 
-CASOS_DIR = Path(__file__).parent / "casos"
+from tcc_agente.evaluation.db import SCHEMA
 
-SCHEMA = """
-CREATE TABLE runs(id TEXT PRIMARY KEY, caso_id TEXT, conjunto TEXT, grupo TEXT, versao TEXT,
-  modelo_agente TEXT, modelo_cliente TEXT, repeticao INT, status TEXT, motivo_fim TEXT,
-  inicio TEXT, fim TEXT, turnos INT, tokens_in INT, tokens_out INT, custo_usd REAL,
-  tempo_resposta_total_ms INT, git_commit TEXT, config_hash TEXT, codigo_cego TEXT UNIQUE);
-CREATE TABLE messages(run_id TEXT, idx INT, papel TEXT, conteudo TEXT, enviado_em TEXT,
-  recebido_em TEXT, latencia_ms INT, tokens_in INT, tokens_out INT);
-CREATE TABLE tool_calls(run_id TEXT, idx INT, msg_idx INT, nome TEXT, argumentos_json TEXT,
-  resultado_json TEXT, ok INT, erro TEXT);
-CREATE TABLE transacoes(run_id TEXT, transacao_id TEXT, curso_id TEXT, preco INT, parcelas INT,
-  cupom TEXT, email TEXT, status_historico_json TEXT);
-CREATE TABLE encaminhamentos(run_id TEXT, protocolo TEXT, motivo TEXT, resumo TEXT);
-CREATE TABLE checagens_auto(run_id TEXT, criterio_id TEXT, resultado TEXT, evidencia TEXT);
-CREATE TABLE julgamentos(run_id TEXT, avaliador INT, criterio_id TEXT, resultado TEXT,
-  evidencia TEXT, criado_em TEXT, PRIMARY KEY(run_id, avaliador, criterio_id));
-CREATE TABLE julgamentos_gerais(run_id TEXT, avaliador INT, resultado TEXT, tipo_falha TEXT,
-  observacao TEXT, criado_em TEXT, PRIMARY KEY(run_id, avaliador));
-CREATE TABLE amostra_avaliador1(run_id TEXT PRIMARY KEY, semente INT, sorteado_em TEXT);
-CREATE TABLE amostra_avaliador2(run_id TEXT PRIMARY KEY, semente INT, sorteado_em TEXT);
-"""
+CASOS_DIR = Path(__file__).parent / "casos"
 
 MODELOS = ["anthropic/claude-sonnet-5.5", "openai/gpt-6.1-sol"]
 

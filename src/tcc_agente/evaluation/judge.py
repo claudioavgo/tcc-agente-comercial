@@ -8,7 +8,8 @@ from pathlib import Path
 
 from ..agent.llm import LLMResult, TransportError
 from ..clock import now_iso
-from ..project import git_commit, sha256, write_json
+from ..errors import ExpectedError
+from ..project import git_commit, sha256, write_freeze
 from .judge_input import build_request
 from .rubric import JUIZ
 from .verdict import InvalidVerdict, parse_verdict, response_schema
@@ -23,7 +24,7 @@ CREATE TABLE IF NOT EXISTS juiz_chamadas(
 """
 
 
-class FrozenMismatch(RuntimeError):
+class FrozenMismatch(ExpectedError):
     pass
 
 
@@ -90,7 +91,7 @@ def check_frozen(path, cfg):
         raise FrozenMismatch("prompt ou parâmetros do juiz diferem do congelamento")
 
 
-def freeze_judge(project, cfg, path):
+def freeze_judge(project, cfg, path, forcar=False):
     data = {
         "gerado_em": now_iso(),
         "git_commit": git_commit(project.root),
@@ -98,7 +99,7 @@ def freeze_judge(project, cfg, path):
         "prompt_sha256": cfg.prompt_sha256,
         "parametros": cfg.parametros(),
     }
-    write_json(path, data)
+    write_freeze(path, data, forcar)
     return data
 
 
@@ -223,15 +224,19 @@ def judge_runs(
     julgadas = falhas = 0
     with ThreadPoolExecutor(max_workers=max(1, paralelo)) as pool:
         futures = [pool.submit(session.judge, r) for r in requests]
-        for n, future in enumerate(as_completed(futures), 1):
-            verdict, attempts = future.result()
-            if verdict is not None:
-                julgadas += 1
-                out(f"[{n}/{len(requests)}] {verdict['resultado']} ({len(attempts)} tentativa(s))")
-            elif attempts:
-                falhas += 1
-                motivo = attempts[-1].erro
-                out(f"[{n}/{len(requests)}] sem julgamento válido após {len(attempts)} tentativas: {motivo}")
+        try:
+            for n, future in enumerate(as_completed(futures), 1):
+                verdict, attempts = future.result()
+                if verdict is not None:
+                    julgadas += 1
+                    out(f"[{n}/{len(requests)}] {verdict['resultado']} ({len(attempts)} tentativa(s))")
+                elif attempts:
+                    falhas += 1
+                    motivo = attempts[-1].erro
+                    out(f"[{n}/{len(requests)}] sem julgamento válido após {len(attempts)} tentativas: {motivo}")
+        except BaseException:
+            pool.shutdown(wait=False, cancel_futures=True)
+            raise
     if session.parado:
         out(f"Teto de US$ {teto_usd:.2f} atingido; execuções restantes ficaram sem julgamento.")
     out(

@@ -400,6 +400,6 @@ def without_nan(x):
 def write_results(folder, nome, dados, texto):
     folder = Path(folder)
     folder.mkdir(parents=True, exist_ok=True)
-    (folder / f"{nome}.md").write_text(texto, encoding="utf-8")
+    (folder / f"{nome}.md").write_text(texto, encoding="utf-8", newline="\n")
     conteudo = json.dumps(without_nan(dados), ensure_ascii=False, indent=2, allow_nan=False)
-    (folder / f"{nome}.json").write_text(conteudo + "\n", encoding="utf-8")
+    (folder / f"{nome}.json").write_text(conteudo + "\n", encoding="utf-8", newline="\n")

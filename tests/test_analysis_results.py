@@ -6,8 +6,10 @@ from synthetic import CLAUDE, GPT, synthetic_dataset
 
 from tcc_agente.analysis import results
 from tcc_agente.analysis.crosscheck import compare_with_r, python_measures, write_wide_tables
+from tcc_agente.analysis.dataset import InvalidData
 from tcc_agente.analysis.pairing import REGRAS, majority, paired_table, paired_values, runs_by_case, unanimity
 from tcc_agente.analysis.report import results_markdown, write_results
+from tcc_agente.analysis.sensitivity import load_origins
 
 
 @pytest.fixture(scope="module")
@@ -144,3 +146,20 @@ def test_cross_check_reports_only_different_or_missing_measures(calculated):
     linhas[0]["valor"] = "0.05"
     divergencias, _ = compare_with_r(calculated, linhas[:-1])
     assert set(divergencias) == {linhas[0]["medida"], linhas[-1]["medida"]}
+
+
+@pytest.mark.parametrize(
+    "change,trecho",
+    [
+        (lambda linhas: linhas[1:], "falta a execução reprovada"),
+        (lambda linhas: [*linhas, linhas[0] | {"caso": "S99"}], "não é uma execução reprovada"),
+        (lambda linhas: [linhas[0] | {"origem": "outra"}, *linhas[1:]], "origem desconhecida 'outra'"),
+    ],
+)
+def test_the_origins_must_match_the_failed_runs(dados, change, trecho):
+    linhas = [r | {"origem": "procedimento"} for r in dados.execucoes if r["resultado"] == "falha"]
+    assert len(load_origins(linhas, dados.execucoes)) == len(linhas) > 1
+    with pytest.raises(InvalidData) as exc:
+        load_origins(change(linhas), dados.execucoes)
+    [problema] = exc.value.problemas
+    assert trecho in problema

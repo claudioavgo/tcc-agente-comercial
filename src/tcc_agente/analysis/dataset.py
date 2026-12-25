@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from ..errors import ExpectedError
 from ..evaluation.export import (
     CONCORDANCIA_CRITERIOS_COLUMNS,
     CONCORDANCIA_GERAL_COLUMNS,
@@ -33,7 +34,7 @@ ARQUIVOS = {
 }
 
 
-class InvalidData(ValueError):
+class InvalidData(ExpectedError):
     def __init__(self, problemas):
         self.problemas = list(problemas)
         super().__init__("Dados inválidos:\n- " + "\n- ".join(self.problemas))
@@ -183,7 +184,7 @@ def validate_criteria(rows, execucoes):
     ]
 
 
-def validate_agreement(rows, execucoes, criterios=None):
+def validate_agreement(rows, execucoes, criterios):
     nome = "concordância geral"
     require_columns(rows, CONCORDANCIA_GERAL_COLUMNS, nome)
     problemas = [
@@ -203,8 +204,7 @@ def validate_agreement(rows, execucoes, criterios=None):
             avisos.append(f"{nome}, linha {linha}: avaliador 2 sem avaliador 1 em {r['run_id']!r}")
         if not r["juiz"]:
             avisos.append(f"{nome}, linha {linha}: execução {r['run_id']!r} sem veredito do juiz")
-    if criterios is not None:
-        problemas += judge_mismatches(rows, execucoes, criterios, nome)
+    problemas += judge_mismatches(rows, execucoes, criterios, nome)
     raise_if_any(problemas)
     for avaliador, esperado in ((1, AMOSTRA_AVALIADOR1), (2, AMOSTRA_AVALIADOR2)):
         julgadas = sum(bool(r[f"avaliador{avaliador}"]) for r in rows)
