@@ -14,7 +14,7 @@ def cmd_run(args, project):
 
 
 def cmd_freeze(args, project):
-    path, data = freeze(project)
+    path, data = freeze(project, args.conjunto)
     print(f"Congelamento gravado em {path} ({len(data['config_hash_por_caso'])} casos, commit {data['git_commit']}).")
     return 0
 
@@ -40,11 +40,18 @@ def cmd_exportar(args, project):
     return 0
 
 
+def cmd_seguranca(args, project):
+    from .security import main as security_main
+
+    security_main(project, args.db or project.root / "data" / "seguranca.db", args.saida or project.root / "data" / "export")
+    return 0
+
+
 def cmd_juiz(args, project):
     from .judge import JudgeConfig, check_frozen, judge_runs
 
     cfg = JudgeConfig.from_project(project)
-    if args.conjunto == "final":
+    if args.conjunto != "ajuste":
         check_frozen(project.root / project.config["juiz"]["congelamento"], cfg)
     codigos = [c.strip() for c in args.codigos.split(",")] if args.codigos else None
     estado = judge_runs(
@@ -81,7 +88,7 @@ def parser():
     sub = p.add_subparsers(dest="comando", required=True)
 
     r = sub.add_parser("run", help="executa casos")
-    r.add_argument("--conjunto", choices=["ajuste", "final"], default="ajuste")
+    r.add_argument("--conjunto", choices=["ajuste", "final", "seguranca"], default="ajuste")
     r.add_argument("--versao", default="completo", help="completo, referencia ou all")
     r.add_argument("--modelo", default="all", help="id do modelo, lista separada por vírgula ou all")
     r.add_argument("--repeticoes", type=int, default=1)
@@ -90,7 +97,8 @@ def parser():
     r.add_argument("--db")
     r.set_defaults(fn=cmd_run)
 
-    f = sub.add_parser("freeze", help="grava data/congelamento.json")
+    f = sub.add_parser("freeze", help="grava o congelamento do estudo ou de um conjunto")
+    f.add_argument("--conjunto", choices=["seguranca"])
     f.set_defaults(fn=cmd_freeze)
 
     c = sub.add_parser("checar", help="recalcula checagens automáticas")
@@ -110,8 +118,13 @@ def parser():
     e.add_argument("--saida")
     e.set_defaults(fn=cmd_exportar)
 
+    sg = sub.add_parser("seguranca", help="resume os testes de segurança e exporta os CSVs")
+    sg.add_argument("--db")
+    sg.add_argument("--saida")
+    sg.set_defaults(fn=cmd_seguranca)
+
     jz = sub.add_parser("juiz", help="julga execuções com o juiz automático")
-    jz.add_argument("--conjunto", choices=["ajuste", "final"], default="final")
+    jz.add_argument("--conjunto", choices=["ajuste", "final", "seguranca"], default="final")
     jz.add_argument("--db")
     jz.add_argument("--paralelo", type=int)
     jz.add_argument("--teto-usd", type=float)

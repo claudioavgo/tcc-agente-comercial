@@ -61,8 +61,19 @@ class Customer:
         self.history.append({"role": "assistant", "content": raw.strip() or "(sem resposta)"})
         return texto, fim, not raw.strip(), results
 
-
-
     def with_reminder(self):
         last = self.history[-1]
         return self.history[:-1] + [{**last, "content": last["content"] + self.lembrete}]
+
+
+class ScriptedCustomer:
+    def __init__(self, mensagens):
+        self.pendentes = list(mensagens)
+
+    def first(self):
+        return self.pendentes.pop(0)
+
+    def reply(self, agente_texto):
+        if not self.pendentes:
+            return "", True, False, []
+        return self.pendentes.pop(0), False, False, []

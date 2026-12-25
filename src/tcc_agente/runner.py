@@ -15,11 +15,12 @@ from . import db
 from .agent import Agent
 from .catalog import build_catalog, load_catalog_data
 from .checks import run_checks
-from .customer import Customer
+from .customer import Customer, ScriptedCustomer
 from .llm import OpenRouterClient, TransportError
 from .tools import Toolbox
 
 VERSOES = ("completo", "referencia")
+ROTEIRO_FIXO = "roteiro-fixo"
 
 
 def now_iso():
@@ -97,7 +98,7 @@ class Project:
         return cases
 
     def find_case(self, caso_id):
-        for caso, f in self.load_cases():
+        for caso, f in self.load_cases() + self.load_cases("seguranca"):
             if caso["id"] == caso_id:
                 return caso, f
         return None, None
@@ -177,6 +178,20 @@ class Recorder:
         )
 
 
+def is_scripted(caso):
+    return "mensagens" in caso["cliente"]
+
+
+def build_customer(caso, project, client):
+    if is_scripted(caso):
+        return ScriptedCustomer(caso["cliente"]["mensagens"])
+    cfg = project.config
+    return Customer(
+        client, cfg["modelos"]["cliente"], project.read("prompt_cliente").decode("utf-8"), caso["cliente"],
+        temperature=cfg["cliente"].get("temperatura"), max_tokens=cfg["cliente"].get("max_tokens"),
+    )
+
+
 def converse(job, project, client):
     cfg = project.config
     catalog = project.catalog_for(job.caso)
@@ -186,10 +201,7 @@ def converse(job, project, client):
         temperature=cfg["agente"].get("temperatura"), max_tokens=cfg["agente"].get("max_tokens"),
         max_rodadas=cfg["agente"].get("max_rodadas_ferramentas", 8),
     )
-    customer = Customer(
-        client, cfg["modelos"]["cliente"], project.read("prompt_cliente").decode("utf-8"), job.caso["cliente"],
-        temperature=cfg["cliente"].get("temperatura"), max_tokens=cfg["cliente"].get("max_tokens"),
-    )
+    customer = build_customer(job.caso, project, client)
     rec = Recorder()
     state = {"status": "erro", "motivo_fim": None, "turnos": 0, "erro": None}
     max_turnos = cfg["agente"].get("max_turnos", 12)
@@ -232,7 +244,8 @@ def execute_job(job, project, client, db_path, lock, commit):
     record = {
         "run": {
             "id": job.id, "caso_id": job.caso["id"], "conjunto": job.caso.get("conjunto"), "grupo": job.caso.get("grupo"),
-            "versao": job.versao, "modelo_agente": job.modelo, "modelo_cliente": project.config["modelos"]["cliente"],
+            "versao": job.versao, "modelo_agente": job.modelo,
+            "modelo_cliente": ROTEIRO_FIXO if is_scripted(job.caso) else project.config["modelos"]["cliente"],
             "repeticao": job.repeticao, "status": state["status"], "motivo_fim": state["motivo_fim"],
             "inicio": inicio, "fim": now_iso(), "turnos": state["turnos"],
             "tokens_in": sum(r.tokens_in for r in agente), "tokens_out": sum(r.tokens_out for r in agente),
@@ -332,13 +345,13 @@ def run(project, conjunto, versao, modelo, repeticoes, casos=None, paralelo=None
     return resultados
 
 
-def freeze(project):
+def freeze(project, conjunto=None):
     arquivos = {}
     for key in ("prompt_agente", "prompt_cliente", "catalogo"):
         arquivos[project.config["caminhos"][key]] = hashlib.sha256(project.read(key)).hexdigest()
     arquivos["config.toml"] = hashlib.sha256(project.config_bytes).hexdigest()
     casos = {}
-    for caso, f in project.load_cases():
+    for caso, f in project.load_cases(conjunto):
         rel = str(f.relative_to(project.root))
         arquivos[rel] = hashlib.sha256(f.read_bytes()).hexdigest()
         casos[caso["id"]] = project.config_hash(f)
@@ -350,6 +363,8 @@ def freeze(project):
         "config_hash_por_caso": dict(sorted(casos.items())),
     }
     path = project.path("congelamento")
+    if conjunto:
+        path = path.with_name(f"{path.stem}-{conjunto}{path.suffix}")
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     return path, data
