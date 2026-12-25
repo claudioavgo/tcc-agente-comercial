@@ -54,22 +54,18 @@ The tables of the main study are in [`results/`](results/resultados.md), recompu
 ## How it works
 
 ```mermaid
-flowchart LR
-    subgraph agent [Agent]
-        direction LR
-        loop[Conversation loop] <--> tools[Six tools]
-        tools --> rules[Catalog and<br>business rules]
-        tools --> gateway[Simulated checkout<br>and payments]
-    end
+flowchart TB
+    runner[Runner: cases x versions<br>x models x repetitions] --> loop
     customer[Customer: you, a simulated<br>person or a fixed script] <--> loop
-    loop <--> model[Claude or GPT<br>via OpenRouter]
-    runner[Runner: cases x versions<br>x models x repetitions] --> agent
-    agent --> db[(SQLite:<br>every message<br>and tool call)]
+    model[Claude or GPT<br>via OpenRouter] <--> loop
+    loop([Agent: conversation loop]) --> db[(SQLite: every message<br>and tool call)]
+    loop <--> tools([Agent: six tools])
     db --> judge[LLM judge]
     db --> raters[Blind rating<br>interface]
-    judge --> csv[CSV tables]
-    raters --> csv
-    csv --> analysis[Statistics]
+    tools --> rules[Catalog and<br>business rules]
+    tools --> gateway[Simulated checkout<br>and payments]
+    judge --> analysis[CSV tables<br>and statistics]
+    raters --> analysis
 ```
 
 The agent is a plain tool-calling loop with no framework. The difference between the versions is one flag, `Toolbox(validar=...)`, in [`agent/tools.py`](src/tcc_agente/agent/tools.py). With validation on, a tool refuses the operation and explains why, and the model has to deal with the refusal. More in [`docs/architecture.md`](docs/architecture.md).

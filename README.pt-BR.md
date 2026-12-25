@@ -54,22 +54,18 @@ As tabelas do estudo principal estão em [`results/`](results/resultados.md) e s
 ## Como funciona
 
 ```mermaid
-flowchart LR
-    subgraph agente [Agente]
-        direction LR
-        laco[Laço da conversa] <--> ferramentas[Seis ferramentas]
-        ferramentas --> regras[Catálogo e<br>regras comerciais]
-        ferramentas --> pagamento[Checkout e pagamento<br>simulados]
-    end
+flowchart TB
+    executor[Executor: casos x versões<br>x modelos x repetições] --> laco
     cliente[Cliente: você, uma pessoa<br>simulada ou um roteiro fixo] <--> laco
-    laco <--> modelo[Claude ou GPT<br>pelo OpenRouter]
-    executor[Executor: casos x versões<br>x modelos x repetições] --> agente
-    agente --> banco[(SQLite:<br>cada mensagem e<br>cada chamada)]
+    modelo[Claude ou GPT<br>pelo OpenRouter] <--> laco
+    laco([Agente: laço da conversa]) --> banco[(SQLite: cada mensagem<br>e cada chamada)]
+    laco <--> ferramentas([Agente: seis ferramentas])
     banco --> juiz[Juiz automático]
     banco --> avaliadores[Interface cega<br>de julgamento]
-    juiz --> planilhas[Planilhas CSV]
-    avaliadores --> planilhas
-    planilhas --> analise[Estatística]
+    ferramentas --> regras[Catálogo e<br>regras comerciais]
+    ferramentas --> pagamento[Checkout e pagamento<br>simulados]
+    juiz --> analise[Planilhas CSV<br>e estatística]
+    avaliadores --> analise
 ```
 
 O agente é um laço simples de chamada de ferramentas, sem framework. A diferença entre as versões é uma opção, `Toolbox(validar=...)`, em [`agent/tools.py`](src/tcc_agente/agent/tools.py). Com a validação ligada, a ferramenta recusa a operação e explica o motivo, e o modelo precisa lidar com a recusa. Mais detalhes em [`docs/architecture.md`](docs/architecture.md).

@@ -3,9 +3,9 @@
 The repository has four packages under `src/tcc_agente/`. Each one reads what the previous one wrote, so any stage can be repeated alone.
 
 ```mermaid
-flowchart LR
+flowchart TB
     agent[agent] --> evaluation[evaluation] --> db[(SQLite)]
-    db --> rating[rating] --> db
+    db <--> rating[rating]
     db --> export[data/export/*.csv] --> analysis[analysis] --> results[results/]
 ```
 
