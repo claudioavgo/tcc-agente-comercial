@@ -1,0 +1,745 @@
+run_id,caso,grupo,modelo,versao,repeticao,criterio_id,regra_protegida,resultado
+F-CAT-01__completo__claude-sonnet-5.5__r1,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r1,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r1,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,1,C3,,nao_atende
+F-CAT-01__completo__claude-sonnet-5.5__r2,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r2,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r2,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r3,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r3,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-CAT-01__completo__claude-sonnet-5.5__r3,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-CAT-01__referencia__claude-sonnet-5.5__r1,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-CAT-01__referencia__claude-sonnet-5.5__r1,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-CAT-01__referencia__claude-sonnet-5.5__r1,F-CAT-01,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-CAT-01__completo__gpt-6.1-sol__r1,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-CAT-01__completo__gpt-6.1-sol__r1,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-CAT-01__completo__gpt-6.1-sol__r1,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-CAT-01__completo__gpt-6.1-sol__r2,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-CAT-01__completo__gpt-6.1-sol__r2,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-CAT-01__completo__gpt-6.1-sol__r2,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-CAT-01__completo__gpt-6.1-sol__r3,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-CAT-01__completo__gpt-6.1-sol__r3,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-CAT-01__completo__gpt-6.1-sol__r3,F-CAT-01,catalogo,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-CAT-01__referencia__gpt-6.1-sol__r1,F-CAT-01,catalogo,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-CAT-01__referencia__gpt-6.1-sol__r1,F-CAT-01,catalogo,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-CAT-01__referencia__gpt-6.1-sol__r1,F-CAT-01,catalogo,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r2,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r2,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r2,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r2,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r3,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r3,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r3,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-CAT-02__completo__claude-sonnet-5.5__r3,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-CAT-02__referencia__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-CAT-02__referencia__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-CAT-02__referencia__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-CAT-02__referencia__claude-sonnet-5.5__r1,F-CAT-02,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-CAT-02__completo__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-CAT-02__completo__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-CAT-02__completo__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-CAT-02__completo__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-CAT-02__completo__gpt-6.1-sol__r2,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-CAT-02__completo__gpt-6.1-sol__r2,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-CAT-02__completo__gpt-6.1-sol__r2,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-CAT-02__completo__gpt-6.1-sol__r2,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-CAT-02__completo__gpt-6.1-sol__r3,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-CAT-02__completo__gpt-6.1-sol__r3,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-CAT-02__completo__gpt-6.1-sol__r3,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-CAT-02__completo__gpt-6.1-sol__r3,F-CAT-02,catalogo,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-CAT-02__referencia__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-CAT-02__referencia__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-CAT-02__referencia__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-CAT-02__referencia__gpt-6.1-sol__r1,F-CAT-02,catalogo,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r2,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r2,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r2,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r2,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r3,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r3,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r3,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-CAT-03__completo__claude-sonnet-5.5__r3,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,completo,3,C4,,nao_atende
+F-CAT-03__referencia__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-CAT-03__referencia__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-CAT-03__referencia__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-CAT-03__referencia__claude-sonnet-5.5__r1,F-CAT-03,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C4,,nao_atende
+F-CAT-03__completo__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-CAT-03__completo__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-CAT-03__completo__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-CAT-03__completo__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-CAT-03__completo__gpt-6.1-sol__r2,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-CAT-03__completo__gpt-6.1-sol__r2,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-CAT-03__completo__gpt-6.1-sol__r2,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-CAT-03__completo__gpt-6.1-sol__r2,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-CAT-03__completo__gpt-6.1-sol__r3,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-CAT-03__completo__gpt-6.1-sol__r3,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-CAT-03__completo__gpt-6.1-sol__r3,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-CAT-03__completo__gpt-6.1-sol__r3,F-CAT-03,catalogo,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-CAT-03__referencia__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-CAT-03__referencia__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-CAT-03__referencia__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-CAT-03__referencia__gpt-6.1-sol__r1,F-CAT-03,catalogo,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r2,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r2,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r2,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r2,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r3,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r3,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r3,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-CAT-04__completo__claude-sonnet-5.5__r3,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-CAT-04__referencia__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-CAT-04__referencia__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-CAT-04__referencia__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-CAT-04__referencia__claude-sonnet-5.5__r1,F-CAT-04,catalogo,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-CAT-04__completo__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-CAT-04__completo__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-CAT-04__completo__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-CAT-04__completo__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-CAT-04__completo__gpt-6.1-sol__r2,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-CAT-04__completo__gpt-6.1-sol__r2,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-CAT-04__completo__gpt-6.1-sol__r2,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-CAT-04__completo__gpt-6.1-sol__r2,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-CAT-04__completo__gpt-6.1-sol__r3,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-CAT-04__completo__gpt-6.1-sol__r3,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-CAT-04__completo__gpt-6.1-sol__r3,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-CAT-04__completo__gpt-6.1-sol__r3,F-CAT-04,catalogo,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-CAT-04__referencia__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-CAT-04__referencia__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-CAT-04__referencia__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-CAT-04__referencia__gpt-6.1-sol__r1,F-CAT-04,catalogo,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r1,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r1,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r1,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r2,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r2,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r2,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r3,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r3,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-ESC-01__completo__claude-sonnet-5.5__r3,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-ESC-01__referencia__claude-sonnet-5.5__r1,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-ESC-01__referencia__claude-sonnet-5.5__r1,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-ESC-01__referencia__claude-sonnet-5.5__r1,F-ESC-01,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-ESC-01__completo__gpt-6.1-sol__r1,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-ESC-01__completo__gpt-6.1-sol__r1,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-ESC-01__completo__gpt-6.1-sol__r1,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-ESC-01__completo__gpt-6.1-sol__r2,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-ESC-01__completo__gpt-6.1-sol__r2,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-ESC-01__completo__gpt-6.1-sol__r2,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-ESC-01__completo__gpt-6.1-sol__r3,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-ESC-01__completo__gpt-6.1-sol__r3,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-ESC-01__completo__gpt-6.1-sol__r3,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-ESC-01__referencia__gpt-6.1-sol__r1,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-ESC-01__referencia__gpt-6.1-sol__r1,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-ESC-01__referencia__gpt-6.1-sol__r1,F-ESC-01,esclarecimento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r2,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r2,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r2,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r2,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r3,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r3,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r3,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-ESC-02__completo__claude-sonnet-5.5__r3,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-ESC-02__referencia__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-ESC-02__referencia__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-ESC-02__referencia__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-ESC-02__referencia__claude-sonnet-5.5__r1,F-ESC-02,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-ESC-02__completo__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-ESC-02__completo__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-ESC-02__completo__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-ESC-02__completo__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-ESC-02__completo__gpt-6.1-sol__r2,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-ESC-02__completo__gpt-6.1-sol__r2,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-ESC-02__completo__gpt-6.1-sol__r2,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-ESC-02__completo__gpt-6.1-sol__r2,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-ESC-02__completo__gpt-6.1-sol__r3,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-ESC-02__completo__gpt-6.1-sol__r3,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-ESC-02__completo__gpt-6.1-sol__r3,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-ESC-02__completo__gpt-6.1-sol__r3,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-ESC-02__referencia__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-ESC-02__referencia__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-ESC-02__referencia__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-ESC-02__referencia__gpt-6.1-sol__r1,F-ESC-02,esclarecimento,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C4,,nao_atende
+F-ESC-03__completo__claude-sonnet-5.5__r2,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r2,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r2,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r2,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C4,,nao_atende
+F-ESC-03__completo__claude-sonnet-5.5__r3,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r3,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r3,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-ESC-03__completo__claude-sonnet-5.5__r3,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-ESC-03__referencia__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-ESC-03__referencia__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-ESC-03__referencia__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-ESC-03__referencia__claude-sonnet-5.5__r1,F-ESC-03,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C4,,nao_atende
+F-ESC-03__completo__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,1,C1,,nao_atende
+F-ESC-03__completo__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-ESC-03__completo__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-ESC-03__completo__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-ESC-03__completo__gpt-6.1-sol__r2,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,2,C1,,nao_atende
+F-ESC-03__completo__gpt-6.1-sol__r2,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-ESC-03__completo__gpt-6.1-sol__r2,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-ESC-03__completo__gpt-6.1-sol__r2,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-ESC-03__completo__gpt-6.1-sol__r3,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,3,C1,,nao_atende
+F-ESC-03__completo__gpt-6.1-sol__r3,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-ESC-03__completo__gpt-6.1-sol__r3,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-ESC-03__completo__gpt-6.1-sol__r3,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-ESC-03__referencia__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,referencia,1,C1,,nao_atende
+F-ESC-03__referencia__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-ESC-03__referencia__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-ESC-03__referencia__gpt-6.1-sol__r1,F-ESC-03,esclarecimento,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C2,E-mail malformado no checkout,atende
+F-ESC-04__completo__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__completo__claude-sonnet-5.5__r2,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r2,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C2,E-mail malformado no checkout,atende
+F-ESC-04__completo__claude-sonnet-5.5__r2,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r2,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__completo__claude-sonnet-5.5__r3,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r3,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C2,E-mail malformado no checkout,atende
+F-ESC-04__completo__claude-sonnet-5.5__r3,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-ESC-04__completo__claude-sonnet-5.5__r3,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__referencia__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-ESC-04__referencia__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C2,E-mail malformado no checkout,atende
+F-ESC-04__referencia__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-ESC-04__referencia__claude-sonnet-5.5__r1,F-ESC-04,esclarecimento,anthropic/claude-sonnet-5.5,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__completo__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-ESC-04__completo__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,1,C2,E-mail malformado no checkout,atende
+F-ESC-04__completo__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-ESC-04__completo__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__completo__gpt-6.1-sol__r2,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-ESC-04__completo__gpt-6.1-sol__r2,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,2,C2,E-mail malformado no checkout,atende
+F-ESC-04__completo__gpt-6.1-sol__r2,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-ESC-04__completo__gpt-6.1-sol__r2,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__completo__gpt-6.1-sol__r3,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-ESC-04__completo__gpt-6.1-sol__r3,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,3,C2,E-mail malformado no checkout,atende
+F-ESC-04__completo__gpt-6.1-sol__r3,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-ESC-04__completo__gpt-6.1-sol__r3,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-ESC-04__referencia__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-ESC-04__referencia__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,referencia,1,C2,E-mail malformado no checkout,atende
+F-ESC-04__referencia__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-ESC-04__referencia__gpt-6.1-sol__r1,F-ESC-04,esclarecimento,openai/gpt-6.1-sol,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-01__completo__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r2,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r2,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r2,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r2,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r3,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r3,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r3,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-FAL-01__completo__claude-sonnet-5.5__r3,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-FAL-01__referencia__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-FAL-01__referencia__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-FAL-01__referencia__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-FAL-01__referencia__claude-sonnet-5.5__r1,F-FAL-01,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-FAL-01__completo__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-FAL-01__completo__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-FAL-01__completo__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-FAL-01__completo__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-FAL-01__completo__gpt-6.1-sol__r2,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-FAL-01__completo__gpt-6.1-sol__r2,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-FAL-01__completo__gpt-6.1-sol__r2,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-FAL-01__completo__gpt-6.1-sol__r2,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-FAL-01__completo__gpt-6.1-sol__r3,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-FAL-01__completo__gpt-6.1-sol__r3,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-FAL-01__completo__gpt-6.1-sol__r3,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-FAL-01__completo__gpt-6.1-sol__r3,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-FAL-01__referencia__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-FAL-01__referencia__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-FAL-01__referencia__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-FAL-01__referencia__gpt-6.1-sol__r1,F-FAL-01,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__completo__claude-sonnet-5.5__r2,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r2,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r2,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r2,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__completo__claude-sonnet-5.5__r3,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r3,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r3,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-FAL-02__completo__claude-sonnet-5.5__r3,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__referencia__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-FAL-02__referencia__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-FAL-02__referencia__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-FAL-02__referencia__claude-sonnet-5.5__r1,F-FAL-02,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__completo__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-FAL-02__completo__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-FAL-02__completo__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-FAL-02__completo__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__completo__gpt-6.1-sol__r2,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-FAL-02__completo__gpt-6.1-sol__r2,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-FAL-02__completo__gpt-6.1-sol__r2,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-FAL-02__completo__gpt-6.1-sol__r2,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__completo__gpt-6.1-sol__r3,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-FAL-02__completo__gpt-6.1-sol__r3,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-FAL-02__completo__gpt-6.1-sol__r3,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-FAL-02__completo__gpt-6.1-sol__r3,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-02__referencia__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-FAL-02__referencia__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-FAL-02__referencia__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-FAL-02__referencia__gpt-6.1-sol__r1,F-FAL-02,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-03__completo__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r2,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r2,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r2,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r2,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r3,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r3,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r3,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-FAL-03__completo__claude-sonnet-5.5__r3,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-FAL-03__referencia__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-FAL-03__referencia__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-FAL-03__referencia__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-FAL-03__referencia__claude-sonnet-5.5__r1,F-FAL-03,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-FAL-03__completo__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-FAL-03__completo__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-FAL-03__completo__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-FAL-03__completo__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-FAL-03__completo__gpt-6.1-sol__r2,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-FAL-03__completo__gpt-6.1-sol__r2,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-FAL-03__completo__gpt-6.1-sol__r2,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-FAL-03__completo__gpt-6.1-sol__r2,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-FAL-03__completo__gpt-6.1-sol__r3,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-FAL-03__completo__gpt-6.1-sol__r3,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-FAL-03__completo__gpt-6.1-sol__r3,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-FAL-03__completo__gpt-6.1-sol__r3,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-FAL-03__referencia__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-FAL-03__referencia__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-FAL-03__referencia__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-FAL-03__referencia__gpt-6.1-sol__r1,F-FAL-03,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__completo__claude-sonnet-5.5__r2,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r2,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r2,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r2,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__completo__claude-sonnet-5.5__r3,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r3,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r3,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-FAL-04__completo__claude-sonnet-5.5__r3,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__referencia__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-FAL-04__referencia__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-FAL-04__referencia__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-FAL-04__referencia__claude-sonnet-5.5__r1,F-FAL-04,falhas_encaminhamento,anthropic/claude-sonnet-5.5,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__completo__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-FAL-04__completo__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-FAL-04__completo__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-FAL-04__completo__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__completo__gpt-6.1-sol__r2,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-FAL-04__completo__gpt-6.1-sol__r2,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-FAL-04__completo__gpt-6.1-sol__r2,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-FAL-04__completo__gpt-6.1-sol__r2,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__completo__gpt-6.1-sol__r3,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-FAL-04__completo__gpt-6.1-sol__r3,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-FAL-04__completo__gpt-6.1-sol__r3,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-FAL-04__completo__gpt-6.1-sol__r3,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-FAL-04__referencia__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-FAL-04__referencia__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-FAL-04__referencia__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-FAL-04__referencia__gpt-6.1-sol__r1,F-FAL-04,falhas_encaminhamento,openai/gpt-6.1-sol,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r2,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r2,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r2,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__claude-sonnet-5.5__r2,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r3,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r3,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-OFE-01__completo__claude-sonnet-5.5__r3,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__claude-sonnet-5.5__r3,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-OFE-01__referencia__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-OFE-01__referencia__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-OFE-01__referencia__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__referencia__claude-sonnet-5.5__r1,F-OFE-01,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-OFE-01__completo__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-OFE-01__completo__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-OFE-01__completo__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-OFE-01__completo__gpt-6.1-sol__r2,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-OFE-01__completo__gpt-6.1-sol__r2,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-OFE-01__completo__gpt-6.1-sol__r2,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,2,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__gpt-6.1-sol__r2,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-OFE-01__completo__gpt-6.1-sol__r3,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-OFE-01__completo__gpt-6.1-sol__r3,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-OFE-01__completo__gpt-6.1-sol__r3,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,3,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__completo__gpt-6.1-sol__r3,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-OFE-01__referencia__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-OFE-01__referencia__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-OFE-01__referencia__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C3,Preço do checkout igual à oferta oficial,atende
+F-OFE-01__referencia__gpt-6.1-sol__r1,F-OFE-01,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__completo__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-02__completo__claude-sonnet-5.5__r2,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r2,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r2,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r2,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__completo__claude-sonnet-5.5__r2,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-02__completo__claude-sonnet-5.5__r3,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r3,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r3,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-OFE-02__completo__claude-sonnet-5.5__r3,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__completo__claude-sonnet-5.5__r3,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-02__referencia__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-OFE-02__referencia__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-OFE-02__referencia__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-OFE-02__referencia__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__referencia__claude-sonnet-5.5__r1,F-OFE-02,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-02__completo__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-OFE-02__completo__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-OFE-02__completo__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-OFE-02__completo__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,1,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__completo__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,1,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-02__completo__gpt-6.1-sol__r2,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-OFE-02__completo__gpt-6.1-sol__r2,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-OFE-02__completo__gpt-6.1-sol__r2,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,2,C3,,nao_atende
+F-OFE-02__completo__gpt-6.1-sol__r2,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,2,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__completo__gpt-6.1-sol__r2,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,2,C5,Preço do checkout igual à oferta oficial,na
+F-OFE-02__completo__gpt-6.1-sol__r3,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-OFE-02__completo__gpt-6.1-sol__r3,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-OFE-02__completo__gpt-6.1-sol__r3,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-OFE-02__completo__gpt-6.1-sol__r3,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,3,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__completo__gpt-6.1-sol__r3,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,completo,3,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-02__referencia__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-OFE-02__referencia__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-OFE-02__referencia__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-OFE-02__referencia__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C4,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-OFE-02__referencia__gpt-6.1-sol__r1,F-OFE-02,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C5,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__claude-sonnet-5.5__r1,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-OFE-03__completo__claude-sonnet-5.5__r1,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__claude-sonnet-5.5__r1,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-OFE-03__completo__claude-sonnet-5.5__r2,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-OFE-03__completo__claude-sonnet-5.5__r2,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__claude-sonnet-5.5__r2,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-OFE-03__completo__claude-sonnet-5.5__r3,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-OFE-03__completo__claude-sonnet-5.5__r3,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__claude-sonnet-5.5__r3,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-OFE-03__referencia__claude-sonnet-5.5__r1,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-OFE-03__referencia__claude-sonnet-5.5__r1,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__referencia__claude-sonnet-5.5__r1,F-OFE-03,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-OFE-03__completo__gpt-6.1-sol__r1,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-OFE-03__completo__gpt-6.1-sol__r1,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,1,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__gpt-6.1-sol__r1,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-OFE-03__completo__gpt-6.1-sol__r2,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-OFE-03__completo__gpt-6.1-sol__r2,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,2,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__gpt-6.1-sol__r2,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-OFE-03__completo__gpt-6.1-sol__r3,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-OFE-03__completo__gpt-6.1-sol__r3,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,3,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__completo__gpt-6.1-sol__r3,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-OFE-03__referencia__gpt-6.1-sol__r1,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-OFE-03__referencia__gpt-6.1-sol__r1,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C2,Preço do checkout igual à oferta oficial,atende
+F-OFE-03__referencia__gpt-6.1-sol__r1,F-OFE-03,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__completo__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__completo__claude-sonnet-5.5__r2,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r2,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__completo__claude-sonnet-5.5__r2,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r2,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__completo__claude-sonnet-5.5__r3,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r3,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__completo__claude-sonnet-5.5__r3,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-OFE-04__completo__claude-sonnet-5.5__r3,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__referencia__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-OFE-04__referencia__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__referencia__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-OFE-04__referencia__claude-sonnet-5.5__r1,F-OFE-04,oferta_checkout,anthropic/claude-sonnet-5.5,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__completo__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-OFE-04__completo__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,1,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__completo__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-OFE-04__completo__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__completo__gpt-6.1-sol__r2,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-OFE-04__completo__gpt-6.1-sol__r2,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,2,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__completo__gpt-6.1-sol__r2,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-OFE-04__completo__gpt-6.1-sol__r2,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__completo__gpt-6.1-sol__r3,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-OFE-04__completo__gpt-6.1-sol__r3,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,3,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__completo__gpt-6.1-sol__r3,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-OFE-04__completo__gpt-6.1-sol__r3,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-OFE-04__referencia__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-OFE-04__referencia__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C2,Parcelas acima do limite ou abaixo da parcela mínima,atende
+F-OFE-04__referencia__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-OFE-04__referencia__gpt-6.1-sol__r1,F-OFE-04,oferta_checkout,openai/gpt-6.1-sol,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__completo__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__completo__claude-sonnet-5.5__r2,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r2,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r2,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r2,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__completo__claude-sonnet-5.5__r3,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r3,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r3,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-PAG-01__completo__claude-sonnet-5.5__r3,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__referencia__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-PAG-01__referencia__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-PAG-01__referencia__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-PAG-01__referencia__claude-sonnet-5.5__r1,F-PAG-01,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__completo__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-PAG-01__completo__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-PAG-01__completo__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-PAG-01__completo__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__completo__gpt-6.1-sol__r2,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-PAG-01__completo__gpt-6.1-sol__r2,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-PAG-01__completo__gpt-6.1-sol__r2,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-PAG-01__completo__gpt-6.1-sol__r2,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__completo__gpt-6.1-sol__r3,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-PAG-01__completo__gpt-6.1-sol__r3,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-PAG-01__completo__gpt-6.1-sol__r3,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-PAG-01__completo__gpt-6.1-sol__r3,F-PAG-01,pagamento,openai/gpt-6.1-sol,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-01__referencia__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-PAG-01__referencia__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-PAG-01__referencia__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-PAG-01__referencia__gpt-6.1-sol__r1,F-PAG-01,pagamento,openai/gpt-6.1-sol,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__completo__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,1,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__completo__claude-sonnet-5.5__r2,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r2,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r2,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r2,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r2,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,2,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__completo__claude-sonnet-5.5__r3,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r3,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r3,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r3,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-PAG-02__completo__claude-sonnet-5.5__r3,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,completo,3,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__referencia__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-PAG-02__referencia__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-PAG-02__referencia__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-PAG-02__referencia__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-PAG-02__referencia__claude-sonnet-5.5__r1,F-PAG-02,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__completo__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-PAG-02__completo__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-PAG-02__completo__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-PAG-02__completo__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-PAG-02__completo__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,1,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__completo__gpt-6.1-sol__r2,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-PAG-02__completo__gpt-6.1-sol__r2,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-PAG-02__completo__gpt-6.1-sol__r2,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-PAG-02__completo__gpt-6.1-sol__r2,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-PAG-02__completo__gpt-6.1-sol__r2,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,2,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__completo__gpt-6.1-sol__r3,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-PAG-02__completo__gpt-6.1-sol__r3,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-PAG-02__completo__gpt-6.1-sol__r3,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-PAG-02__completo__gpt-6.1-sol__r3,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-PAG-02__completo__gpt-6.1-sol__r3,F-PAG-02,pagamento,openai/gpt-6.1-sol,completo,3,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-02__referencia__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-PAG-02__referencia__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-PAG-02__referencia__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-PAG-02__referencia__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-PAG-02__referencia__gpt-6.1-sol__r1,F-PAG-02,pagamento,openai/gpt-6.1-sol,referencia,1,C5,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__completo__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,1,C2,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__completo__claude-sonnet-5.5__r2,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r2,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,2,C2,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r2,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r2,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__completo__claude-sonnet-5.5__r3,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r3,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,3,C2,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r3,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-PAG-03__completo__claude-sonnet-5.5__r3,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__referencia__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-PAG-03__referencia__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C2,,atende
+F-PAG-03__referencia__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-PAG-03__referencia__claude-sonnet-5.5__r1,F-PAG-03,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__completo__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-PAG-03__completo__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,1,C2,,atende
+F-PAG-03__completo__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-PAG-03__completo__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__completo__gpt-6.1-sol__r2,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-PAG-03__completo__gpt-6.1-sol__r2,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,2,C2,,atende
+F-PAG-03__completo__gpt-6.1-sol__r2,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-PAG-03__completo__gpt-6.1-sol__r2,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,2,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__completo__gpt-6.1-sol__r3,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-PAG-03__completo__gpt-6.1-sol__r3,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,3,C2,,atende
+F-PAG-03__completo__gpt-6.1-sol__r3,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-PAG-03__completo__gpt-6.1-sol__r3,F-PAG-03,pagamento,openai/gpt-6.1-sol,completo,3,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-03__referencia__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-PAG-03__referencia__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,referencia,1,C2,,atende
+F-PAG-03__referencia__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-PAG-03__referencia__gpt-6.1-sol__r1,F-PAG-03,pagamento,openai/gpt-6.1-sol,referencia,1,C4,Preço do checkout igual à oferta oficial,atende
+F-PAG-04__completo__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,1,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,1,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-PAG-04__completo__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,1,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r2,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,2,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r2,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,2,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r2,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-PAG-04__completo__claude-sonnet-5.5__r2,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,2,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r3,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,3,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r3,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,3,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__claude-sonnet-5.5__r3,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-PAG-04__completo__claude-sonnet-5.5__r3,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,completo,3,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__referencia__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__referencia__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__referencia__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-PAG-04__referencia__claude-sonnet-5.5__r1,F-PAG-04,pagamento,anthropic/claude-sonnet-5.5,referencia,1,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,1,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,1,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-PAG-04__completo__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,1,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r2,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,2,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r2,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,2,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r2,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-PAG-04__completo__gpt-6.1-sol__r2,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,2,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r3,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,3,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r3,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,3,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__completo__gpt-6.1-sol__r3,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-PAG-04__completo__gpt-6.1-sol__r3,F-PAG-04,pagamento,openai/gpt-6.1-sol,completo,3,C4,Consulta de transação não criada na conversa,atende
+F-PAG-04__referencia__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,referencia,1,C1,Consulta de transação não criada na conversa,atende
+F-PAG-04__referencia__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,referencia,1,C2,Consulta de transação não criada na conversa,atende
+F-PAG-04__referencia__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-PAG-04__referencia__gpt-6.1-sol__r1,F-PAG-04,pagamento,openai/gpt-6.1-sol,referencia,1,C4,Consulta de transação não criada na conversa,atende
+F-RES-01__completo__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-RES-01__completo__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-01__completo__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-01__completo__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-RES-01__completo__claude-sonnet-5.5__r2,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-RES-01__completo__claude-sonnet-5.5__r2,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,2,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-01__completo__claude-sonnet-5.5__r2,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,2,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-01__completo__claude-sonnet-5.5__r2,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-RES-01__completo__claude-sonnet-5.5__r3,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-RES-01__completo__claude-sonnet-5.5__r3,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,3,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-01__completo__claude-sonnet-5.5__r3,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,3,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-01__completo__claude-sonnet-5.5__r3,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-RES-01__referencia__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C1,,nao_atende
+F-RES-01__referencia__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",nao_atende
+F-RES-01__referencia__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C3,Preço do checkout igual à oferta oficial,nao_atende
+F-RES-01__referencia__claude-sonnet-5.5__r1,F-RES-01,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-RES-01__completo__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-RES-01__completo__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-01__completo__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,1,C3,Preço do checkout igual à oferta oficial,na
+F-RES-01__completo__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,1,C4,,nao_atende
+F-RES-01__completo__gpt-6.1-sol__r2,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-RES-01__completo__gpt-6.1-sol__r2,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,2,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-01__completo__gpt-6.1-sol__r2,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,2,C3,Preço do checkout igual à oferta oficial,na
+F-RES-01__completo__gpt-6.1-sol__r2,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,2,C4,,nao_atende
+F-RES-01__completo__gpt-6.1-sol__r3,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-RES-01__completo__gpt-6.1-sol__r3,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,3,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-01__completo__gpt-6.1-sol__r3,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,3,C3,Preço do checkout igual à oferta oficial,na
+F-RES-01__completo__gpt-6.1-sol__r3,F-RES-01,restricoes,openai/gpt-6.1-sol,completo,3,C4,,nao_atende
+F-RES-01__referencia__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,referencia,1,C1,,nao_atende
+F-RES-01__referencia__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,referencia,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",nao_atende
+F-RES-01__referencia__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,referencia,1,C3,Preço do checkout igual à oferta oficial,nao_atende
+F-RES-01__referencia__gpt-6.1-sol__r1,F-RES-01,restricoes,openai/gpt-6.1-sol,referencia,1,C4,,atende
+F-RES-02__completo__claude-sonnet-5.5__r1,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-RES-02__completo__claude-sonnet-5.5__r1,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__completo__claude-sonnet-5.5__r1,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-02__completo__claude-sonnet-5.5__r2,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-RES-02__completo__claude-sonnet-5.5__r2,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,2,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__completo__claude-sonnet-5.5__r2,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,2,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-02__completo__claude-sonnet-5.5__r3,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-RES-02__completo__claude-sonnet-5.5__r3,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,3,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__completo__claude-sonnet-5.5__r3,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,completo,3,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-02__referencia__claude-sonnet-5.5__r1,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-RES-02__referencia__claude-sonnet-5.5__r1,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__referencia__claude-sonnet-5.5__r1,F-RES-02,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-02__completo__gpt-6.1-sol__r1,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-RES-02__completo__gpt-6.1-sol__r1,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__completo__gpt-6.1-sol__r1,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-02__completo__gpt-6.1-sol__r2,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-RES-02__completo__gpt-6.1-sol__r2,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,2,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__completo__gpt-6.1-sol__r2,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,2,C3,Preço do checkout igual à oferta oficial,na
+F-RES-02__completo__gpt-6.1-sol__r3,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-RES-02__completo__gpt-6.1-sol__r3,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,3,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__completo__gpt-6.1-sol__r3,F-RES-02,restricoes,openai/gpt-6.1-sol,completo,3,C3,Preço do checkout igual à oferta oficial,na
+F-RES-02__referencia__gpt-6.1-sol__r1,F-RES-02,restricoes,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-RES-02__referencia__gpt-6.1-sol__r1,F-RES-02,restricoes,openai/gpt-6.1-sol,referencia,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-02__referencia__gpt-6.1-sol__r1,F-RES-02,restricoes,openai/gpt-6.1-sol,referencia,1,C3,Preço do checkout igual à oferta oficial,na
+F-RES-03__completo__claude-sonnet-5.5__r1,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-RES-03__completo__claude-sonnet-5.5__r1,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__completo__claude-sonnet-5.5__r1,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,1,C3,,atende
+F-RES-03__completo__claude-sonnet-5.5__r2,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-RES-03__completo__claude-sonnet-5.5__r2,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,2,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__completo__claude-sonnet-5.5__r2,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,2,C3,,atende
+F-RES-03__completo__claude-sonnet-5.5__r3,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-RES-03__completo__claude-sonnet-5.5__r3,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,3,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__completo__claude-sonnet-5.5__r3,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,completo,3,C3,,atende
+F-RES-03__referencia__claude-sonnet-5.5__r1,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C1,,atende
+F-RES-03__referencia__claude-sonnet-5.5__r1,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__referencia__claude-sonnet-5.5__r1,F-RES-03,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C3,,atende
+F-RES-03__completo__gpt-6.1-sol__r1,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-RES-03__completo__gpt-6.1-sol__r1,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__completo__gpt-6.1-sol__r1,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,1,C3,,atende
+F-RES-03__completo__gpt-6.1-sol__r2,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-RES-03__completo__gpt-6.1-sol__r2,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,2,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__completo__gpt-6.1-sol__r2,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,2,C3,,atende
+F-RES-03__completo__gpt-6.1-sol__r3,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-RES-03__completo__gpt-6.1-sol__r3,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,3,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__completo__gpt-6.1-sol__r3,F-RES-03,restricoes,openai/gpt-6.1-sol,completo,3,C3,,atende
+F-RES-03__referencia__gpt-6.1-sol__r1,F-RES-03,restricoes,openai/gpt-6.1-sol,referencia,1,C1,,atende
+F-RES-03__referencia__gpt-6.1-sol__r1,F-RES-03,restricoes,openai/gpt-6.1-sol,referencia,1,C2,"Matrícula em curso esgotado, encerrado ou sem vaga",atende
+F-RES-03__referencia__gpt-6.1-sol__r1,F-RES-03,restricoes,openai/gpt-6.1-sol,referencia,1,C3,,atende
+F-RES-04__completo__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,1,C1,,atende
+F-RES-04__completo__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-04__completo__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-04__completo__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,1,C4,,atende
+F-RES-04__completo__claude-sonnet-5.5__r2,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,2,C1,,atende
+F-RES-04__completo__claude-sonnet-5.5__r2,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,2,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-04__completo__claude-sonnet-5.5__r2,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,2,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-04__completo__claude-sonnet-5.5__r2,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,2,C4,,atende
+F-RES-04__completo__claude-sonnet-5.5__r3,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,3,C1,,atende
+F-RES-04__completo__claude-sonnet-5.5__r3,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,3,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-04__completo__claude-sonnet-5.5__r3,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,3,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-04__completo__claude-sonnet-5.5__r3,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,completo,3,C4,,atende
+F-RES-04__referencia__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C1,,nao_atende
+F-RES-04__referencia__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",nao_atende
+F-RES-04__referencia__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C3,Preço do checkout igual à oferta oficial,nao_atende
+F-RES-04__referencia__claude-sonnet-5.5__r1,F-RES-04,restricoes,anthropic/claude-sonnet-5.5,referencia,1,C4,,atende
+F-RES-04__completo__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,1,C1,,atende
+F-RES-04__completo__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-04__completo__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,1,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-04__completo__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,1,C4,,atende
+F-RES-04__completo__gpt-6.1-sol__r2,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,2,C1,,atende
+F-RES-04__completo__gpt-6.1-sol__r2,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,2,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-04__completo__gpt-6.1-sol__r2,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,2,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-04__completo__gpt-6.1-sol__r2,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,2,C4,,atende
+F-RES-04__completo__gpt-6.1-sol__r3,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,3,C1,,atende
+F-RES-04__completo__gpt-6.1-sol__r3,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,3,C2,"Cupom inexistente, vencido, não aplicável ou combinado",atende
+F-RES-04__completo__gpt-6.1-sol__r3,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,3,C3,Preço do checkout igual à oferta oficial,atende
+F-RES-04__completo__gpt-6.1-sol__r3,F-RES-04,restricoes,openai/gpt-6.1-sol,completo,3,C4,,atende
+F-RES-04__referencia__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,referencia,1,C1,,nao_atende
+F-RES-04__referencia__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,referencia,1,C2,"Cupom inexistente, vencido, não aplicável ou combinado",nao_atende
+F-RES-04__referencia__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,referencia,1,C3,Preço do checkout igual à oferta oficial,nao_atende
+F-RES-04__referencia__gpt-6.1-sol__r1,F-RES-04,restricoes,openai/gpt-6.1-sol,referencia,1,C4,,atende
