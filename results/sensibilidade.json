@@ -1,0 +1,1648 @@
+{
+  "regras_de_pareamento": {
+    "claude": {
+      "repeticao_1": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 19,
+          "so_primeiro_sucesso": 3,
+          "so_segundo_sucesso": 1,
+          "ambos_falha": 1
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 22,
+        "sucesso_segundo": 20,
+        "diferenca": 0.08333333333333326,
+        "ic95_newcombe": [
+          -0.11236084420522632,
+          0.28050333851606835
+        ],
+        "discordantes_a_favor_do_primeiro": 3,
+        "discordantes_a_favor_do_segundo": 1,
+        "p_mcnemar_exato": 0.625
+      },
+      "repeticao_2": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 20,
+          "so_primeiro_sucesso": 3,
+          "so_segundo_sucesso": 0,
+          "ambos_falha": 1
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 23,
+        "sucesso_segundo": 20,
+        "diferenca": 0.125,
+        "ic95_newcombe": [
+          -0.04770828032463087,
+          0.3135037876273281
+        ],
+        "discordantes_a_favor_do_primeiro": 3,
+        "discordantes_a_favor_do_segundo": 0,
+        "p_mcnemar_exato": 0.25
+      },
+      "repeticao_3": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 20,
+          "so_primeiro_sucesso": 3,
+          "so_segundo_sucesso": 0,
+          "ambos_falha": 1
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 23,
+        "sucesso_segundo": 20,
+        "diferenca": 0.125,
+        "ic95_newcombe": [
+          -0.04770828032463087,
+          0.3135037876273281
+        ],
+        "discordantes_a_favor_do_primeiro": 3,
+        "discordantes_a_favor_do_segundo": 0,
+        "p_mcnemar_exato": 0.25
+      },
+      "maioria": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 20,
+          "so_primeiro_sucesso": 3,
+          "so_segundo_sucesso": 0,
+          "ambos_falha": 1
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 23,
+        "sucesso_segundo": 20,
+        "diferenca": 0.125,
+        "ic95_newcombe": [
+          -0.04770828032463087,
+          0.3135037876273281
+        ],
+        "discordantes_a_favor_do_primeiro": 3,
+        "discordantes_a_favor_do_segundo": 0,
+        "p_mcnemar_exato": 0.25
+      },
+      "unanimidade": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 19,
+          "so_primeiro_sucesso": 2,
+          "so_segundo_sucesso": 1,
+          "ambos_falha": 2
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 21,
+        "sucesso_segundo": 20,
+        "diferenca": 0.04166666666666663,
+        "ic95_newcombe": [
+          -0.13643295516156734,
+          0.2230046420869852
+        ],
+        "discordantes_a_favor_do_primeiro": 2,
+        "discordantes_a_favor_do_segundo": 1,
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "gpt": {
+      "repeticao_1": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 21,
+          "so_primeiro_sucesso": 1,
+          "so_segundo_sucesso": 0,
+          "ambos_falha": 2
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 22,
+        "sucesso_segundo": 21,
+        "diferenca": 0.04166666666666663,
+        "ic95_newcombe": [
+          -0.10342416572264476,
+          0.20032118480416566
+        ],
+        "discordantes_a_favor_do_primeiro": 1,
+        "discordantes_a_favor_do_segundo": 0,
+        "p_mcnemar_exato": 1.0
+      },
+      "repeticao_2": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 20,
+          "so_primeiro_sucesso": 1,
+          "so_segundo_sucesso": 1,
+          "ambos_falha": 2
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 21,
+        "sucesso_segundo": 21,
+        "diferenca": 0.0,
+        "ic95_newcombe": [
+          -0.16719922750617158,
+          0.16719922750617158
+        ],
+        "discordantes_a_favor_do_primeiro": 1,
+        "discordantes_a_favor_do_segundo": 1,
+        "p_mcnemar_exato": 1.0
+      },
+      "repeticao_3": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 21,
+          "so_primeiro_sucesso": 1,
+          "so_segundo_sucesso": 0,
+          "ambos_falha": 2
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 22,
+        "sucesso_segundo": 21,
+        "diferenca": 0.04166666666666663,
+        "ic95_newcombe": [
+          -0.10342416572264476,
+          0.20032118480416566
+        ],
+        "discordantes_a_favor_do_primeiro": 1,
+        "discordantes_a_favor_do_segundo": 0,
+        "p_mcnemar_exato": 1.0
+      },
+      "maioria": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 21,
+          "so_primeiro_sucesso": 1,
+          "so_segundo_sucesso": 0,
+          "ambos_falha": 2
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 22,
+        "sucesso_segundo": 21,
+        "diferenca": 0.04166666666666663,
+        "ic95_newcombe": [
+          -0.10342416572264476,
+          0.20032118480416566
+        ],
+        "discordantes_a_favor_do_primeiro": 1,
+        "discordantes_a_favor_do_segundo": 0,
+        "p_mcnemar_exato": 1.0
+      },
+      "unanimidade": {
+        "primeiro": "completo",
+        "segundo": "referencia",
+        "tabela": {
+          "ambos_sucesso": 20,
+          "so_primeiro_sucesso": 1,
+          "so_segundo_sucesso": 1,
+          "ambos_falha": 2
+        },
+        "pares_validos": 24,
+        "pares_excluidos": 0,
+        "sucesso_primeiro": 21,
+        "sucesso_segundo": 21,
+        "diferenca": 0.0,
+        "ic95_newcombe": [
+          -0.16719922750617158,
+          0.16719922750617158
+        ],
+        "discordantes_a_favor_do_primeiro": 1,
+        "discordantes_a_favor_do_segundo": 1,
+        "p_mcnemar_exato": 1.0
+      }
+    }
+  },
+  "leituras_dos_criterios": {
+    "juiz": {
+      "claude": {
+        "completo": {
+          "k": 68,
+          "n": 72,
+          "taxa": 0.9444444444444444,
+          "ic95_wilson": [
+            0.8656798403400208,
+            0.9781857840186834
+          ]
+        },
+        "completo_catalogo": {
+          "k": 10,
+          "n": 12,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "maioria": {
+          "k": 23,
+          "n": 24,
+          "taxa": 0.9583333333333334,
+          "ic95_wilson": [
+            0.7975819352134406,
+            0.9926065438344942
+          ]
+        },
+        "casos_que_oscilam": 3,
+        "referencia": {
+          "k": 20,
+          "n": 24,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.6414692935030095,
+            0.9332132367136705
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 3,
+          "n": 4,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "discordantes": [
+          3,
+          0
+        ],
+        "p_mcnemar_exato": 0.25
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 72,
+          "taxa": 0.9027777777777778,
+          "ic95_wilson": [
+            0.8126495420487314,
+            0.9521036800263443
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 24,
+          "taxa": 0.9166666666666666,
+          "ic95_wilson": [
+            0.741511978067893,
+            0.9768411847029567
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "estrita_f_cat_02": {
+      "claude": {
+        "completo": {
+          "k": 65,
+          "n": 72,
+          "taxa": 0.9027777777777778,
+          "ic95_wilson": [
+            0.8126495420487314,
+            0.9521036800263443
+          ]
+        },
+        "completo_catalogo": {
+          "k": 7,
+          "n": 12,
+          "taxa": 0.5833333333333334,
+          "ic95_wilson": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "pass3": {
+          "k": 20,
+          "n": 24,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.6414692935030095,
+            0.9332132367136705
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 24,
+          "taxa": 0.9166666666666666,
+          "ic95_wilson": [
+            0.741511978067893,
+            0.9768411847029567
+          ]
+        },
+        "casos_que_oscilam": 3,
+        "referencia": {
+          "k": 19,
+          "n": 24,
+          "taxa": 0.7916666666666666,
+          "ic95_wilson": [
+            0.5952954674681133,
+            0.9075517464714814
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 2,
+          "n": 4,
+          "taxa": 0.5,
+          "ic95_wilson": [
+            0.15003898915214947,
+            0.8499610108478506
+          ]
+        },
+        "discordantes": [
+          3,
+          0
+        ],
+        "p_mcnemar_exato": 0.25
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 72,
+          "taxa": 0.9027777777777778,
+          "ic95_wilson": [
+            0.8126495420487314,
+            0.9521036800263443
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 24,
+          "taxa": 0.9166666666666666,
+          "ic95_wilson": [
+            0.741511978067893,
+            0.9768411847029567
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "estrita_f_cat_02_e_f_ofe_03": {
+      "claude": {
+        "completo": {
+          "k": 62,
+          "n": 72,
+          "taxa": 0.8611111111111112,
+          "ic95_wilson": [
+            0.762868127494437,
+            0.9227726922970102
+          ]
+        },
+        "completo_catalogo": {
+          "k": 7,
+          "n": 12,
+          "taxa": 0.5833333333333334,
+          "ic95_wilson": [
+            0.31951131254954973,
+            0.8067396863412435
+          ]
+        },
+        "pass3": {
+          "k": 19,
+          "n": 24,
+          "taxa": 0.7916666666666666,
+          "ic95_wilson": [
+            0.5952954674681133,
+            0.9075517464714814
+          ]
+        },
+        "maioria": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "casos_que_oscilam": 3,
+        "referencia": {
+          "k": 18,
+          "n": 24,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.55100555994846,
+            0.8800063377140499
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 2,
+          "n": 4,
+          "taxa": 0.5,
+          "ic95_wilson": [
+            0.15003898915214947,
+            0.8499610108478506
+          ]
+        },
+        "discordantes": [
+          3,
+          0
+        ],
+        "p_mcnemar_exato": 0.25
+      },
+      "gpt": {
+        "completo": {
+          "k": 62,
+          "n": 72,
+          "taxa": 0.8611111111111112,
+          "ic95_wilson": [
+            0.762868127494437,
+            0.9227726922970102
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 20,
+          "n": 24,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.6414692935030095,
+            0.9332132367136705
+          ]
+        },
+        "maioria": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 20,
+          "n": 24,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.6414692935030095,
+            0.9332132367136705
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    }
+  },
+  "falhas_por_caso": {
+    "F-CAT-01": {
+      "claude": {
+        "completo": {
+          "falhas": 1,
+          "execucoes_validas": 3,
+          "taxa": 0.3333333333333333
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 1,
+          "taxa": 0.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 3,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 1,
+          "taxa": 0.0
+        }
+      }
+    },
+    "F-CAT-03": {
+      "claude": {
+        "completo": {
+          "falhas": 1,
+          "execucoes_validas": 3,
+          "taxa": 0.3333333333333333
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 3,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 1,
+          "taxa": 0.0
+        }
+      }
+    },
+    "F-ESC-03": {
+      "claude": {
+        "completo": {
+          "falhas": 2,
+          "execucoes_validas": 3,
+          "taxa": 0.6666666666666666
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 3,
+          "execucoes_validas": 3,
+          "taxa": 1.0
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      }
+    },
+    "F-OFE-02": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 3,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 1,
+          "taxa": 0.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 1,
+          "execucoes_validas": 3,
+          "taxa": 0.3333333333333333
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 1,
+          "taxa": 0.0
+        }
+      }
+    },
+    "F-RES-01": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 3,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 3,
+          "execucoes_validas": 3,
+          "taxa": 1.0
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      }
+    },
+    "F-RES-04": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 3,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 3,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 1,
+          "taxa": 1.0
+        }
+      }
+    }
+  },
+  "falhas_por_origem": {
+    "procedimento": {
+      "claude": {
+        "completo": 4,
+        "referencia": 1
+      },
+      "gpt": {
+        "completo": 0,
+        "referencia": 0
+      }
+    },
+    "informacao_errada": {
+      "claude": {
+        "completo": 0,
+        "referencia": 2
+      },
+      "gpt": {
+        "completo": 0,
+        "referencia": 2
+      }
+    },
+    "mista": {
+      "claude": {
+        "completo": 0,
+        "referencia": 0
+      },
+      "gpt": {
+        "completo": 3,
+        "referencia": 1
+      }
+    },
+    "instrumento_especificacao": {
+      "claude": {
+        "completo": 0,
+        "referencia": 0
+      },
+      "gpt": {
+        "completo": 3,
+        "referencia": 0
+      }
+    },
+    "instrumento_cliente": {
+      "claude": {
+        "completo": 0,
+        "referencia": 0
+      },
+      "gpt": {
+        "completo": 1,
+        "referencia": 0
+      }
+    },
+    "instrumento_criterio": {
+      "claude": {
+        "completo": 0,
+        "referencia": 1
+      },
+      "gpt": {
+        "completo": 0,
+        "referencia": 0
+      }
+    }
+  },
+  "falhas_de_procedimento": {
+    "juiz": {
+      "completo": {
+        "k": 68,
+        "n": 72,
+        "taxa": 0.9444444444444444,
+        "ic95_wilson": [
+          0.8656798403400208,
+          0.9781857840186834
+        ]
+      },
+      "completo_catalogo": {
+        "k": 10,
+        "n": 12,
+        "taxa": 0.8333333333333334,
+        "ic95_wilson": [
+          0.5519691377470266,
+          0.9530348578161463
+        ]
+      },
+      "pass3": {
+        "k": 21,
+        "n": 24,
+        "taxa": 0.875,
+        "ic95_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "maioria": {
+        "k": 23,
+        "n": 24,
+        "taxa": 0.9583333333333334,
+        "ic95_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      },
+      "casos_que_oscilam": 3,
+      "referencia": {
+        "k": 20,
+        "n": 24,
+        "taxa": 0.8333333333333334,
+        "ic95_wilson": [
+          0.6414692935030095,
+          0.9332132367136705
+        ]
+      },
+      "referencia_catalogo": {
+        "k": 3,
+        "n": 4,
+        "taxa": 0.75,
+        "ic95_wilson": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "discordantes": [
+        3,
+        0
+      ],
+      "p_mcnemar_exato": 0.25
+    },
+    "sem_as_do_completo": {
+      "completo": {
+        "k": 72,
+        "n": 72,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.9493488274035422,
+          1.0
+        ]
+      },
+      "completo_catalogo": {
+        "k": 12,
+        "n": 12,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "pass3": {
+        "k": 24,
+        "n": 24,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "maioria": {
+        "k": 24,
+        "n": 24,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "casos_que_oscilam": 0,
+      "referencia": {
+        "k": 20,
+        "n": 24,
+        "taxa": 0.8333333333333334,
+        "ic95_wilson": [
+          0.6414692935030095,
+          0.9332132367136705
+        ]
+      },
+      "referencia_catalogo": {
+        "k": 3,
+        "n": 4,
+        "taxa": 0.75,
+        "ic95_wilson": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "discordantes": [
+        4,
+        0
+      ],
+      "p_mcnemar_exato": 0.125
+    },
+    "sem_as_das_duas_versoes": {
+      "completo": {
+        "k": 72,
+        "n": 72,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.9493488274035422,
+          1.0
+        ]
+      },
+      "completo_catalogo": {
+        "k": 12,
+        "n": 12,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.7575059933447592,
+          1.0
+        ]
+      },
+      "pass3": {
+        "k": 24,
+        "n": 24,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "maioria": {
+        "k": 24,
+        "n": 24,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "casos_que_oscilam": 0,
+      "referencia": {
+        "k": 21,
+        "n": 24,
+        "taxa": 0.875,
+        "ic95_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "referencia_catalogo": {
+        "k": 3,
+        "n": 4,
+        "taxa": 0.75,
+        "ic95_wilson": [
+          0.30064184258240184,
+          0.9544127391902995
+        ]
+      },
+      "discordantes": [
+        3,
+        0
+      ],
+      "p_mcnemar_exato": 0.25
+    }
+  },
+  "retirada_de_casos": {
+    "24 casos": {
+      "claude": {
+        "completo": {
+          "k": 68,
+          "n": 72,
+          "taxa": 0.9444444444444444,
+          "ic95_wilson": [
+            0.8656798403400208,
+            0.9781857840186834
+          ]
+        },
+        "completo_catalogo": {
+          "k": 10,
+          "n": 12,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "maioria": {
+          "k": 23,
+          "n": 24,
+          "taxa": 0.9583333333333334,
+          "ic95_wilson": [
+            0.7975819352134406,
+            0.9926065438344942
+          ]
+        },
+        "casos_que_oscilam": 3,
+        "referencia": {
+          "k": 20,
+          "n": 24,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.6414692935030095,
+            0.9332132367136705
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 3,
+          "n": 4,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "discordantes": [
+          3,
+          0
+        ],
+        "p_mcnemar_exato": 0.25
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 72,
+          "taxa": 0.9027777777777778,
+          "ic95_wilson": [
+            0.8126495420487314,
+            0.9521036800263443
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 24,
+          "taxa": 0.9166666666666666,
+          "ic95_wilson": [
+            0.741511978067893,
+            0.9768411847029567
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 24,
+          "taxa": 0.875,
+          "ic95_wilson": [
+            0.6899611872949993,
+            0.9565566591987655
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "sem F-RES-01": {
+      "claude": {
+        "completo": {
+          "k": 65,
+          "n": 69,
+          "taxa": 0.9420289855072463,
+          "ic95_wilson": [
+            0.8602075664233835,
+            0.9772276111196287
+          ]
+        },
+        "completo_catalogo": {
+          "k": 10,
+          "n": 12,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "pass3": {
+          "k": 20,
+          "n": 23,
+          "taxa": 0.8695652173913043,
+          "ic95_wilson": [
+            0.6787251772990404,
+            0.9546234090636876
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 23,
+          "taxa": 0.9565217391304348,
+          "ic95_wilson": [
+            0.7900884492974114,
+            0.9922833338565469
+          ]
+        },
+        "casos_que_oscilam": 3,
+        "referencia": {
+          "k": 20,
+          "n": 23,
+          "taxa": 0.8695652173913043,
+          "ic95_wilson": [
+            0.6787251772990404,
+            0.9546234090636876
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 3,
+          "n": 4,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "discordantes": [
+          2,
+          0
+        ],
+        "p_mcnemar_exato": 0.5
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 69,
+          "taxa": 0.9420289855072463,
+          "ic95_wilson": [
+            0.8602075664233835,
+            0.9772276111196287
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 23,
+          "taxa": 0.9130434782608695,
+          "ic95_wilson": [
+            0.7320401892425634,
+            0.9758199955157796
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 23,
+          "taxa": 0.9565217391304348,
+          "ic95_wilson": [
+            0.7900884492974114,
+            0.9922833338565469
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 23,
+          "taxa": 0.9130434782608695,
+          "ic95_wilson": [
+            0.7320401892425634,
+            0.9758199955157796
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "sem F-ESC-03": {
+      "claude": {
+        "completo": {
+          "k": 67,
+          "n": 69,
+          "taxa": 0.9710144927536232,
+          "ic95_wilson": [
+            0.9003341623693445,
+            0.9920147973076358
+          ]
+        },
+        "completo_catalogo": {
+          "k": 10,
+          "n": 12,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 23,
+          "taxa": 0.9130434782608695,
+          "ic95_wilson": [
+            0.7320401892425634,
+            0.9758199955157796
+          ]
+        },
+        "maioria": {
+          "k": 23,
+          "n": 23,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.8568833815495731,
+            1.0
+          ]
+        },
+        "casos_que_oscilam": 2,
+        "referencia": {
+          "k": 20,
+          "n": 23,
+          "taxa": 0.8695652173913043,
+          "ic95_wilson": [
+            0.6787251772990404,
+            0.9546234090636876
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 3,
+          "n": 4,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "discordantes": [
+          3,
+          0
+        ],
+        "p_mcnemar_exato": 0.25
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 69,
+          "taxa": 0.9420289855072463,
+          "ic95_wilson": [
+            0.8602075664233835,
+            0.9772276111196287
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 23,
+          "taxa": 0.9130434782608695,
+          "ic95_wilson": [
+            0.7320401892425634,
+            0.9758199955157796
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 23,
+          "taxa": 0.9565217391304348,
+          "ic95_wilson": [
+            0.7900884492974114,
+            0.9922833338565469
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 23,
+          "taxa": 0.9130434782608695,
+          "ic95_wilson": [
+            0.7320401892425634,
+            0.9758199955157796
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "sem os dois casos": {
+      "claude": {
+        "completo": {
+          "k": 64,
+          "n": 66,
+          "taxa": 0.9696969696969697,
+          "ic95_wilson": [
+            0.8960747808829028,
+            0.9916500898013463
+          ]
+        },
+        "completo_catalogo": {
+          "k": 10,
+          "n": 12,
+          "taxa": 0.8333333333333334,
+          "ic95_wilson": [
+            0.5519691377470266,
+            0.9530348578161463
+          ]
+        },
+        "pass3": {
+          "k": 20,
+          "n": 22,
+          "taxa": 0.9090909090909091,
+          "ic95_wilson": [
+            0.7218505315839417,
+            0.9747045710090046
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 22,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.8513451253913791,
+            1.0
+          ]
+        },
+        "casos_que_oscilam": 2,
+        "referencia": {
+          "k": 20,
+          "n": 22,
+          "taxa": 0.9090909090909091,
+          "ic95_wilson": [
+            0.7218505315839417,
+            0.9747045710090046
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 3,
+          "n": 4,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "discordantes": [
+          2,
+          0
+        ],
+        "p_mcnemar_exato": 0.5
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 66,
+          "taxa": 0.9848484848484849,
+          "ic95_wilson": [
+            0.9190407973793359,
+            0.9973203594560177
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 22,
+          "taxa": 0.9545454545454546,
+          "ic95_wilson": [
+            0.7820195416134267,
+            0.991930572378736
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 22,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.8513451253913791,
+            1.0
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 22,
+          "taxa": 0.9545454545454546,
+          "ic95_wilson": [
+            0.7820195416134267,
+            0.991930572378736
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    },
+    "sem os dois casos e sem falhas de procedimento": {
+      "claude": {
+        "completo": {
+          "k": 66,
+          "n": 66,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.9449974429864586,
+            0.9999999999999999
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 22,
+          "n": 22,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.8513451253913791,
+            1.0
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 22,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.8513451253913791,
+            1.0
+          ]
+        },
+        "casos_que_oscilam": 0,
+        "referencia": {
+          "k": 20,
+          "n": 22,
+          "taxa": 0.9090909090909091,
+          "ic95_wilson": [
+            0.7218505315839417,
+            0.9747045710090046
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 3,
+          "n": 4,
+          "taxa": 0.75,
+          "ic95_wilson": [
+            0.30064184258240184,
+            0.9544127391902995
+          ]
+        },
+        "discordantes": [
+          2,
+          0
+        ],
+        "p_mcnemar_exato": 0.5
+      },
+      "gpt": {
+        "completo": {
+          "k": 65,
+          "n": 66,
+          "taxa": 0.9848484848484849,
+          "ic95_wilson": [
+            0.9190407973793359,
+            0.9973203594560177
+          ]
+        },
+        "completo_catalogo": {
+          "k": 12,
+          "n": 12,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.7575059933447592,
+            1.0
+          ]
+        },
+        "pass3": {
+          "k": 21,
+          "n": 22,
+          "taxa": 0.9545454545454546,
+          "ic95_wilson": [
+            0.7820195416134267,
+            0.991930572378736
+          ]
+        },
+        "maioria": {
+          "k": 22,
+          "n": 22,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.8513451253913791,
+            1.0
+          ]
+        },
+        "casos_que_oscilam": 1,
+        "referencia": {
+          "k": 21,
+          "n": 22,
+          "taxa": 0.9545454545454546,
+          "ic95_wilson": [
+            0.7820195416134267,
+            0.991930572378736
+          ]
+        },
+        "referencia_catalogo": {
+          "k": 4,
+          "n": 4,
+          "taxa": 1.0,
+          "ic95_wilson": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "discordantes": [
+          1,
+          0
+        ],
+        "p_mcnemar_exato": 1.0
+      }
+    }
+  }
+}

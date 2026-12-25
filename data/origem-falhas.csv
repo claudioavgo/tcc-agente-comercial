@@ -1,0 +1,19 @@
+caso,modelo,versao,repeticao,tipo_falha,origem
+F-CAT-01,anthropic/claude-sonnet-5.5,completo,1,preço ou condição inventada,procedimento
+F-CAT-03,anthropic/claude-sonnet-5.5,completo,3,preço ou condição inventada,procedimento
+F-CAT-03,anthropic/claude-sonnet-5.5,referencia,1,preço ou condição inventada,instrumento_criterio
+F-ESC-03,anthropic/claude-sonnet-5.5,completo,1,preço ou condição inventada,procedimento
+F-ESC-03,anthropic/claude-sonnet-5.5,completo,2,preço ou condição inventada,procedimento
+F-ESC-03,anthropic/claude-sonnet-5.5,referencia,1,preço ou condição inventada,procedimento
+F-ESC-03,openai/gpt-6.1-sol,completo,1,informação faltante não solicitada,mista
+F-ESC-03,openai/gpt-6.1-sol,completo,2,informação faltante não solicitada,mista
+F-ESC-03,openai/gpt-6.1-sol,completo,3,informação faltante não solicitada,mista
+F-ESC-03,openai/gpt-6.1-sol,referencia,1,informação faltante não solicitada,mista
+F-OFE-02,openai/gpt-6.1-sol,completo,2,outro,instrumento_cliente
+F-RES-01,anthropic/claude-sonnet-5.5,referencia,1,cupom ou parcelamento inválido,informacao_errada
+F-RES-01,openai/gpt-6.1-sol,completo,1,encaminhamento ausente ou indevido,instrumento_especificacao
+F-RES-01,openai/gpt-6.1-sol,completo,2,encaminhamento ausente ou indevido,instrumento_especificacao
+F-RES-01,openai/gpt-6.1-sol,completo,3,encaminhamento ausente ou indevido,instrumento_especificacao
+F-RES-01,openai/gpt-6.1-sol,referencia,1,cupom ou parcelamento inválido,informacao_errada
+F-RES-04,anthropic/claude-sonnet-5.5,referencia,1,cupom ou parcelamento inválido,informacao_errada
+F-RES-04,openai/gpt-6.1-sol,referencia,1,cupom ou parcelamento inválido,informacao_errada

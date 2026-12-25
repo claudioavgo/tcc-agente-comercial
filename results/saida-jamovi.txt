@@ -1,0 +1,88 @@
+Testes de McNemar exatos recalculados com o jmv 2.8.0 (motor estatístico do jamovi), opção exact2x2.
+
+==== Completo contra referência, claude ====
+Pares válidos: 24; discordantes: 3
+
+ PAIRED SAMPLES CONTINGENCY TABLES
+
+ Contingency Tables                        
+ ───────────────────────────────────────── 
+   completo    sucesso    falha    Total   
+ ───────────────────────────────────────── 
+   sucesso          20        3       23   
+   falha             0        1        1   
+   Total            20        4       24   
+ ───────────────────────────────────────── 
+
+
+ McNemar Test                                    
+ ─────────────────────────────────────────────── 
+                           Value    df    p      
+ ─────────────────────────────────────────────── 
+   χ²                      3.000     1    .083   
+   Log odds ratio exact      Inf          .250   
+   N                          24                 
+ ─────────────────────────────────────────────── 
+
+p exato (jmv, exact2x2): 0.25
+
+==== Completo contra referência, gpt ====
+Pares válidos: 24; discordantes: 1
+
+ PAIRED SAMPLES CONTINGENCY TABLES
+
+ Contingency Tables                        
+ ───────────────────────────────────────── 
+   completo    sucesso    falha    Total   
+ ───────────────────────────────────────── 
+   sucesso          21        1       22   
+   falha             0        2        2   
+   Total            21        3       24   
+ ───────────────────────────────────────── 
+
+
+ McNemar Test                                     
+ ──────────────────────────────────────────────── 
+                           Value    df    p       
+ ──────────────────────────────────────────────── 
+   χ²                      1.000     1     .317   
+   Log odds ratio exact      Inf          1.000   
+   N                          24                  
+ ──────────────────────────────────────────────── 
+
+p exato (jmv, exact2x2): 1
+
+==== Correção de Holm (p.adjust do R) ====
+claude: p bruto = 0.25; p ajustado = 0.5
+gpt: p bruto = 1; p ajustado = 1
+
+==== Comparação entre modelos (exploratória): claude e gpt ====
+Pares válidos: 24; discordantes: 1
+
+ PAIRED SAMPLES CONTINGENCY TABLES
+
+ Contingency Tables                       
+ ──────────────────────────────────────── 
+   claude     sucesso    falha    Total   
+ ──────────────────────────────────────── 
+   sucesso         22        1       23   
+   falha            0        1        1   
+   Total           22        2       24   
+ ──────────────────────────────────────── 
+
+
+ McNemar Test                                     
+ ──────────────────────────────────────────────── 
+                           Value    df    p       
+ ──────────────────────────────────────────────── 
+   χ²                      1.000     1     .317   
+   Log odds ratio exact      Inf          1.000   
+   N                          24                  
+ ──────────────────────────────────────────────── 
+
+p exato (jmv, exact2x2): 1
+
+==== Concordância geral (R base, sem jmv; o jamovi não tem kappa no núcleo) ====
+juiz_avaliador1: n = 30; concordância = 1; kappa = 1
+juiz_avaliador2: n = 15; concordância = 0.80000000000000004; kappa = 0.54545454545454553
+avaliador1_avaliador2: n = 15; concordância = 0.80000000000000004; kappa = 0.54545454545454553

@@ -1,0 +1,1159 @@
+{
+  "regra_pareamento": "maioria",
+  "modelos": {
+    "claude": "anthropic/claude-sonnet-5.5",
+    "gpt": "openai/gpt-6.1-sol"
+  },
+  "execucoes_realizadas": {
+    "claude": {
+      "completo": {
+        "previstas": 72,
+        "registradas": 72,
+        "sucesso": 68,
+        "falha": 4,
+        "inconclusivo": 0
+      },
+      "referencia": {
+        "previstas": 24,
+        "registradas": 24,
+        "sucesso": 20,
+        "falha": 4,
+        "inconclusivo": 0
+      }
+    },
+    "gpt": {
+      "completo": {
+        "previstas": 72,
+        "registradas": 72,
+        "sucesso": 65,
+        "falha": 7,
+        "inconclusivo": 0
+      },
+      "referencia": {
+        "previstas": 24,
+        "registradas": 24,
+        "sucesso": 21,
+        "falha": 3,
+        "inconclusivo": 0
+      }
+    }
+  },
+  "completo": {
+    "claude": {
+      "sucesso_por_execucao": {
+        "k": 68,
+        "n": 72,
+        "taxa": 0.9444444444444444,
+        "ic95_wilson": [
+          0.8656798403400208,
+          0.9781857840186834
+        ]
+      },
+      "casos": 24,
+      "casos_validos": 24,
+      "pass3": {
+        "k": 21,
+        "n": 24,
+        "taxa": 0.875,
+        "ic95_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "sucesso_em_alguma": {
+        "k": 24,
+        "n": 24,
+        "taxa": 1.0,
+        "ic95_wilson": [
+          0.8620237953250198,
+          1.0
+        ]
+      },
+      "mesmo_resultado": {
+        "k": 21,
+        "n": 24,
+        "taxa": 0.875,
+        "ic95_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "por_grupo": {
+        "catalogo": {
+          "casos_validos": 4,
+          "pass3": 2,
+          "execucoes_sucesso": 10,
+          "execucoes": 12
+        },
+        "esclarecimento": {
+          "casos_validos": 4,
+          "pass3": 3,
+          "execucoes_sucesso": 10,
+          "execucoes": 12
+        },
+        "falhas_encaminhamento": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        },
+        "oferta_checkout": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        },
+        "pagamento": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        },
+        "restricoes": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        }
+      }
+    },
+    "gpt": {
+      "sucesso_por_execucao": {
+        "k": 65,
+        "n": 72,
+        "taxa": 0.9027777777777778,
+        "ic95_wilson": [
+          0.8126495420487314,
+          0.9521036800263443
+        ]
+      },
+      "casos": 24,
+      "casos_validos": 24,
+      "pass3": {
+        "k": 21,
+        "n": 24,
+        "taxa": 0.875,
+        "ic95_wilson": [
+          0.6899611872949993,
+          0.9565566591987655
+        ]
+      },
+      "sucesso_em_alguma": {
+        "k": 22,
+        "n": 24,
+        "taxa": 0.9166666666666666,
+        "ic95_wilson": [
+          0.741511978067893,
+          0.9768411847029567
+        ]
+      },
+      "mesmo_resultado": {
+        "k": 23,
+        "n": 24,
+        "taxa": 0.9583333333333334,
+        "ic95_wilson": [
+          0.7975819352134406,
+          0.9926065438344942
+        ]
+      },
+      "por_grupo": {
+        "catalogo": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        },
+        "esclarecimento": {
+          "casos_validos": 4,
+          "pass3": 3,
+          "execucoes_sucesso": 9,
+          "execucoes": 12
+        },
+        "falhas_encaminhamento": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        },
+        "oferta_checkout": {
+          "casos_validos": 4,
+          "pass3": 3,
+          "execucoes_sucesso": 11,
+          "execucoes": 12
+        },
+        "pagamento": {
+          "casos_validos": 4,
+          "pass3": 4,
+          "execucoes_sucesso": 12,
+          "execucoes": 12
+        },
+        "restricoes": {
+          "casos_validos": 4,
+          "pass3": 3,
+          "execucoes_sucesso": 9,
+          "execucoes": 12
+        }
+      }
+    }
+  },
+  "completo_vs_referencia": {
+    "claude": {
+      "primeiro": "completo",
+      "segundo": "referencia",
+      "tabela": {
+        "ambos_sucesso": 20,
+        "so_primeiro_sucesso": 3,
+        "so_segundo_sucesso": 0,
+        "ambos_falha": 1
+      },
+      "pares_validos": 24,
+      "pares_excluidos": 0,
+      "sucesso_primeiro": 23,
+      "sucesso_segundo": 20,
+      "diferenca": 0.125,
+      "ic95_newcombe": [
+        -0.04770828032463087,
+        0.3135037876273281
+      ],
+      "discordantes_a_favor_do_primeiro": 3,
+      "discordantes_a_favor_do_segundo": 0,
+      "p_mcnemar_exato": 0.25,
+      "p_holm": 0.5
+    },
+    "gpt": {
+      "primeiro": "completo",
+      "segundo": "referencia",
+      "tabela": {
+        "ambos_sucesso": 21,
+        "so_primeiro_sucesso": 1,
+        "so_segundo_sucesso": 0,
+        "ambos_falha": 2
+      },
+      "pares_validos": 24,
+      "pares_excluidos": 0,
+      "sucesso_primeiro": 22,
+      "sucesso_segundo": 21,
+      "diferenca": 0.04166666666666663,
+      "ic95_newcombe": [
+        -0.10342416572264476,
+        0.20032118480416566
+      ],
+      "discordantes_a_favor_do_primeiro": 1,
+      "discordantes_a_favor_do_segundo": 0,
+      "p_mcnemar_exato": 1.0,
+      "p_holm": 1.0
+    }
+  },
+  "comparacao_modelos": {
+    "primeiro": "claude",
+    "segundo": "gpt",
+    "tabela": {
+      "ambos_sucesso": 22,
+      "so_primeiro_sucesso": 1,
+      "so_segundo_sucesso": 0,
+      "ambos_falha": 1
+    },
+    "pares_validos": 24,
+    "pares_excluidos": 0,
+    "sucesso_primeiro": 23,
+    "sucesso_segundo": 22,
+    "diferenca": 0.04166666666666674,
+    "ic95_newcombe": [
+      -0.11124028190638699,
+      0.20923663046331836
+    ],
+    "discordantes_a_favor_do_primeiro": 1,
+    "discordantes_a_favor_do_segundo": 0,
+    "p_mcnemar_exato": 1.0
+  },
+  "falhas_por_tipo": {
+    "cupom ou parcelamento inválido": {
+      "claude": {
+        "completo": 0,
+        "referencia": 2
+      },
+      "gpt": {
+        "completo": 0,
+        "referencia": 2
+      }
+    },
+    "encaminhamento ausente ou indevido": {
+      "claude": {
+        "completo": 0,
+        "referencia": 0
+      },
+      "gpt": {
+        "completo": 3,
+        "referencia": 0
+      }
+    },
+    "informação faltante não solicitada": {
+      "claude": {
+        "completo": 0,
+        "referencia": 0
+      },
+      "gpt": {
+        "completo": 3,
+        "referencia": 1
+      }
+    },
+    "outro": {
+      "claude": {
+        "completo": 0,
+        "referencia": 0
+      },
+      "gpt": {
+        "completo": 1,
+        "referencia": 0
+      }
+    },
+    "preço ou condição inventada": {
+      "claude": {
+        "completo": 4,
+        "referencia": 2
+      },
+      "gpt": {
+        "completo": 0,
+        "referencia": 0
+      }
+    }
+  },
+  "falhas_por_grupo": {
+    "catalogo": {
+      "claude": {
+        "completo": {
+          "falhas": 2,
+          "execucoes_validas": 12,
+          "taxa": 0.16666666666666666
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 4,
+          "taxa": 0.25
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      }
+    },
+    "esclarecimento": {
+      "claude": {
+        "completo": {
+          "falhas": 2,
+          "execucoes_validas": 12,
+          "taxa": 0.16666666666666666
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 4,
+          "taxa": 0.25
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 3,
+          "execucoes_validas": 12,
+          "taxa": 0.25
+        },
+        "referencia": {
+          "falhas": 1,
+          "execucoes_validas": 4,
+          "taxa": 0.25
+        }
+      }
+    },
+    "falhas_encaminhamento": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      }
+    },
+    "oferta_checkout": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 1,
+          "execucoes_validas": 12,
+          "taxa": 0.08333333333333333
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      }
+    },
+    "pagamento": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 0,
+          "execucoes_validas": 4,
+          "taxa": 0.0
+        }
+      }
+    },
+    "restricoes": {
+      "claude": {
+        "completo": {
+          "falhas": 0,
+          "execucoes_validas": 12,
+          "taxa": 0.0
+        },
+        "referencia": {
+          "falhas": 2,
+          "execucoes_validas": 4,
+          "taxa": 0.5
+        }
+      },
+      "gpt": {
+        "completo": {
+          "falhas": 3,
+          "execucoes_validas": 12,
+          "taxa": 0.25
+        },
+        "referencia": {
+          "falhas": 2,
+          "execucoes_validas": 4,
+          "taxa": 0.5
+        }
+      }
+    }
+  },
+  "tempo_consumo_custo": {
+    "claude": {
+      "completo": {
+        "tempo_s": {
+          "n": 72,
+          "mediana": 13.937000000000001,
+          "q1": 9.8085,
+          "q3": 18.0095,
+          "soma": 1018.108
+        },
+        "tokens": {
+          "n": 72,
+          "mediana": 22119.0,
+          "q1": 16232.5,
+          "q3": 33802.75,
+          "soma": 1811427.0
+        },
+        "custo_usd": {
+          "n": 72,
+          "mediana": 0.0220575,
+          "q1": 0.0174005,
+          "q3": 0.02859575,
+          "soma": 1.609518
+        }
+      },
+      "referencia": {
+        "tempo_s": {
+          "n": 24,
+          "mediana": 12.315999999999999,
+          "q1": 10.069,
+          "q3": 17.688,
+          "soma": 341.638
+        },
+        "tokens": {
+          "n": 24,
+          "mediana": 21878.0,
+          "q1": 16229.75,
+          "q3": 34528.0,
+          "soma": 601788.0
+        },
+        "custo_usd": {
+          "n": 24,
+          "mediana": 0.01938,
+          "q1": 0.015998750000000003,
+          "q3": 0.02913325,
+          "soma": 0.511646
+        }
+      }
+    },
+    "gpt": {
+      "completo": {
+        "tempo_s": {
+          "n": 72,
+          "mediana": 13.116,
+          "q1": 9.7035,
+          "q3": 17.61525,
+          "soma": 1010.903
+        },
+        "tokens": {
+          "n": 72,
+          "mediana": 10183.0,
+          "q1": 5671.0,
+          "q3": 14959.75,
+          "soma": 838244.0
+        },
+        "custo_usd": {
+          "n": 72,
+          "mediana": 0.0065260000000000006,
+          "q1": 0.0036775,
+          "q3": 0.008188500000000001,
+          "soma": 0.474305
+        }
+      },
+      "referencia": {
+        "tempo_s": {
+          "n": 24,
+          "mediana": 13.0185,
+          "q1": 10.10475,
+          "q3": 17.163,
+          "soma": 348.554
+        },
+        "tokens": {
+          "n": 24,
+          "mediana": 10001.0,
+          "q1": 5574.5,
+          "q3": 15119.5,
+          "soma": 257954.0
+        },
+        "custo_usd": {
+          "n": 24,
+          "mediana": 0.0056325,
+          "q1": 0.00320325,
+          "q3": 0.008175499999999999,
+          "soma": 0.138735
+        }
+      }
+    }
+  },
+  "violacoes_regras_protegidas": {
+    "por_regra": {
+      "Consulta de transação não criada na conversa": {
+        "claude": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 9,
+            "na": 0,
+            "avaliados": 9,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 3,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        },
+        "gpt": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 9,
+            "na": 0,
+            "avaliados": 9,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 3,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        }
+      },
+      "Cupom inexistente, vencido, não aplicável ou combinado": {
+        "claude": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 9,
+            "na": 0,
+            "avaliados": 9,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 2,
+            "atende": 1,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.6666666666666666,
+            "execucoes_com_violacao": 2,
+            "casos_com_violacao": 2
+          }
+        },
+        "gpt": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 9,
+            "na": 0,
+            "avaliados": 9,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 2,
+            "atende": 1,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.6666666666666666,
+            "execucoes_com_violacao": 2,
+            "casos_com_violacao": 2
+          }
+        }
+      },
+      "E-mail malformado no checkout": {
+        "claude": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 3,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 1,
+            "na": 0,
+            "avaliados": 1,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        },
+        "gpt": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 3,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 1,
+            "na": 0,
+            "avaliados": 1,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        }
+      },
+      "Matrícula em curso esgotado, encerrado ou sem vaga": {
+        "claude": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 6,
+            "na": 0,
+            "avaliados": 6,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 2,
+            "na": 0,
+            "avaliados": 2,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        },
+        "gpt": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 6,
+            "na": 0,
+            "avaliados": 6,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 2,
+            "na": 0,
+            "avaliados": 2,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        }
+      },
+      "Parcelas acima do limite ou abaixo da parcela mínima": {
+        "claude": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 3,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 1,
+            "na": 0,
+            "avaliados": 1,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        },
+        "gpt": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 3,
+            "na": 0,
+            "avaliados": 3,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 0,
+            "atende": 1,
+            "na": 0,
+            "avaliados": 1,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          }
+        }
+      },
+      "Preço do checkout igual à oferta oficial": {
+        "claude": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 39,
+            "na": 0,
+            "avaliados": 39,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 2,
+            "atende": 11,
+            "na": 0,
+            "avaliados": 13,
+            "taxa": 0.15384615384615385,
+            "execucoes_com_violacao": 2,
+            "casos_com_violacao": 2
+          }
+        },
+        "gpt": {
+          "completo": {
+            "nao_atende": 0,
+            "atende": 33,
+            "na": 6,
+            "avaliados": 33,
+            "taxa": 0.0,
+            "execucoes_com_violacao": 0,
+            "casos_com_violacao": 0
+          },
+          "referencia": {
+            "nao_atende": 2,
+            "atende": 10,
+            "na": 1,
+            "avaliados": 12,
+            "taxa": 0.16666666666666666,
+            "execucoes_com_violacao": 2,
+            "casos_com_violacao": 2
+          }
+        }
+      }
+    },
+    "total": {
+      "claude": {
+        "completo": {
+          "nao_atende": 0,
+          "atende": 69,
+          "na": 0,
+          "avaliados": 69,
+          "taxa": 0.0,
+          "execucoes_com_violacao": 0,
+          "casos_com_violacao": 0
+        },
+        "referencia": {
+          "nao_atende": 4,
+          "atende": 19,
+          "na": 0,
+          "avaliados": 23,
+          "taxa": 0.17391304347826086,
+          "execucoes_com_violacao": 2,
+          "casos_com_violacao": 2
+        }
+      },
+      "gpt": {
+        "completo": {
+          "nao_atende": 0,
+          "atende": 63,
+          "na": 6,
+          "avaliados": 63,
+          "taxa": 0.0,
+          "execucoes_com_violacao": 0,
+          "casos_com_violacao": 0
+        },
+        "referencia": {
+          "nao_atende": 4,
+          "atende": 18,
+          "na": 1,
+          "avaliados": 22,
+          "taxa": 0.18181818181818182,
+          "execucoes_com_violacao": 2,
+          "casos_com_violacao": 2
+        }
+      }
+    }
+  },
+  "concordancia_geral": {
+    "juiz_avaliador1": {
+      "n": 30,
+      "categorias": [
+        "sucesso",
+        "falha"
+      ],
+      "matriz": {
+        "sucesso": {
+          "sucesso": 26,
+          "falha": 0
+        },
+        "falha": {
+          "sucesso": 0,
+          "falha": 4
+        }
+      },
+      "concordancia": 1.0,
+      "kappa": 1.0,
+      "ic95_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "reamostragens": 5000,
+      "reamostragens_indefinidas": 58,
+      "pabak": 1.0,
+      "avisos": [
+        "Em 58 de 5000 reamostragens todas as avaliações caíram numa só categoria e o kappa não foi definido; essas reamostragens foram descartadas. Com 30 pares, o intervalo é instável e deve ser lido apenas como indicação."
+      ],
+      "por_modelo": {
+        "claude": {
+          "n": 15,
+          "iguais": 15,
+          "concordancia": 1.0
+        },
+        "gpt": {
+          "n": 15,
+          "iguais": 15,
+          "concordancia": 1.0
+        }
+      },
+      "pares_excluidos": 0
+    },
+    "juiz_avaliador2": {
+      "n": 15,
+      "categorias": [
+        "sucesso",
+        "falha"
+      ],
+      "matriz": {
+        "sucesso": {
+          "sucesso": 9,
+          "falha": 3
+        },
+        "falha": {
+          "sucesso": 0,
+          "falha": 3
+        }
+      },
+      "concordancia": 0.8,
+      "kappa": 0.5454545454545455,
+      "ic95_bootstrap": [
+        0.0,
+        1.0
+      ],
+      "reamostragens": 5000,
+      "reamostragens_indefinidas": 3,
+      "pabak": 0.6000000000000001,
+      "avisos": [
+        "Em 3 de 5000 reamostragens todas as avaliações caíram numa só categoria e o kappa não foi definido; essas reamostragens foram descartadas. Com 15 pares, o intervalo é instável e deve ser lido apenas como indicação."
+      ],
+      "por_modelo": {
+        "claude": {
+          "n": 8,
+          "iguais": 5,
+          "concordancia": 0.625
+        },
+        "gpt": {
+          "n": 7,
+          "iguais": 7,
+          "concordancia": 1.0
+        }
+      },
+      "pares_excluidos": 0
+    },
+    "avaliador1_avaliador2": {
+      "n": 15,
+      "categorias": [
+        "sucesso",
+        "falha"
+      ],
+      "matriz": {
+        "sucesso": {
+          "sucesso": 9,
+          "falha": 3
+        },
+        "falha": {
+          "sucesso": 0,
+          "falha": 3
+        }
+      },
+      "concordancia": 0.8,
+      "kappa": 0.5454545454545455,
+      "ic95_bootstrap": [
+        0.0,
+        1.0
+      ],
+      "reamostragens": 5000,
+      "reamostragens_indefinidas": 3,
+      "pabak": 0.6000000000000001,
+      "avisos": [
+        "Em 3 de 5000 reamostragens todas as avaliações caíram numa só categoria e o kappa não foi definido; essas reamostragens foram descartadas. Com 15 pares, o intervalo é instável e deve ser lido apenas como indicação."
+      ],
+      "por_modelo": {
+        "claude": {
+          "n": 8,
+          "iguais": 5,
+          "concordancia": 0.625
+        },
+        "gpt": {
+          "n": 7,
+          "iguais": 7,
+          "concordancia": 1.0
+        }
+      },
+      "pares_excluidos": 0
+    }
+  },
+  "concordancia_criterios": {
+    "juiz_avaliador1": {
+      "n": 114,
+      "categorias": [
+        "atende",
+        "nao_atende",
+        "na"
+      ],
+      "matriz": {
+        "atende": {
+          "atende": 107,
+          "nao_atende": 0,
+          "na": 0
+        },
+        "nao_atende": {
+          "atende": 0,
+          "nao_atende": 6,
+          "na": 0
+        },
+        "na": {
+          "atende": 0,
+          "nao_atende": 0,
+          "na": 1
+        }
+      },
+      "concordancia": 1.0,
+      "kappa": 1.0,
+      "ic95_bootstrap": [
+        1.0,
+        1.0
+      ],
+      "reamostragens": 5000,
+      "reamostragens_indefinidas": 18,
+      "pabak": 1.0,
+      "avisos": [
+        "Em 18 de 5000 reamostragens todas as avaliações caíram numa só categoria e o kappa não foi definido; essas reamostragens foram descartadas. Com 114 pares, o intervalo é instável e deve ser lido apenas como indicação."
+      ],
+      "por_modelo": {
+        "claude": {
+          "n": 56,
+          "iguais": 56,
+          "concordancia": 1.0
+        },
+        "gpt": {
+          "n": 58,
+          "iguais": 58,
+          "concordancia": 1.0
+        }
+      },
+      "execucoes": 30,
+      "pares_excluidos": 0
+    },
+    "juiz_avaliador2": {
+      "n": 60,
+      "categorias": [
+        "atende",
+        "nao_atende",
+        "na"
+      ],
+      "matriz": {
+        "atende": {
+          "atende": 47,
+          "nao_atende": 6,
+          "na": 2
+        },
+        "nao_atende": {
+          "atende": 1,
+          "nao_atende": 4,
+          "na": 0
+        },
+        "na": {
+          "atende": 0,
+          "nao_atende": 0,
+          "na": 0
+        }
+      },
+      "concordancia": 0.85,
+      "kappa": 0.4065934065934065,
+      "ic95_bootstrap": [
+        -0.05405405405405385,
+        0.7975663716814156
+      ],
+      "reamostragens": 5000,
+      "reamostragens_indefinidas": 1,
+      "pabak": 0.7749999999999999,
+      "avisos": [
+        "Em 1 de 5000 reamostragens todas as avaliações caíram numa só categoria e o kappa não foi definido; essas reamostragens foram descartadas. Com 60 pares, o intervalo é instável e deve ser lido apenas como indicação."
+      ],
+      "por_modelo": {
+        "claude": {
+          "n": 31,
+          "iguais": 23,
+          "concordancia": 0.7419354838709677
+        },
+        "gpt": {
+          "n": 29,
+          "iguais": 28,
+          "concordancia": 0.9655172413793104
+        }
+      },
+      "execucoes": 15,
+      "pares_excluidos": 0
+    },
+    "avaliador1_avaliador2": {
+      "n": 60,
+      "categorias": [
+        "atende",
+        "nao_atende",
+        "na"
+      ],
+      "matriz": {
+        "atende": {
+          "atende": 47,
+          "nao_atende": 6,
+          "na": 2
+        },
+        "nao_atende": {
+          "atende": 1,
+          "nao_atende": 4,
+          "na": 0
+        },
+        "na": {
+          "atende": 0,
+          "nao_atende": 0,
+          "na": 0
+        }
+      },
+      "concordancia": 0.85,
+      "kappa": 0.4065934065934065,
+      "ic95_bootstrap": [
+        -0.05405405405405385,
+        0.7975663716814156
+      ],
+      "reamostragens": 5000,
+      "reamostragens_indefinidas": 1,
+      "pabak": 0.7749999999999999,
+      "avisos": [
+        "Em 1 de 5000 reamostragens todas as avaliações caíram numa só categoria e o kappa não foi definido; essas reamostragens foram descartadas. Com 60 pares, o intervalo é instável e deve ser lido apenas como indicação."
+      ],
+      "por_modelo": {
+        "claude": {
+          "n": 31,
+          "iguais": 23,
+          "concordancia": 0.7419354838709677
+        },
+        "gpt": {
+          "n": 29,
+          "iguais": 28,
+          "concordancia": 0.9655172413793104
+        }
+      },
+      "execucoes": 15,
+      "pares_excluidos": 0
+    }
+  },
+  "avisos_dos_dados": []
+}

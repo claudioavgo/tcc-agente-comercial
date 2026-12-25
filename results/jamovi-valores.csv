@@ -1,0 +1,12 @@
+medida,valor
+versoes_claude_p_exato,0.25
+versoes_gpt_p_exato,1
+versoes_claude_p_holm,0.5
+versoes_gpt_p_holm,1
+modelos_p_exato,1
+concordancia_juiz_avaliador1_percentual,1
+concordancia_juiz_avaliador1_kappa,1
+concordancia_juiz_avaliador2_percentual,0.80000000000000004
+concordancia_juiz_avaliador2_kappa,0.54545454545454553
+concordancia_avaliador1_avaliador2_percentual,0.80000000000000004
+concordancia_avaliador1_avaliador2_kappa,0.54545454545454553
