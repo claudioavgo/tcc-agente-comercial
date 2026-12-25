@@ -2,7 +2,7 @@ import json
 import shutil
 from pathlib import Path
 
-from tcc_agente.llm import LLMResult
+from tcc_agente.agent.llm import LLMResult
 
 FIXTURE = Path(__file__).parent / "fixtures_engine" / "projeto"
 
@@ -36,7 +36,9 @@ class FakeClient:
         self.requests = []
 
     def complete(self, model, messages, tools=None, temperature=None, max_tokens=None, tool_choice=None):
-        self.requests.append({"model": model, "messages": json.loads(json.dumps(messages)), "tools": tools, "tool_choice": tool_choice})
+        self.requests.append(
+            {"model": model, "messages": json.loads(json.dumps(messages)), "tools": tools, "tool_choice": tool_choice}
+        )
         if tools:
             item = self.agent_script.pop(0)
         else:

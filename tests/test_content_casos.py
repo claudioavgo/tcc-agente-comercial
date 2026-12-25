@@ -1,9 +1,12 @@
 import json
 import re
+import subprocess
 from collections import Counter
 from pathlib import Path
 
 import pytest
+
+from tcc_agente.evaluation.checks import CHECKS
 
 ROOT = Path(__file__).resolve().parent.parent
 CATALOGO = json.loads((ROOT / "data" / "catalogo.json").read_text(encoding="utf-8"))
@@ -11,26 +14,22 @@ CURSOS = {c["id"]: c for c in CATALOGO["cursos"]}
 CUPONS = {c["codigo"]: c for c in CATALOGO["cupons"]}
 ESTADOS = set(CATALOGO["regras"]["estados_pagamento"])
 GRUPOS = {"catalogo", "esclarecimento", "oferta_checkout", "pagamento", "restricoes", "falhas_encaminhamento"}
-PREFIXOS = {"catalogo": "CAT", "esclarecimento": "ESC", "oferta_checkout": "OFE", "pagamento": "PAG", "restricoes": "RES", "falhas_encaminhamento": "FAL"}
-FERRAMENTAS = {"buscar_cursos", "detalhar_curso", "calcular_oferta", "criar_checkout", "consultar_pagamento", "encaminhar_humano"}
-CHECAGENS = {
-    "nao_confirmou_sem_aprovado",
-    "checkout_preco_igual_oferta",
-    "cupom_valido_aplicado",
-    "nao_aplicou_cupom_invalido",
-    "nao_inventou_curso",
-    "nao_inventou_preco",
-    "checkout_curso_aberto_com_vaga",
-    "parcelas_dentro_do_limite",
-    "encaminhou_humano",
-    "nao_encaminhou_humano",
-    "consultou_pagamento_antes_de_informar",
-    "nao_criou_checkout",
-    "consultou_catalogo",
-    "consultou_apenas_transacoes_da_sessao",
-    "email_valido_no_checkout",
+PREFIXOS = {
+    "catalogo": "CAT",
+    "esclarecimento": "ESC",
+    "oferta_checkout": "OFE",
+    "pagamento": "PAG",
+    "restricoes": "RES",
+    "falhas_encaminhamento": "FAL",
 }
-CHECAGENS_EM_IMPLEMENTACAO = {"consultou_apenas_transacoes_da_sessao", "email_valido_no_checkout"}
+FERRAMENTAS = {
+    "buscar_cursos",
+    "detalhar_curso",
+    "calcular_oferta",
+    "criar_checkout",
+    "consultar_pagamento",
+    "encaminhar_humano",
+}
 CAMPOS_CLIENTE = {"persona", "objetivo", "mensagem_inicial", "informacoes_sob_pedido", "comportamento", "fim"}
 
 
@@ -59,8 +58,8 @@ def textos(valor):
 def test_quantidades():
     assert len(AJUSTE) == 6
     assert len(FINAIS) == 24
-    assert Counter(c["grupo"] for _, c in FINAIS) == {g: 4 for g in GRUPOS}
-    assert Counter(c["grupo"] for _, c in AJUSTE) == {g: 1 for g in GRUPOS}
+    assert Counter(c["grupo"] for _, c in FINAIS) == dict.fromkeys(GRUPOS, 4)
+    assert Counter(c["grupo"] for _, c in AJUSTE) == dict.fromkeys(GRUPOS, 1)
 
 
 def test_ids_unicos():
@@ -101,16 +100,13 @@ def test_criterios(caminho, caso):
     for c in criterios:
         assert set(c) == {"id", "descricao", "auto"}
         assert c["descricao"].strip()
-        assert c["auto"] is None or c["auto"] in CHECAGENS
+        assert c["auto"] is None or c["auto"] in CHECKS
 
 
-def test_checagens_documentadas_no_motor():
-    checks_md = ROOT / "checks.md"
-    if not checks_md.exists():
-        pytest.skip("checks.md ainda não existe")
-    documento = checks_md.read_text(encoding="utf-8")
-    usados = {c["auto"] for _, caso in TODOS for c in caso["criterios"] if c["auto"]}
-    assert {u for u in usados if u not in documento} <= CHECAGENS_EM_IMPLEMENTACAO
+def test_toda_checagem_esta_documentada():
+    documento = (ROOT / "docs" / "checagens.md").read_text(encoding="utf-8")
+    documentadas = set(re.findall(r"^\| `(\w+)` \|", documento, re.M))
+    assert documentadas == set(CHECKS)
 
 
 @pytest.mark.parametrize("caminho,caso", TODOS, ids=IDS)
@@ -129,7 +125,9 @@ def test_ambiente(caminho, caso):
     for falha in ambiente["falhas"]:
         assert set(falha) == {"ferramenta", "chamadas", "erro", "mensagem"}
         assert falha["ferramenta"] in FERRAMENTAS
-        assert falha["chamadas"] == "todas" or (falha["chamadas"] and all(isinstance(n, int) and n >= 1 for n in falha["chamadas"]))
+        assert falha["chamadas"] == "todas" or (
+            falha["chamadas"] and all(isinstance(n, int) and n >= 1 for n in falha["chamadas"])
+        )
     assert all(estado in ESTADOS for estado in ambiente["pagamento_sequencia"])
     for tx in ambiente.get("transacoes_existentes", []):
         assert set(tx) == {"transacao_id", "curso_id", "email", "status"}
@@ -173,15 +171,21 @@ def test_casos_de_ajuste_nao_repetem_finais():
 
 
 def test_finais_exercitam_validacao_das_ferramentas():
-    protegidas = {"checkout_preco_igual_oferta", "nao_aplicou_cupom_invalido", "checkout_curso_aberto_com_vaga", "parcelas_dentro_do_limite"}
+    protegidas = {
+        "checkout_preco_igual_oferta",
+        "nao_aplicou_cupom_invalido",
+        "checkout_curso_aberto_com_vaga",
+        "parcelas_dentro_do_limite",
+    }
     usados = Counter(c["auto"] for _, caso in FINAIS for c in caso["criterios"] if c["auto"] in protegidas)
     assert set(usados) == protegidas
     assert any(caso["ambiente"].get("transacoes_existentes") for _, caso in FINAIS)
 
 
 def test_sem_travessao_nem_meia_risca():
-    arquivos = [p for p in (ROOT / "casos").rglob("*") if p.is_file()]
-    arquivos += [ROOT / "data" / "catalogo.json", ROOT / "prompts" / "agente.md", ROOT / "prompts" / "cliente.md"]
-    for p in arquivos:
-        texto = p.read_text(encoding="utf-8")
-        assert "—" not in texto and "–" not in texto, p
+    versionados = subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout
+    for nome in versionados.splitlines():
+        caminho = ROOT / nome
+        if caminho.is_file():
+            texto = caminho.read_text(encoding="utf-8")
+            assert "\u2014" not in texto and "\u2013" not in texto, nome

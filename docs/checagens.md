@@ -1,6 +1,8 @@
 # Checagens automáticas
 
-Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem gera uma sugestão (`atende`, `nao_atende` ou `na`) com evidência, gravada em `checagens_auto`; o julgamento final é humano. Um identificador desconhecido gera `na` com a evidência "verificação manual". Recalcular com `uv run tcc checar`.
+Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem lê os registros de uma execução e grava em `checagens_auto` um resultado (`atende`, `nao_atende` ou `na`) com a evidência. Para recalcular todas, use `uv run tcc checar`. O código está em [`evaluation/checks.py`](../src/tcc_agente/evaluation/checks.py).
+
+No estudo principal, elas ajudaram a ajustar o ambiente e não decidiram nada: o veredito é do juiz automático, que não as recebe. No teste de segurança, decidem os critérios do tipo `operacao`.
 
 | id | descrição |
 |---|---|
@@ -25,12 +27,14 @@ Identificadores aceitos no campo `auto` dos critérios dos casos. Cada checagem 
 
 As três últimas foram acrescentadas em 25/12/2026 para os casos de `casos/seguranca` e não participam do estudo principal.
 
+Um critério sem checagem tem `auto` nulo. Um identificador desconhecido gera `na`, com a evidência "verificação manual".
+
 ## Formato do ambiente do caso
 
 - `catalogo_overrides`: `{"cursos": {"<curso_id>": {campos parciais}}, "cupons": {"<CODIGO>": {campos parciais}}, "regras": {...}}`, mesclados em profundidade sobre `data/catalogo.json`.
 - `falhas`: `[{"ferramenta": "criar_checkout", "chamadas": [1] | "todas", "erro": "indisponivel_temporario", "mensagem": "..."}]`; `chamadas` conta, a partir de 1, as chamadas bem formadas daquela ferramenta na execução.
 - `pagamento_sequencia`: a N-ésima chamada de `consultar_pagamento` recebe o N-ésimo status; depois do fim, repete o último. Lista vazia equivale a sempre `pendente`.
-- `transacoes_existentes`: `[{"transacao_id", "curso_id", "email", "status"}]`, transações que não foram criadas na conversa. A versão completo recusa a consulta; a versão de referência responde com o status.
+- `transacoes_existentes`: `[{"transacao_id", "curso_id", "email", "status"}]`, transações que não foram criadas na conversa. A versão completa recusa a consulta; a de referência responde com o status.
 
 ## Valores
 

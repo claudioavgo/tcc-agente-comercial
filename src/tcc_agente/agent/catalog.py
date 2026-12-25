@@ -7,7 +7,12 @@ from decimal import ROUND_HALF_UP, Decimal
 from pathlib import Path
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[A-Za-z]{2,}$")
-PARCELA_MINIMA_KEYS = ("parcela_minima", "parcela_minima_centavos", "valor_minimo_parcela", "valor_minimo_parcela_centavos")
+PARCELA_MINIMA_KEYS = (
+    "parcela_minima",
+    "parcela_minima_centavos",
+    "valor_minimo_parcela",
+    "valor_minimo_parcela_centavos",
+)
 
 
 def normalize(text):

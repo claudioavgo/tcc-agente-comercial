@@ -1,18 +1,15 @@
 import time
 from dataclasses import dataclass
-from datetime import datetime, timezone
 
 import httpx
+
+from ..clock import now_iso_ms
 
 RETRY_STATUS = {408, 409, 425, 429, 500, 502, 503, 504, 520, 522, 524, 529}
 
 
 class TransportError(RuntimeError):
     pass
-
-
-def now_iso():
-    return datetime.now(timezone.utc).isoformat(timespec="milliseconds")
 
 
 @dataclass
@@ -78,8 +75,8 @@ class OpenRouterClient:
         ultimo = None
         for tentativa in range(self.tentativas_extras + 1):
             if tentativa:
-                self.sleep(min(2 ** tentativa, 20))
-            enviado = now_iso()
+                self.sleep(min(2**tentativa, 20))
+            enviado = now_iso_ms()
             inicio = time.perf_counter()
             try:
                 resp = self.http.post(self.url, json=body)
@@ -115,6 +112,6 @@ class OpenRouterClient:
                 finish_reason=choice.get("finish_reason"),
                 generation_id=data.get("id"),
                 enviado_em=enviado,
-                recebido_em=now_iso(),
+                recebido_em=now_iso_ms(),
             )
         raise TransportError(f"falha após {self.tentativas_extras + 1} tentativas: {ultimo}")

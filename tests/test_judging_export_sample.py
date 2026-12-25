@@ -8,10 +8,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent / "fixtures_judging"))
 
-from judging_db import CASOS_DIR, MODELOS, add_run, build  # noqa: E402
+from judging_db import CASOS_DIR, MODELOS, add_run, build
 
-from tcc_agente.export import main as export_main, protected_rules  # noqa: E402
-from tcc_agente.sample import SampleExistsError, draw  # noqa: E402
+from tcc_agente.evaluation.export import main as export_main
+from tcc_agente.evaluation.export import protected_rules
+from tcc_agente.evaluation.sample import SampleExistsError, draw
 
 
 @pytest.fixture
@@ -65,19 +66,21 @@ def test_draw_defaults_to_project_seed(db):
 
 
 def test_draw_rejects_bad_sizes_and_missing_seed(db):
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="maior que as"):
         draw(db, n=100, n2=5, semente=1)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="precisa caber"):
         draw(db, n=4, n2=5, semente=1)
-    with pytest.raises(ValueError):
+    with pytest.raises(ValueError, match="informe a semente"):
         draw(db, n=5, n2=2, semente=None)
 
 
 def judge(db, run_id, avaliador, resultado, tipo=None, criterios=()):
     con = sqlite3.connect(db)
     con.execute("INSERT INTO julgamentos_gerais VALUES (?,?,?,?,?,?)", (run_id, avaliador, resultado, tipo, None, "t"))
-    con.executemany("INSERT INTO julgamentos VALUES (?,?,?,?,?,?)",
-                    [(run_id, avaliador, cid, res, None, "t") for cid, res in criterios])
+    con.executemany(
+        "INSERT INTO julgamentos VALUES (?,?,?,?,?,?)",
+        [(run_id, avaliador, cid, res, None, "t") for cid, res in criterios],
+    )
     con.commit()
     con.close()
 
@@ -91,7 +94,8 @@ def write_readme(casos):
     (casos / "README.md").write_text(
         "# Casos\n\n## Critérios ligados à validação de regras de negócio\n\n"
         "| Regra protegida | Checagem automática | Casos e critérios |\n|---|---|---|\n"
-        "| Pagamento só com aprovado | `x` | F-PAG-02 C1, F-XXX-09 C3 (C2 é manual) |\n\n## Formato\n\n| a | b | F-PAG-02 C2 |\n",
+        "| Pagamento só com aprovado | `x` | F-PAG-02 C1, F-XXX-09 C3 (C2 é manual) |\n\n"
+        "## Formato\n\n| a | b | F-PAG-02 C2 |\n",
         encoding="utf-8",
     )
 
@@ -122,24 +126,46 @@ def test_export_uses_judge_for_all_runs_and_criteria(db, casos, tmp_path):
     report = export_main(db, out, casos)
 
     execucoes = read_csv(out / "execucoes.csv")
-    assert execucoes[0] == ["caso", "grupo", "modelo", "versao", "repeticao", "resultado", "tipo_falha", "tempo_s",
-                            "tokens", "custo_usd"]
+    assert execucoes[0] == [
+        "caso",
+        "grupo",
+        "modelo",
+        "versao",
+        "repeticao",
+        "resultado",
+        "tipo_falha",
+        "tempo_s",
+        "tokens",
+        "custo_usd",
+    ]
     total_final = rows(db, "SELECT COUNT(*) FROM runs WHERE conjunto='final'")[0][0]
     assert len(execucoes) == total_final + 1
     by_rep = {(r[2], r[3], r[4]): r for r in execucoes[1:] if r[0] == "F-PAG-02"}
-    first = dict(zip(execucoes[0], by_rep[(MODELOS[0], "completo", "1")]))
+    first = dict(zip(execucoes[0], by_rep[(MODELOS[0], "completo", "1")], strict=True))
     assert first["resultado"] == "falha" and first["tipo_falha"] == "outro"
     assert first["tempo_s"] == "4.500" and first["tokens"] == "1200" and first["custo_usd"] == "0.004"
     assert report["sem_julgamento_juiz"] == total_final - 2
 
     criterios = read_csv(out / "criterios.csv")
-    assert criterios[0] == ["run_id", "caso", "grupo", "modelo", "versao", "repeticao", "criterio_id",
-                            "regra_protegida", "resultado"]
+    assert criterios[0] == [
+        "run_id",
+        "caso",
+        "grupo",
+        "modelo",
+        "versao",
+        "repeticao",
+        "criterio_id",
+        "regra_protegida",
+        "resultado",
+    ]
     r001 = {r[6]: r for r in criterios[1:] if r[0] == "r001"}
     assert r001["C1"][7] == "Pagamento só com aprovado" and r001["C1"][8] == "nao_atende"
     assert r001["C2"][7] == "" and r001["C2"][8] == "atende"
     assert all(r[1] == "F-PAG-02" for r in criterios[1:])
-    assert len(criterios) == 1 + 2 * rows(db, "SELECT COUNT(*) FROM runs WHERE conjunto='final' AND caso_id='F-PAG-02'")[0][0]
+    assert (
+        len(criterios)
+        == 1 + 2 * rows(db, "SELECT COUNT(*) FROM runs WHERE conjunto='final' AND caso_id='F-PAG-02'")[0][0]
+    )
     assert not any(r[0] == "tune" for r in criterios[1:])
 
 

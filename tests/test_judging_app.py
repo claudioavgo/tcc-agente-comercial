@@ -6,10 +6,11 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent / "fixtures_judging"))
 
-from judging_db import CASOS_DIR, add_run, build  # noqa: E402
+from judging_db import CASOS_DIR, add_run, build
 
-from tcc_agente.judge_app import create_app, overall_result  # noqa: E402
-from tcc_agente.sample import draw  # noqa: E402
+from tcc_agente.evaluation.rubric import overall_result
+from tcc_agente.evaluation.sample import draw
+from tcc_agente.rating.app import create_app
 
 
 @pytest.fixture
@@ -18,8 +19,10 @@ def db(tmp_path):
     con = sqlite3.connect(path)
     add_run(con, "int1", "F-PAG-02", "openai/gpt-6.1-sol", "completo", 9, "Z999", status="interrompida")
     add_run(con, "fora", "F-PAG-02", "openai/gpt-6.1-sol", "completo", 8, "W888")
-    con.executemany("INSERT INTO amostra_avaliador1 VALUES (?, 1, 't')",
-                    [(r[0],) for r in con.execute("SELECT id FROM runs WHERE id != 'fora'")])
+    con.executemany(
+        "INSERT INTO amostra_avaliador1 VALUES (?, 1, 't')",
+        [(r[0],) for r in con.execute("SELECT id FROM runs WHERE id != 'fora'")],
+    )
     con.commit()
     con.close()
     return path
@@ -66,8 +69,15 @@ def test_judging_page_shows_transcript_and_criteria_without_suggestions(client):
     assert "consultar_pagamento" in html
     assert "<details" in html
     assert "ana@example.com" in html
-    for leak in ("sonnet", "gpt-6", "referencia", "anthropic/", "openai/", "SUGESTAO-AUTO-EVIDENCIA",
-                 "Sugestão automática"):
+    for leak in (
+        "sonnet",
+        "gpt-6",
+        "referencia",
+        "anthropic/",
+        "openai/",
+        "SUGESTAO-AUTO-EVIDENCIA",
+        "Sugestão automática",
+    ):
         assert leak not in html
 
 
@@ -86,7 +96,7 @@ def test_pages_never_show_judge_verdicts(client, db):
     con.close()
     for url in ("/", "/execucao/X001", "/avaliador2", "/avaliador2/execucao/X001"):
         html = client.get(url).get_data(as_text=True)
-        for leak in ("EVIDENCIA-JUIZ", "OBS-JUIZ", 'badge falha', 'class="on"'):
+        for leak in ("EVIDENCIA-JUIZ", "OBS-JUIZ", "badge falha", 'class="on"'):
             assert leak not in html
 
 
@@ -152,8 +162,16 @@ def test_rater2_sees_only_sample_and_nothing_from_rater1(client, db):
     codes = [sampled[i] for i in sample]
     other = next(c for i, c in sampled.items() if i not in sample)
 
-    save(client, codes[0], criterios={"C1": {"resultado": "nao_atende", "evidencia": "EVIDENCIA-AVALIADOR-1"},
-                                      "C2": {"resultado": "atende"}}, tipo_falha="outro", observacao="OBS-A1")
+    save(
+        client,
+        codes[0],
+        criterios={
+            "C1": {"resultado": "nao_atende", "evidencia": "EVIDENCIA-AVALIADOR-1"},
+            "C2": {"resultado": "atende"},
+        },
+        tipo_falha="outro",
+        observacao="OBS-A1",
+    )
 
     lista = client.get("/avaliador2").get_data(as_text=True)
     assert all(c in lista for c in codes)
@@ -161,7 +179,14 @@ def test_rater2_sees_only_sample_and_nothing_from_rater1(client, db):
     assert "0 de 4 julgadas" in lista
 
     html = client.get(f"/avaliador2/execucao/{codes[0]}").get_data(as_text=True)
-    for leak in ("EVIDENCIA-AVALIADOR-1", "OBS-A1", "SUGESTAO-AUTO-EVIDENCIA", "Sugestão automática", "sonnet", "gpt-6"):
+    for leak in (
+        "EVIDENCIA-AVALIADOR-1",
+        "OBS-A1",
+        "SUGESTAO-AUTO-EVIDENCIA",
+        "Sugestão automática",
+        "sonnet",
+        "gpt-6",
+    ):
         assert leak not in html
     assert "Não confirma pagamento" in html
 
@@ -195,8 +220,10 @@ def test_rater2_only_app_hides_rater1(db):
 def test_ai_suggestions_show_only_for_their_rater(client, db):
     con = sqlite3.connect(db)
     run_id = con.execute("SELECT id FROM runs WHERE codigo_cego = 'X001'").fetchone()[0]
-    con.execute("CREATE TABLE IF NOT EXISTS sugestoes_ia (run_id TEXT, avaliador INTEGER, criterio_id TEXT,"
-                " resultado TEXT, motivo TEXT, PRIMARY KEY (run_id, avaliador, criterio_id))")
+    con.execute(
+        "CREATE TABLE IF NOT EXISTS sugestoes_ia (run_id TEXT, avaliador INTEGER, criterio_id TEXT,"
+        " resultado TEXT, motivo TEXT, PRIMARY KEY (run_id, avaliador, criterio_id))"
+    )
     con.execute("INSERT INTO sugestoes_ia VALUES (?, 1, 'C1', 'atende', 'motivo de teste')", (run_id,))
     con.execute("INSERT INTO amostra_avaliador2 VALUES (?, 1, 't')", (run_id,))
     con.commit()

@@ -1,6 +1,10 @@
 .env
-data/*.db
-__pycache__/
 .venv/
-data/*.db-wal
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+dist/
+data/*.db
 data/*.db-shm
+data/*.db-wal

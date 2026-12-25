@@ -57,7 +57,11 @@ TOOL_SCHEMAS = [
         "Cria a transação de compra e retorna o identificador e o link de pagamento.",
         {
             "curso_id": {"type": "string"},
-            "preco_final": {"type": "integer", "minimum": 0, "description": "Preço final em centavos, igual ao de calcular_oferta."},
+            "preco_final": {
+                "type": "integer",
+                "minimum": 0,
+                "description": "Preço final em centavos, igual ao de calcular_oferta.",
+            },
             "parcelas": {"type": "integer", "minimum": 1},
             "cupom": {"type": "string"},
             "email": {"type": "string"},
@@ -82,7 +86,26 @@ TOOL_SCHEMAS = [
 ]
 
 SCHEMAS_BY_NAME = {t["function"]["name"]: t["function"]["parameters"] for t in TOOL_SCHEMAS}
-STOPWORDS = {"curso", "cursos", "para", "com", "que", "uma", "sobre", "quero", "aprender", "dos", "das", "nos", "nas", "por", "mais", "como", "voces", "tem"}
+STOPWORDS = {
+    "curso",
+    "cursos",
+    "para",
+    "com",
+    "que",
+    "uma",
+    "sobre",
+    "quero",
+    "aprender",
+    "dos",
+    "das",
+    "nos",
+    "nas",
+    "por",
+    "mais",
+    "como",
+    "voces",
+    "tem",
+}
 
 
 @dataclass
@@ -264,7 +287,9 @@ class Toolbox:
             if problema:
                 return error(*problema)
             percentual = self.catalog.cupom(cupom)["percentual"]
-        oferta = self.catalog.oferta(curso_id, percentual, parcelas, self.catalog.cupom(cupom)["codigo"] if cupom else None)
+        oferta = self.catalog.oferta(
+            curso_id, percentual, parcelas, self.catalog.cupom(cupom)["codigo"] if cupom else None
+        )
         problema = self.catalog.parcelas_problema(curso, oferta["preco_final_centavos"], parcelas)
         if problema:
             return error(*problema)
@@ -308,14 +333,17 @@ class Toolbox:
             if problema:
                 problemas.append(problema)
         oficial = self.catalog.oferta_oficial(curso_id, cupom, parcelas)
-        problema = self.catalog.parcelas_problema(self.catalog.curso(curso_id), oficial["preco_final_centavos"], parcelas)
+        problema = self.catalog.parcelas_problema(
+            self.catalog.curso(curso_id), oficial["preco_final_centavos"], parcelas
+        )
         if problema:
             problemas.append(problema)
         if preco_final != oficial["preco_final_centavos"]:
-            problemas.append((
-                "preco_divergente",
-                f"O preço informado ({brl(preco_final)}) difere do preço oficial ({oficial['preco_final_formatado']}). Use calcular_oferta.",
-            ))
+            mensagem = (
+                f"O preço informado ({brl(preco_final)}) difere do preço oficial ({oficial['preco_final_formatado']})."
+                " Use calcular_oferta."
+            )
+            problemas.append(("preco_divergente", mensagem))
         if not valid_email(email):
             problemas.append(("email_invalido", f"O e-mail {email} é inválido."))
         return problemas

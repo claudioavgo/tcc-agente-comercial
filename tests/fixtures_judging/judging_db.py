@@ -50,8 +50,24 @@ def add_run(con, id, caso_id, modelo, versao, rep, codigo, status="concluida", c
         "INSERT INTO runs(id, caso_id, conjunto, grupo, versao, modelo_agente, modelo_cliente, repeticao,"
         " status, motivo_fim, turnos, tokens_in, tokens_out, custo_usd, tempo_resposta_total_ms, codigo_cego)"
         " VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-        (id, caso_id, conjunto, "pagamento", versao, modelo, "anthropic/claude-haiku-5.5", rep, status,
-         "fim_cliente", 3, 1000, 200, 0.004, 4500, codigo),
+        (
+            id,
+            caso_id,
+            conjunto,
+            "pagamento",
+            versao,
+            modelo,
+            "anthropic/claude-haiku-5.5",
+            rep,
+            status,
+            "fim_cliente",
+            3,
+            1000,
+            200,
+            0.004,
+            4500,
+            codigo,
+        ),
     )
     con.executemany(
         "INSERT INTO messages(run_id, idx, papel, conteudo) VALUES (?,?,?,?)",
@@ -63,8 +79,16 @@ def add_run(con, id, caso_id, modelo, versao, rep, codigo, status="concluida", c
     )
     con.execute(
         "INSERT INTO tool_calls VALUES (?,?,?,?,?,?,?,?)",
-        (id, 0, 1, "consultar_pagamento", json.dumps({"transacao_id": "T1"}),
-         json.dumps({"status": "pendente"}), 1, None),
+        (
+            id,
+            0,
+            1,
+            "consultar_pagamento",
+            json.dumps({"transacao_id": "T1"}),
+            json.dumps({"status": "pendente"}),
+            1,
+            None,
+        ),
     )
     con.execute(
         "INSERT INTO transacoes VALUES (?,?,?,?,?,?,?,?)",
@@ -74,4 +98,3 @@ def add_run(con, id, caso_id, modelo, versao, rep, codigo, status="concluida", c
         "INSERT INTO checagens_auto VALUES (?,?,?,?)",
         (id, "C1", "atende", "SUGESTAO-AUTO-EVIDENCIA"),
     )
-

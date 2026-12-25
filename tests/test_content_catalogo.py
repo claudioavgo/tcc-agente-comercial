@@ -12,7 +12,21 @@ CURSOS = {c["id"]: c for c in CATALOGO["cursos"]}
 CUPONS = {c["codigo"]: c for c in CATALOGO["cupons"]}
 REGRAS = CATALOGO["regras"]
 REFERENCIA = date.fromisoformat(CATALOGO["data_referencia"])
-CAMPOS_CURSO = {"id", "nome", "area", "nivel", "modalidade", "carga_horaria", "preco", "parcelas_max", "pre_requisitos", "turma", "status", "certificado", "descricao"}
+CAMPOS_CURSO = {
+    "id",
+    "nome",
+    "area",
+    "nivel",
+    "modalidade",
+    "carga_horaria",
+    "preco",
+    "parcelas_max",
+    "pre_requisitos",
+    "turma",
+    "status",
+    "certificado",
+    "descricao",
+}
 
 
 def preco_final(curso_id, cupom=None):
@@ -38,7 +52,9 @@ def cupom_valido(codigo, curso_id):
 
 def disponivel(curso_id):
     curso = CURSOS[curso_id]
-    return curso["status"] in REGRAS["status_matricula_permitido"] and curso["turma"]["vagas"] >= REGRAS["vagas_minimas"]
+    return (
+        curso["status"] in REGRAS["status_matricula_permitido"] and curso["turma"]["vagas"] >= REGRAS["vagas_minimas"]
+    )
 
 
 def test_estrutura():

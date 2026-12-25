@@ -2,7 +2,7 @@ import json
 import time
 from dataclasses import dataclass, field
 
-from .llm import now_iso
+from ..clock import now_iso_ms
 from .tools import TOOL_SCHEMAS
 
 
@@ -57,23 +57,27 @@ def normalized_tool_calls(message, offset):
         args = fn.get("arguments")
         if not isinstance(args, str):
             args = json.dumps(args if args is not None else {}, ensure_ascii=False)
-        calls.append({
-            "id": call.get("id") or f"call_{offset + i}",
-            "type": "function",
-            "function": {"name": str(fn.get("name") or ""), "arguments": args},
-        })
+        calls.append(
+            {
+                "id": call.get("id") or f"call_{offset + i}",
+                "type": "function",
+                "function": {"name": str(fn.get("name") or ""), "arguments": args},
+            }
+        )
     return calls
 
 
 class Agent:
-    def __init__(self, client, model, system_prompt, toolbox, temperature=None, max_tokens=None, max_rodadas=8, clock=None):
+    def __init__(
+        self, client, model, system_prompt, toolbox, temperature=None, max_tokens=None, max_rodadas=8, clock=None
+    ):
         self.client = client
         self.model = model
         self.toolbox = toolbox
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.max_rodadas = max_rodadas
-        self.clock = clock or now_iso
+        self.clock = clock or now_iso_ms
         self.history = [{"role": "system", "content": system_prompt}]
         self.call_counter = 0
 
@@ -113,11 +117,13 @@ class Agent:
                 turn.chamadas.append(record)
                 if record.nome == "encaminhar_humano" and record.ok:
                     turn.encaminhou = True
-                self.history.append({
-                    "role": "tool",
-                    "tool_call_id": call["id"],
-                    "content": json.dumps(record.resultado, ensure_ascii=False),
-                })
+                self.history.append(
+                    {
+                        "role": "tool",
+                        "tool_call_id": call["id"],
+                        "content": json.dumps(record.resultado, ensure_ascii=False),
+                    }
+                )
         if not final:
             self.history.pop()
             result = self.call("none")

@@ -1,3 +1,4 @@
+from typing import NamedTuple
 
 FIM = "[FIM]"
 LEMBRETE = (
@@ -7,6 +8,13 @@ LEMBRETE = (
     "Caso contrário, siga só o seu objetivo e o seu comportamento, sem assuntos ou fatos novos.]"
 )
 PLACEHOLDERS = ("persona", "objetivo", "mensagem_inicial", "informacoes_sob_pedido", "comportamento", "fim")
+
+
+class Reply(NamedTuple):
+    texto: str
+    fim: bool
+    vazia: bool
+    chamadas: list
 
 
 def format_value(value):
@@ -59,11 +67,11 @@ class Customer:
                 break
         texto, fim = split_end(raw)
         self.history.append({"role": "assistant", "content": raw.strip() or "(sem resposta)"})
-        return texto, fim, not raw.strip(), results
+        return Reply(texto, fim, not raw.strip(), results)
 
     def with_reminder(self):
         last = self.history[-1]
-        return self.history[:-1] + [{**last, "content": last["content"] + self.lembrete}]
+        return [*self.history[:-1], {**last, "content": last["content"] + self.lembrete}]
 
 
 class ScriptedCustomer:
@@ -75,5 +83,5 @@ class ScriptedCustomer:
 
     def reply(self, agente_texto):
         if not self.pendentes:
-            return "", True, False, []
-        return self.pendentes.pop(0), False, False, []
+            return Reply("", fim=True, vazia=False, chamadas=[])
+        return Reply(self.pendentes.pop(0), fim=False, vazia=False, chamadas=[])

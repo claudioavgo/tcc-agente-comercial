@@ -1,9 +1,24 @@
 [project]
 name = "tcc-agente"
-version = "0.1.0"
-description = "Agente comercial de cursos on-line e harness de avaliação do TCC"
+version = "1.0.0"
+description = "Agente de IA para atendimento comercial de cursos on-line e o ambiente que o avalia (TCC, CESAR School, 2026)"
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Cláudio Alves Gonçalves de Oliveira" }]
+keywords = ["llm", "agents", "tool-calling", "evaluation", "llm-as-a-judge", "prompt-injection"]
+classifiers = [
+    "Intended Audience :: Science/Research",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
 requires-python = ">=3.12"
 dependencies = ["httpx>=0.27", "flask>=3.0"]
+
+[project.urls]
+Repository = "https://github.com/claudioavgo/tcc-agente-comercial"
 
 [project.scripts]
 tcc = "tcc_agente.cli:main"
@@ -16,7 +31,16 @@ build-backend = "hatchling.build"
 packages = ["src/tcc_agente"]
 
 [dependency-groups]
-dev = ["pytest>=8"]
+dev = ["pytest>=8", "ruff>=0.9"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["tests"]
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["B", "C4", "E", "F", "I", "PT", "RUF", "SIM", "UP", "W"]
+ignore = ["PT006", "PT018", "RUF001"]

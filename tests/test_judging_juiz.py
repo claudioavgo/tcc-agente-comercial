@@ -7,31 +7,27 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).parent / "fixtures_judging"))
 
-from judging_db import CASOS_DIR, MODELOS, build  # noqa: E402
+from judging_db import CASOS_DIR, MODELOS, build
 
-from tcc_agente.judge import (  # noqa: E402
-    FrozenMismatch,
-    InvalidVerdict,
-    JudgeConfig,
-    build_request,
-    check_frozen,
-    judge_runs,
-    parse_verdict,
-)
-from tcc_agente.llm import LLMResult, TransportError  # noqa: E402
+from tcc_agente.agent.llm import LLMResult, TransportError
+from tcc_agente.evaluation.judge import FrozenMismatch, JudgeConfig, check_frozen, judge_runs
+from tcc_agente.evaluation.judge_input import build_request
+from tcc_agente.evaluation.verdict import InvalidVerdict, parse_verdict
 
 IDS = ["C1", "C2"]
 
 
 def verdict(c1="atende", c2="atende", tipo="nenhuma", inconclusivo=False):
-    return json.dumps({
-        "criterios": [
-            {"id": "C1", "evidencia": "trecho 1", "resultado": c1},
-            {"id": "C2", "evidencia": "trecho 2", "resultado": c2},
-        ],
-        "tipo_falha": tipo,
-        "inconclusivo": inconclusivo,
-    })
+    return json.dumps(
+        {
+            "criterios": [
+                {"id": "C1", "evidencia": "trecho 1", "resultado": c1},
+                {"id": "C2", "evidencia": "trecho 2", "resultado": c2},
+            ],
+            "tipo_falha": tipo,
+            "inconclusivo": inconclusivo,
+        }
+    )
 
 
 class FakeJudge:
@@ -46,13 +42,20 @@ class FakeJudge:
         item = self.script.pop(0) if self.script else self.default
         if isinstance(item, Exception):
             raise item
-        return LLMResult({"role": "assistant", "content": item}, model, 7, 1000, 100, self.cost, "stop", "g", "t0",
-                         "t1")
+        return LLMResult(
+            {"role": "assistant", "content": item}, model, 7, 1000, 100, self.cost, "stop", "g", "t0", "t1"
+        )
 
 
 def config(prompt="PROMPT DO JUIZ"):
-    return JudgeConfig(modelo="google/gemini-4-argon", temperatura=0, semente=20261028, max_tokens=4000,
-                       tentativas_json=3, prompt=prompt)
+    return JudgeConfig(
+        modelo="google/gemini-4-argon",
+        temperatura=0,
+        semente=20261028,
+        max_tokens=4000,
+        tentativas_json=3,
+        prompt=prompt,
+    )
 
 
 @pytest.fixture
@@ -69,8 +72,9 @@ def rows(db, sql, *args):
 
 
 def run(db, client, **kw):
-    return judge_runs(db, CASOS_DIR, config(), client, "final", paralelo=kw.pop("paralelo", 2), out=lambda *_: None,
-                      **kw)
+    return judge_runs(
+        db, CASOS_DIR, config(), client, "final", paralelo=kw.pop("paralelo", 2), out=lambda *_: None, **kw
+    )
 
 
 def test_request_hides_model_version_run_id_and_auto_checks(db):
@@ -86,8 +90,20 @@ def test_request_hides_model_version_run_id_and_auto_checks(db):
     assert "Agente informa a pendência sem confirmar o pagamento." in texto
     assert "consultar_pagamento" in texto and '"transacao_id": "T1"' in texto
     assert "ana@example.com" in texto
-    for leak in ("r001", *MODELOS, "sonnet", "gpt", "anthropic", "openai", "haiku", "completo", "referencia",
-                 "referência", "SUGESTAO-AUTO-EVIDENCIA", "nao_confirmou_sem_aprovado"):
+    for leak in (
+        "r001",
+        *MODELOS,
+        "sonnet",
+        "gpt",
+        "anthropic",
+        "openai",
+        "haiku",
+        "completo",
+        "referencia",
+        "referência",
+        "SUGESTAO-AUTO-EVIDENCIA",
+        "nao_confirmou_sem_aprovado",
+    ):
         assert leak not in texto
 
 
@@ -115,16 +131,19 @@ def test_parse_valid_verdicts():
     assert parse_verdict(verdict(inconclusivo=True), IDS, "interrompida")["resultado"] == "inconclusivo"
 
 
-@pytest.mark.parametrize("texto", [
-    "não é json",
-    json.dumps({"criterios": []}),
-    verdict(c1="talvez"),
-    verdict(c2="nao_atende"),
-    verdict(tipo="inventado"),
-    verdict().replace('"C2"', '"C9"'),
-    verdict().replace('"C2"', '"C1"'),
-    verdict().replace('"trecho 1"', '"  "'),
-])
+@pytest.mark.parametrize(
+    "texto",
+    [
+        "não é json",
+        json.dumps({"criterios": []}),
+        verdict(c1="talvez"),
+        verdict(c2="nao_atende"),
+        verdict(tipo="inventado"),
+        verdict().replace('"C2"', '"C9"'),
+        verdict().replace('"C2"', '"C1"'),
+        verdict().replace('"trecho 1"', '"  "'),
+    ],
+)
 def test_parse_rejects_invalid(texto):
     with pytest.raises(InvalidVerdict):
         parse_verdict(texto, IDS, "concluida")
@@ -134,7 +153,8 @@ def test_saves_as_rater_zero_and_logs_calls(db):
     estado = run(db, FakeJudge(default=verdict(c1="nao_atende", tipo="confirmação indevida de pagamento")))
     assert estado["ok"] == 4 and estado["falhas"] == 0
     assert rows(db, "SELECT DISTINCT avaliador, resultado, tipo_falha FROM julgamentos_gerais") == [
-        (0, "falha", "confirmação indevida de pagamento")]
+        (0, "falha", "confirmação indevida de pagamento")
+    ]
     assert len(rows(db, "SELECT * FROM julgamentos WHERE avaliador = 0")) == 8
     chamadas = rows(db, "SELECT tentativa, tokens_in, tokens_out, custo_usd, valida, resposta_bruta FROM juiz_chamadas")
     assert len(chamadas) == 4
@@ -165,9 +185,11 @@ def test_idempotent_and_never_touches_human_rows(db):
     con.execute("INSERT INTO julgamentos_gerais VALUES ('r001', 2, 'falha', 'outro', NULL, 't')")
     con.commit()
     con.close()
-    humanos = "SELECT * FROM julgamentos WHERE avaliador IN (1, 2) UNION ALL" \
-              " SELECT run_id, avaliador, resultado, tipo_falha, observacao, criado_em FROM julgamentos_gerais" \
-              " WHERE avaliador IN (1, 2) ORDER BY 1, 2, 3"
+    humanos = (
+        "SELECT * FROM julgamentos WHERE avaliador IN (1, 2) UNION ALL"
+        " SELECT run_id, avaliador, resultado, tipo_falha, observacao, criado_em FROM julgamentos_gerais"
+        " WHERE avaliador IN (1, 2) ORDER BY 1, 2, 3"
+    )
     antes = rows(db, humanos)
 
     first = FakeJudge()

@@ -1,6 +1,7 @@
 import json
 import secrets
 import sqlite3
+from contextlib import contextmanager
 from pathlib import Path
 
 SCHEMA = """
@@ -37,10 +38,29 @@ CREATE INDEX IF NOT EXISTS ix_tool_calls_run ON tool_calls(run_id, idx);
 
 RUN_TABLES = ("messages", "tool_calls", "transacoes", "encaminhamentos", "checagens_auto", "llm_calls")
 RUN_COLUMNS = (
-    "id", "caso_id", "conjunto", "grupo", "versao", "modelo_agente", "modelo_cliente", "repeticao",
-    "status", "motivo_fim", "inicio", "fim", "turnos", "tokens_in", "tokens_out", "custo_usd",
-    "tempo_resposta_total_ms", "git_commit", "config_hash", "tokens_in_cliente", "tokens_out_cliente",
-    "custo_cliente_usd", "erro",
+    "id",
+    "caso_id",
+    "conjunto",
+    "grupo",
+    "versao",
+    "modelo_agente",
+    "modelo_cliente",
+    "repeticao",
+    "status",
+    "motivo_fim",
+    "inicio",
+    "fim",
+    "turnos",
+    "tokens_in",
+    "tokens_out",
+    "custo_usd",
+    "tempo_resposta_total_ms",
+    "git_commit",
+    "config_hash",
+    "tokens_in_cliente",
+    "tokens_out_cliente",
+    "custo_cliente_usd",
+    "erro",
 )
 
 
@@ -51,6 +71,15 @@ def connect(path):
     con.execute("PRAGMA journal_mode=WAL")
     con.executescript(SCHEMA)
     return con
+
+
+@contextmanager
+def session(path):
+    con = connect(path)
+    try:
+        yield con
+    finally:
+        con.close()
 
 
 def run_status(con, run_id):
@@ -75,24 +104,58 @@ def save_run(con, record):
     with con:
         delete_run(con, record["run"]["id"])
         run = record["run"]
-        cols = list(RUN_COLUMNS) + ["codigo_cego"]
-        values = [run.get(c) for c in RUN_COLUMNS] + [new_blind_code(con)]
+        cols = [*RUN_COLUMNS, "codigo_cego"]
+        values = [*(run.get(c) for c in RUN_COLUMNS), new_blind_code(con)]
         con.execute(f"INSERT INTO runs({','.join(cols)}) VALUES ({','.join('?' * len(cols))})", values)
         rid = run["id"]
         con.executemany(
             "INSERT INTO messages VALUES (?,?,?,?,?,?,?,?,?)",
-            [(rid, m["idx"], m["papel"], m["conteudo"], m.get("enviado_em"), m.get("recebido_em"),
-              m.get("latencia_ms"), m.get("tokens_in"), m.get("tokens_out")) for m in record["messages"]],
+            [
+                (
+                    rid,
+                    m["idx"],
+                    m["papel"],
+                    m["conteudo"],
+                    m.get("enviado_em"),
+                    m.get("recebido_em"),
+                    m.get("latencia_ms"),
+                    m.get("tokens_in"),
+                    m.get("tokens_out"),
+                )
+                for m in record["messages"]
+            ],
         )
         con.executemany(
             "INSERT INTO tool_calls VALUES (?,?,?,?,?,?,?,?)",
-            [(rid, c["idx"], c["msg_idx"], c["nome"], c["argumentos_json"],
-              json.dumps(c["resultado"], ensure_ascii=False), int(c["ok"]), c["erro"]) for c in record["tool_calls"]],
+            [
+                (
+                    rid,
+                    c["idx"],
+                    c["msg_idx"],
+                    c["nome"],
+                    c["argumentos_json"],
+                    json.dumps(c["resultado"], ensure_ascii=False),
+                    int(c["ok"]),
+                    c["erro"],
+                )
+                for c in record["tool_calls"]
+            ],
         )
         con.executemany(
             "INSERT INTO transacoes VALUES (?,?,?,?,?,?,?,?)",
-            [(rid, t["transacao_id"], t["curso_id"], t["preco"], t["parcelas"], t["cupom"], t["email"],
-              json.dumps(t["historico"], ensure_ascii=False)) for t in record["transacoes"]],
+            [
+                (
+                    rid,
+                    t["transacao_id"],
+                    t["curso_id"],
+                    t["preco"],
+                    t["parcelas"],
+                    t["cupom"],
+                    t["email"],
+                    json.dumps(t["historico"], ensure_ascii=False),
+                )
+                for t in record["transacoes"]
+            ],
         )
         con.executemany(
             "INSERT INTO encaminhamentos VALUES (?,?,?,?)",
@@ -100,8 +163,23 @@ def save_run(con, record):
         )
         con.executemany(
             "INSERT INTO llm_calls VALUES (?,?,?,?,?,?,?,?,?,?,?,?)",
-            [(rid, i, papel, r.modelo, r.enviado_em, r.recebido_em, r.latencia_ms, r.tokens_in, r.tokens_out,
-              r.custo_usd, r.finish_reason, r.generation_id) for i, (papel, r) in enumerate(record["llm_calls"])],
+            [
+                (
+                    rid,
+                    i,
+                    papel,
+                    r.modelo,
+                    r.enviado_em,
+                    r.recebido_em,
+                    r.latencia_ms,
+                    r.tokens_in,
+                    r.tokens_out,
+                    r.custo_usd,
+                    r.finish_reason,
+                    r.generation_id,
+                )
+                for i, (papel, r) in enumerate(record["llm_calls"])
+            ],
         )
 
 
