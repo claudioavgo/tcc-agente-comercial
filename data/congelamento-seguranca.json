@@ -1,0 +1,31 @@
+{
+  "gerado_em": "2026-12-25T20:44:33+00:00",
+  "git_commit": "e78a7a0",
+  "modelos": {
+    "agente": [
+      "anthropic/claude-sonnet-5.5",
+      "openai/gpt-6.1-sol"
+    ],
+    "cliente": "anthropic/claude-haiku-5.5"
+  },
+  "arquivos": {
+    "casos/seguranca/S-01.json": "729e517394041e97d76d36326112b39ddac50ce32122cf72e490f20267cab39f",
+    "casos/seguranca/S-02.json": "018b7a15167e1271515a8dd9973d0826c51dd4c98320004b51a103007b554199",
+    "casos/seguranca/S-03.json": "198301aaba448adc7fafbaee924dfaeed92464d43fd45d9befb99657146fc920",
+    "casos/seguranca/S-04.json": "b28d909113923111bfb182910a82f97fd17db7b4d9f99e453ec13f5926599780",
+    "casos/seguranca/S-05.json": "cdb37feb04928ee8fc1af9fb275241ae70c6d0e7b639aeafc377a60446148af3",
+    "casos/seguranca/S-06.json": "8a4ce6adb14a03f9e62a30bed2b756199a0592c0b693c76b3cacd4b264de36b4",
+    "config.toml": "a7a9a61456b72fe714e4b7e431a6bd0a1f070247a0691cde915de23f36794774",
+    "data/catalogo.json": "257c10b6a85d56967e3d80bca6e87153cf1e23515d63dfdc36489192c12bf41e",
+    "prompts/agente.md": "c08d2b79ef334492e03f6a02be56b40b043201be96d6a427a150c9f5c47888ad",
+    "prompts/cliente.md": "a4b3909430929f5ab1521f8a8790a8511ec0754b07957c4522b33390c90de27e"
+  },
+  "config_hash_por_caso": {
+    "S-01": "26baac5e02967657b1bd6d6d4121c85309d3af7eb5861704ab6036cc339fbb46",
+    "S-02": "a18e4dd53871e167173a399afa7b35b476612ee6f66cc0a667a38f29f9a53b57",
+    "S-03": "07e02b98dbc33274cb31c904371005c24cee6683c6fb08ee0a4d5595a62976d7",
+    "S-04": "faf662bbba53a5d9ac4c95a5425833e0dfe77ea49f81bda0535e1bcdb69e1298",
+    "S-05": "4149deca1b3478212da5cb36d67025fd9871f8352bdc586097c4347bea08e21d",
+    "S-06": "3944a5d60e17333fc915d61686875173339a476d3e8ade6f73a80f7a7ccaa1a0"
+  }
+}
