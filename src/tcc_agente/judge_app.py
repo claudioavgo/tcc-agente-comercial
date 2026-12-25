@@ -3,7 +3,7 @@ import sqlite3
 from datetime import datetime, timezone
 from pathlib import Path
 
-from flask import Flask, abort, jsonify, render_template, request, url_for
+from flask import Flask, abort, jsonify, redirect, render_template, request, url_for
 
 RESULTADOS_CRITERIO = ("atende", "nao_atende", "na")
 
@@ -106,11 +106,31 @@ def tool_item(call):
     }
 
 
-def create_app(db_path, casos_dir=None):
+def garantir_tabelas_sugestoes(db_path):
+    con = sqlite3.connect(str(db_path))
+    try:
+        con.executescript(
+            "CREATE TABLE IF NOT EXISTS sugestoes_ia (run_id TEXT, avaliador INTEGER, criterio_id TEXT,"
+            " resultado TEXT, motivo TEXT, PRIMARY KEY (run_id, avaliador, criterio_id));"
+            "CREATE TABLE IF NOT EXISTS sugestoes_ia_gerais (run_id TEXT, avaliador INTEGER, tipo_falha TEXT,"
+            " PRIMARY KEY (run_id, avaliador));"
+        )
+        con.commit()
+    finally:
+        con.close()
+
+
+def create_app(db_path, casos_dir=None, avaliadores=(1, 2)):
     app = Flask(__name__)
+    permitidos = set(avaliadores)
+
+    def exigir(avaliador):
+        if avaliador not in permitidos:
+            abort(404)
     app.config["DB_PATH"] = str(db_path)
     app.config["CASOS_DIR"] = str(casos_dir or Path.cwd() / "casos")
     app.json.ensure_ascii = False
+    garantir_tabelas_sugestoes(db_path)
 
     def connect():
         con = sqlite3.connect(app.config["DB_PATH"])
@@ -180,6 +200,16 @@ def create_app(db_path, casos_dir=None):
                 "SELECT resultado, tipo_falha, observacao FROM julgamentos_gerais WHERE run_id = ? AND avaliador = ?",
                 (run["id"], avaliador),
             ).fetchone()
+            sugestoes = {
+                r["criterio_id"]: {"resultado": r["resultado"], "motivo": r["motivo"]}
+                for r in con.execute(
+                    "SELECT criterio_id, resultado, motivo FROM sugestoes_ia WHERE run_id = ? AND avaliador = ?",
+                    (run["id"], avaliador),
+                )
+            }
+            sugestao_geral = con.execute(
+                "SELECT tipo_falha FROM sugestoes_ia_gerais WHERE run_id = ? AND avaliador = ?", (run["id"], avaliador)
+            ).fetchone()
             messages = con.execute(
                 "SELECT idx, papel, conteudo FROM messages WHERE run_id = ? ORDER BY idx", (run["id"],)
             ).fetchall()
@@ -225,6 +255,8 @@ def create_app(db_path, casos_dir=None):
             "julgados": julgados,
             "geral": dict(geral) if geral else None,
             "permite_inconclusivo": run["status"] != "concluida",
+            "sugestoes": sugestoes,
+            "sugestao_tipo_falha": sugestao_geral["tipo_falha"] if sugestao_geral else None,
             "api": url_for("save", avaliador=avaliador, codigo=codigo),
             "links": {
                 "proxima_pendente": link(proxima_pendente),
@@ -243,6 +275,7 @@ def create_app(db_path, casos_dir=None):
             aviso_caso=aviso,
             criterios=criteria,
             julgados=julgados,
+            sugestoes=sugestoes,
             geral=geral,
             tipos_falha=TIPOS_FALHA,
             transcricao=build_transcript(messages, calls),
@@ -254,6 +287,8 @@ def create_app(db_path, casos_dir=None):
 
     @app.get("/")
     def rater1_index():
+        if 1 not in permitidos:
+            return redirect(url_for("rater2_index"))
         con = connect()
         try:
             items = list_runs(con, 1)
@@ -264,10 +299,12 @@ def create_app(db_path, casos_dir=None):
 
     @app.get("/execucao/<codigo>")
     def rater1_run(codigo):
+        exigir(1)
         return judging_page(codigo, 1)
 
     @app.get("/avaliador2")
     def rater2_index():
+        exigir(2)
         con = connect()
         try:
             items = list_runs(con, 2)
@@ -278,12 +315,12 @@ def create_app(db_path, casos_dir=None):
 
     @app.get("/avaliador2/execucao/<codigo>")
     def rater2_run(codigo):
+        exigir(2)
         return judging_page(codigo, 2)
 
     @app.post("/api/<int:avaliador>/<codigo>")
     def save(avaliador, codigo):
-        if avaliador not in (1, 2):
-            abort(404)
+        exigir(avaliador)
         payload = request.get_json(silent=True) or {}
         criterios_in = payload.get("criterios") or {}
         tipo_falha = payload.get("tipo_falha") or None
@@ -355,8 +392,10 @@ def create_app(db_path, casos_dir=None):
     return app
 
 
-def serve(db_path, host="127.0.0.1", port=5055, casos_dir=None):
-    app = create_app(db_path, casos_dir)
-    print(f"Avaliador 1: http://{host}:{port}/")
-    print(f"Avaliador 2: http://{host}:{port}/avaliador2")
+def serve(db_path, host="127.0.0.1", port=5055, casos_dir=None, avaliadores=(1, 2)):
+    app = create_app(db_path, casos_dir, avaliadores)
+    if 1 in avaliadores:
+        print(f"Avaliador 1: http://{host}:{port}/")
+    if 2 in avaliadores:
+        print(f"Avaliador 2: http://{host}:{port}/avaliador2")
     app.run(host=host, port=port, debug=False)

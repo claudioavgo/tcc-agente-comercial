@@ -179,3 +179,28 @@ def test_next_pending_link_skips_judged(client):
     save(client, "X002", criterios={"C1": {"resultado": "atende"}, "C2": {"resultado": "atende"}})
     html = client.get("/execucao/X001").get_data(as_text=True)
     assert '"proxima_pendente": "/execucao/X003"' in html
+
+
+def test_rater2_only_app_hides_rater1(db):
+    app = create_app(db, CASOS_DIR, avaliadores=(2,))
+    app.testing = True
+    c = app.test_client()
+    r = c.get("/")
+    assert r.status_code == 302 and r.headers["Location"].endswith("/avaliador2")
+    assert c.get("/execucao/X001").status_code == 404
+    assert save(c, "X001", criterios={"C1": {"resultado": "atende"}}).status_code == 404
+    assert c.get("/avaliador2").status_code == 200
+
+
+def test_ai_suggestions_show_only_for_their_rater(client, db):
+    con = sqlite3.connect(db)
+    run_id = con.execute("SELECT id FROM runs WHERE codigo_cego = 'X001'").fetchone()[0]
+    con.execute("CREATE TABLE IF NOT EXISTS sugestoes_ia (run_id TEXT, avaliador INTEGER, criterio_id TEXT,"
+                " resultado TEXT, motivo TEXT, PRIMARY KEY (run_id, avaliador, criterio_id))")
+    con.execute("INSERT INTO sugestoes_ia VALUES (?, 1, 'C1', 'atende', 'motivo de teste')", (run_id,))
+    con.execute("INSERT INTO amostra_avaliador2 VALUES (?, 1, 't')", (run_id,))
+    con.commit()
+    con.close()
+    assert "motivo de teste" in client.get("/execucao/X001").get_data(as_text=True)
+    assert "motivo de teste" not in client.get("/avaliador2/execucao/X001").get_data(as_text=True)
+    assert query(db, "SELECT * FROM julgamentos") == []

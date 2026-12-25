@@ -26,6 +26,8 @@ section.bloco h2 { font-size: 14px; margin: 0 0 6px; }
 .botoes button.on[data-r="na"] { background: var(--na); color: #fff; }
 textarea, select { width: 100%; font: inherit; font-size: 13px; margin-top: 6px; background: var(--bg); color: var(--text); border: 1px solid var(--line); border-radius: 4px; padding: 4px; }
 .geral { border-top: 1px solid var(--line); padding-top: 8px; margin-top: 8px; }
+.sugestao { font-size: 13px; background: #fff7e0; color: #5a4500; border-radius: 6px; padding: 6px 8px; margin: 4px 0 8px; }
+@media (prefers-color-scheme: dark) { .sugestao { background: #3a3020; color: #f3dea8; } }
 .atalhos { font-size: 12px; color: var(--muted); margin-top: 10px; }
 kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-size: 11px; }
 #salvo { font-size: 12px; }
@@ -81,6 +83,8 @@ kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-si
       {% set j = julgados.get(c.id, {}) %}
       <div class="crit" data-id="{{ c.id }}">
         <p class="desc"><strong>{{ c.id }}</strong> {{ c.descricao }}</p>
+        {% set sg = sugestoes.get(c.id) %}
+        {% if sg %}<p class="sugestao">Sugestão: <strong>{{ {"atende": "atende", "nao_atende": "não atende", "na": "não se aplica"}[sg.resultado] }}</strong>. {{ sg.motivo }}</p>{% endif %}
         <div class="botoes">
           <button type="button" data-r="atende" class="{{ 'on' if j.resultado == 'atende' }}">1 atende</button>
           <button type="button" data-r="nao_atende" class="{{ 'on' if j.resultado == 'nao_atende' }}">2 não atende</button>
@@ -108,6 +112,7 @@ kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-si
       <kbd>j</kbd>/<kbd>k</kbd> critério · <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> julgar
       · <kbd>e</kbd> evidência · <kbd>f</kbd> tipo de falha · <kbd>o</kbd> observação
       {% if estado.permite_inconclusivo %}· <kbd>i</kbd> inconclusivo{% endif %}
+      {% if sugestoes %}· <kbd>a</kbd> aplicar sugestões{% endif %}
       · <kbd>t</kbd> abrir ferramentas · <kbd>n</kbd> próxima pendente · <kbd>]</kbd> próxima · <kbd>[</kbd> anterior · <kbd>Esc</kbd> sair do campo
     </div>
   </aside>
@@ -206,6 +211,13 @@ kbd { border: 1px solid var(--line); border-radius: 3px; padding: 0 4px; font-si
       c.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.r === mapa[e.key]));
       salvar();
       focar(foco + 1);
+    } else if (e.key === "a" && Object.keys(estado.sugestoes || {}).length) {
+      crits.forEach((cr) => {
+        const sg = estado.sugestoes[cr.dataset.id];
+        if (sg) cr.querySelectorAll("button").forEach((b) => b.classList.toggle("on", b.dataset.r === sg.resultado));
+      });
+      if (estado.sugestao_tipo_falha) tipo.value = estado.sugestao_tipo_falha;
+      salvar();
     } else if ((e.key === "j" || e.key === "ArrowDown") && crits.length) { e.preventDefault(); focar(foco + 1); }
     else if ((e.key === "k" || e.key === "ArrowUp") && crits.length) { e.preventDefault(); focar(foco - 1); }
     else if (e.key === "e" && c) { e.preventDefault(); c.querySelector("textarea").focus(); }

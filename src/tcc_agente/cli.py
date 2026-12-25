@@ -69,7 +69,9 @@ def cmd_congelar_juiz(args, project):
 def cmd_julgar(args, project):
     from .judge_app import serve
 
-    serve(args.db or project.path("db"), host=args.host, port=args.porta, casos_dir=project.path("casos"))
+    avaliadores = (args.somente_avaliador,) if args.somente_avaliador else (1, 2)
+    serve(args.db or project.path("db"), host=args.host, port=args.porta, casos_dir=project.path("casos"),
+          avaliadores=avaliadores)
     return 0
 
 
@@ -124,6 +126,7 @@ def parser():
     j.add_argument("--db")
     j.add_argument("--host", default="127.0.0.1")
     j.add_argument("--porta", type=int, default=5055)
+    j.add_argument("--somente-avaliador", type=int, choices=[1, 2])
     j.set_defaults(fn=cmd_julgar)
     return p
 
