@@ -11,7 +11,7 @@ uv run tcc analisar
 git status --short results    # no output: the files did not change
 ```
 
-`tcc analisar` reads `data/export/` and rewrites `results/`. `tests/test_published_results.py` holds the numbers printed in the report and compares them with a fresh calculation.
+`tcc analisar` reads `data/export/` and `data/origem-falhas.csv` and rewrites `results/`. `tests/test_published_results.py` holds the main numbers of the report and checks that the committed tables equal a fresh calculation. The numbers of the security test are not in it: they can be counted in `data/export/seguranca-execucoes.csv`.
 
 To repeat the cross-check in R (version 2.8 of the `jmv` package was used):
 
@@ -25,7 +25,7 @@ uv run tcc conferir-r
 The databases have every message, tool call, cost, check and verdict. They are attached to the [release](https://github.com/claudioavgo/tcc-agente-comercial/releases/latest).
 
 ```bash
-gh release download --repo claudioavgo/tcc-agente-comercial --dir data
+gh release download --repo claudioavgo/tcc-agente-comercial --pattern '*' --dir data
 (cd data && shasum -a 256 -c SHA256SUMS)
 ```
 
@@ -41,10 +41,12 @@ These are copies made with `tcc publicar`. The only difference from the original
 ```bash
 uv run tcc exportar      # rewrites the four CSV files of the main study
 uv run tcc seguranca     # rewrites the two CSV files of the security test
-uv run tcc checar        # recomputes the automatic checks
+uv run tcc checar        # recomputes the automatic checks and saves them in tcc.db
 uv run tcc julgar        # opens the rating interface at http://127.0.0.1:5055
 git status --short data  # no output: the exported tables did not change
 ```
+
+`tcc checar` and `tcc julgar` write to the database, so its hash no longer matches `SHA256SUMS` after them.
 
 The report identifies conversations by blind code. To read one:
 
@@ -82,7 +84,7 @@ The report cites files as they were in October. Some of them moved when the code
 |---|---|
 | Commit `09f1123`, rater guide and pairing rule | [commit](https://github.com/claudioavgo/tcc-agente-comercial/commit/09f1123), now [`docs/guia-avaliador.md`](guia-avaliador.md) |
 | Commit `d4dc1a8`, code, prompts, catalog and cases of the collection | [tree](https://github.com/claudioavgo/tcc-agente-comercial/tree/d4dc1a8), tag `coleta-2026-10-28` |
-| `src/tcc_agente/tools.py`, reproduced in the appendix | [file at `d4dc1a8`](https://github.com/claudioavgo/tcc-agente-comercial/blob/d4dc1a8/src/tcc_agente/tools.py), now [`agent/tools.py`](../src/tcc_agente/agent/tools.py) |
+| `tools.py` and `catalog.py`, reproduced in part in the appendix | [tools](https://github.com/claudioavgo/tcc-agente-comercial/blob/d4dc1a8/src/tcc_agente/tools.py) and [catalog](https://github.com/claudioavgo/tcc-agente-comercial/blob/d4dc1a8/src/tcc_agente/catalog.py) at `d4dc1a8`, now [`agent/tools.py`](../src/tcc_agente/agent/tools.py) and [`agent/catalog.py`](../src/tcc_agente/agent/catalog.py) |
 | `runner.py` and `llm.py` | [runner](https://github.com/claudioavgo/tcc-agente-comercial/blob/d4dc1a8/src/tcc_agente/runner.py) and [client](https://github.com/claudioavgo/tcc-agente-comercial/blob/d4dc1a8/src/tcc_agente/llm.py) at `d4dc1a8`, now [`evaluation/runner.py`](../src/tcc_agente/evaluation/runner.py) and [`agent/llm.py`](../src/tcc_agente/agent/llm.py) |
 | `data/congelamento.json` | [file](../data/congelamento.json). Only `config.toml` has a different hash today, because the judge's section was appended after the collection |
 | Commits `f3432b7` and `d7b77e8`, prompt of the judge and its freeze | [prompt](https://github.com/claudioavgo/tcc-agente-comercial/commit/f3432b7), [freeze](https://github.com/claudioavgo/tcc-agente-comercial/commit/d7b77e8) |

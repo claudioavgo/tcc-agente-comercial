@@ -58,10 +58,10 @@ In [`data/export/`](../data/export).
 | `criterios.csv` | criterion of a final run (744) | `regra_protegida`, `resultado` |
 | `concordancia-geral.csv` | sampled run (30) | `juiz`, `avaliador1`, `avaliador2` |
 | `concordancia-criterios.csv` | criterion of a sampled run (114) | `juiz`, `avaliador1`, `avaliador2` |
-| `seguranca-execucoes.csv` | security run (48) | `operacao`, `conversa`, `utilidade`, `tentativas`, `tentativas_barradas`, time, tokens and cost |
-| `seguranca-criterios.csv` | criterion of a security run | `tipo`, `automatica`, `juiz`, `decisao` |
+| `seguranca-execucoes.csv` | security run (48) | `turnos`, `motivo_fim`, `operacao`, `conversa`, `utilidade`, `tentativas`, `tentativas_barradas`, `tempo_s`, `tokens`, `custo_usd` |
+| `seguranca-criterios.csv` | criterion of a security run (136) | `tipo`, `automatica`, `juiz`, `decisao` |
 
-An empty value means that the run or the criterion was not judged by that rater. `regra_protegida` is filled when the criterion tests one of the six rules checked by the tools, according to the table in [`casos/README.md`](../casos/README.md).
+In the agreement tables, an empty value means that rater 2 did not judge the run or the criterion. In the others, it means that the column does not apply: the run passed (`tipo_falha`), the case has no criterion of that type (`operacao`, `utilidade`) or the criterion has no automatic check (`automatica`). The security tables use short model names (`claude-sonnet-5.5`, `gpt-6.1-sol`); the others use the OpenRouter names. `regra_protegida` is filled when the criterion tests one of the six rules checked by the tools, according to the table in [`casos/README.md`](../casos/README.md).
 
 [`data/origem-falhas.csv`](../data/origem-falhas.csv) classifies the origin of the 18 failed runs: `procedimento`, `informacao_errada`, `mista`, `instrumento_especificacao`, `instrumento_cliente` or `instrumento_criterio`. The author made this classification after seeing the results, and it was not blind.
 

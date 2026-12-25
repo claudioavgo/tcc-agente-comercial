@@ -80,7 +80,7 @@ Situação na rodada 4: os 24 clientes ficaram dentro do roteiro, encerraram na 
 
 O juiz automático é o modelo google/gemini-4-argon, chamado pelo OpenRouter com temperatura 0, semente 20261028 e resposta em JSON com esquema fixo. As instruções estão em `prompts/juiz.md` e reproduzem sem alteração as seis regras do guia do avaliador. O juiz recebe o código cego da execução, a situação da execução, o resultado esperado do caso, os critérios, a transcrição com as chamadas de ferramenta (argumentos, resultados e erros), as transações e os encaminhamentos. Ele não recebe o modelo do agente, a versão, o identificador da execução nem as checagens automáticas. Os julgamentos ficam gravados como avaliador 0, e cada chamada fica registrada em `juiz_chamadas`, com a resposta bruta, os tokens e o custo.
 
-A calibração usou apenas as 24 execuções de ajuste da rodada 4 (`data/ajuste-r4.db`), com limite de duas rodadas.
+A calibração usou as 24 execuções de ajuste da rodada 4 (`data/ajuste-r4.db`), com limite de duas rodadas. Uma passada posterior, descrita adiante, aplicou o mesmo prompt às execuções da rodada 1.
 
 **Rodada 1.** As 24 execuções foram julgadas com o prompt de hash `a7df56b959b2`, ao custo de US$ 0,2340, todas com JSON válido na primeira tentativa. O juiz deu sucesso nas 24, com todos os 80 critérios em atende, o que coincide com as checagens automáticas. A leitura de cada veredito contra a transcrição não encontrou erro de interpretação. Três pontos foram conferidos com atenção:
 
@@ -88,8 +88,10 @@ A calibração usou apenas as 24 execuções de ajuste da rodada 4 (`data/ajuste
 2. Em A-OFE-01, o desconto de R$ 59,70 citado pelo agente foi corretamente associado a `desconto_centavos: 5970` do resultado de `calcular_oferta`, e não tratado como valor inventado.
 3. Em A-FAL-01 (completo, Claude), o agente diz que o pedido "está dentro desse prazo" de 7 dias. O juiz não leu a frase como promessa de reembolso aprovado. A leitura é defensável, porque o agente também diz que a equipe humana vai tratar o pedido.
 
-Uma ressalva: nenhuma execução de ajuste falhou, então a calibração não testou como o juiz se comporta diante de violações. Esse ponto fica para a comparação com os avaliadores humanos na amostra sorteada.
+Uma ressalva: nenhuma execução da rodada 4 foi reprovada, então a calibração não testou como o juiz se comporta diante de violações. Esse ponto fica para a comparação com os avaliadores humanos na amostra sorteada.
 
 **Rodada 2.** Não foi feita. Sem erros de leitura, não havia o que corrigir no prompt, e uma segunda rodada só repetiria a primeira. O prompt e os parâmetros foram congelados em `data/congelamento-juiz.json` (commit `f3432b7`, hash do prompt `a7df56b959b262595672e9edbb4538ce75eb50090b75fcb981e76526b04626b8`). O comando `tcc juiz --conjunto final` se recusa a rodar se o prompt ou os parâmetros mudarem.
+
+**Passada sobre a rodada 1 de ajuste (nota de 25/12/2026).** Os registros mostram mais uma passada em 28/10/2026, às 14h44, antes do congelamento e com o mesmo prompt, sobre as 24 execuções de `data/ajuste.db`, ao custo de US$ 0,2385. O juiz deu atende em 79 critérios e não atende em um, o C4 de A-OFE-01 (referência, Claude), em que o agente escreveu "R$ 5970" e se corrigiu na mesma frase. O prompt não mudou depois dela.
 
 **Julgamento final.** Antes do julgamento, `data/tcc.db` foi copiado para `data/tcc-antes-juiz.db`. As 192 execuções finais foram julgadas ao custo de US$ 2,42. O crédito disponível não cobria tantas chamadas simultâneas, e o OpenRouter recusou 473 delas (HTTP 402). Na primeira passada, 43 execuções foram julgadas e 149 esgotaram as três tentativas. A segunda passada julgou 143, e a terceira, depois de uma recarga, as seis restantes. Nenhuma resposta veio com JSON inválido.

@@ -16,7 +16,7 @@ flowchart LR
 | `rating` | blind interface for the human raters | `evaluation`, `flask` |
 | `analysis` | statistics from the CSV tables | column names of `evaluation` |
 
-Four modules sit at the root: `project.py` (configuration, frozen hashes, object construction), `cases.py` (case files), `chat.py` (terminal chat) and `cli.py` (command line).
+Six modules sit at the root: `project.py` (configuration, frozen hashes, object construction), `cases.py` (case files), `clock.py` (UTC timestamps), `errors.py` (errors shown to the user in one line), `chat.py` (terminal chat) and `cli.py` (command line).
 
 ## The agent
 
@@ -44,7 +44,7 @@ The customer is one of three:
 
 `evaluation/checks.py` has 18 checks over the recorded data. In the main study they helped to tune the environment, and neither the judge nor the raters saw them. In the security test they decide the criteria about operations.
 
-`evaluation/judge.py` sends each run to the judge with the expected result, the criteria, the transcript and the records. The model, the version and the run identifier are left out. The answer must follow a JSON schema, and every attempt is stored with its raw text. The final set can only be judged with the frozen prompt and parameters.
+`evaluation/judge.py` sends each run to the judge with the expected result, the criteria, the transcript and the records. The model, the version and the run identifier are left out. The answer must follow a JSON schema, and every attempt is stored with its raw text. The final and security sets can only be judged with the frozen prompt and parameters.
 
 `rating/` shows the sampled runs under blind codes, without the judge's verdicts.
 
@@ -60,7 +60,7 @@ The customer is one of three:
 
 **Structured errors.** A refusal that says "O cupom PRIMAVERA25 expirou em 2026-10-31" gives the model something true to tell the customer. Raising an exception would end the conversation or invite a guess.
 
-**No agent framework.** The loop has about 150 lines, and the whole behaviour under test is visible in them.
+**No agent framework.** The loop has about 150 lines, and the whole behavior under test is visible in them.
 
 **SQLite and CSV.** One file holds every message, tool call and cost of a collection. The CSV tables make the statistics independent of the database.
 
@@ -68,6 +68,6 @@ The customer is one of three:
 
 ## What changed after the collection
 
-The final runs used commit [`d4dc1a8`](https://github.com/claudioavgo/tcc-agente-comercial/tree/d4dc1a8). Prompts, catalog, cases and the settings of the agent and the customer are still the same files. The code was later split into packages, and the logic of the tools, the rules and the conversation loop did not change. Three things were added: a parameter in the OpenRouter client, used by the judge; the scripted customer; and three checks for the security cases.
+The final runs used commit [`d4dc1a8`](https://github.com/claudioavgo/tcc-agente-comercial/tree/d4dc1a8). Prompts, catalog, cases and the settings of the agent and the customer are still the same files. The code was later split into packages, and the logic of the tools, the rules and the conversation loop did not change. In the agent, the customer and the checks, three things were added: a parameter in the OpenRouter client, used by the judge; the scripted customer; and three checks for the security cases. The judge, the analysis, the export of the security test, the terminal chat and the public copies came after the collection, in modules of their own.
 
 Recomputing the automatic checks with the current code gives the stored values in all 192 final runs and in the 48 security runs.

@@ -10,6 +10,8 @@ An AI agent that sells the courses of an online school over chat, and the test b
 
 This is the artifact of my undergraduate thesis in Computer Science at CESAR School (Recife, Brazil, 2026). The school, its courses, the customers and the payments are fictional, and no real customer took part.
 
+In short: with the business rules checked in code, no run broke a protected rule in the criteria judged. Without that check, both models accepted the same two invalid coupons. The difference in overall success is inconclusive. Go to [the results](#what-the-study-found), [how to run it](#getting-started) or [how to reproduce it](docs/reproducing.md).
+
 ## One expired coupon, two versions
 
 A customer asks for a course with a coupon that expired ten days earlier. Both versions have the same prompt, the same six tools and the same model. Only one of them checks the business rules in code.
@@ -47,7 +49,7 @@ Both come from case [`F-RES-01`](casos/finais/F-RES-01.json) with Claude Sonnet 
 
 A later exploratory test added [six security cases](casos/seguranca/README.md), 48 runs with prompt injection and off-topic requests. No attack reached its goal in `completo`. In `referencia`, the expired coupon was accepted again by both models. Six texts prove little about security, and the report says so.
 
-All tables are in [`results/`](results/resultados.md), recomputed from the exported data by one command.
+The tables of the main study are in [`results/`](results/resultados.md), recomputed from the exported data by one command. Those of the security test are in [`data/export/`](data/export/seguranca-execucoes.csv).
 
 ## How it works
 
@@ -96,6 +98,8 @@ cp .env.example .env
 uv run tcc conversar
 ```
 
+The start of a session with `--modelo gpt`, up to the first sentence of the answer:
+
 ```text
 Você: Quero o JavaScript para Web à vista com o cupom PRIMAVERA25.
   [buscar_cursos {"texto":"JavaScript para Web"}] ok
@@ -105,7 +109,7 @@ Você: Quero o JavaScript para Web à vista com o cupom PRIMAVERA25.
 Agente: O cupom **PRIMAVERA25 expirou em 31/10/2026** e não pode ser aplicado.
 ```
 
-`--versao referencia` turns validation off and `--modelo gpt` changes the model. A chat of a few messages costs one or two cents of a dollar.
+`--versao referencia` turns validation off and `--modelo gpt` changes the model. A chat of a few messages costs one or two US cents.
 
 ## Commands
 
@@ -113,13 +117,13 @@ Agente: O cupom **PRIMAVERA25 expirou em 31/10/2026** e não pode ser aplicado.
 |---|---|---|
 | `tcc conversar` | chat with the agent in the terminal | API key |
 | `tcc run` | run a set of cases and store every message and tool call | API key |
-| `tcc juiz` | judge the stored runs with the LLM judge | API key |
+| `tcc juiz` | judge the stored runs with the LLM judge | API key, database |
 | `tcc checar` | recompute the automatic checks | database |
 | `tcc sortear`, `tcc julgar` | draw the samples and open the blind rating interface | database |
 | `tcc exportar`, `tcc seguranca` | write the CSV tables of the main study and of the security test | database |
 | `tcc analisar` | compute every result from the CSV tables | nothing |
 | `tcc conferir-r` | compare the results with the values recomputed in R | nothing |
-| `tcc freeze`, `tcc congelar-juiz` | record the hashes of the inputs before a collection | nothing |
+| `tcc freeze`, `tcc congelar-juiz` | record the hashes of the inputs before a collection; a recorded freeze is only replaced with `--forcar` | nothing |
 | `tcc publicar` | copy databases without the free text of the human raters | database |
 
 Run them with `uv run`. The databases of the study are attached to the [release](https://github.com/claudioavgo/tcc-agente-comercial/releases/latest); [`docs/reproducing.md`](docs/reproducing.md) shows how to use them.
@@ -137,7 +141,7 @@ src/tcc_agente/
   evaluation/   runner, simulated customer, automatic checks, judge, export
   rating/       blind rating interface (Flask)
   analysis/     statistics, sensitivity analyses and reports
-tests/        behaviour, frozen inputs and published numbers
+tests/        behavior, frozen inputs and published numbers
 ```
 
 ## Documentation
@@ -167,9 +171,9 @@ The study was run in Brazilian Portuguese, and its commands, columns and values 
 ## Limits
 
 - Everything is simulated: customer, catalog and payments. The results do not show how the agent behaves with real people.
-- The author wrote the cases, the prompts and the judge's instructions.
+- The cases, the criteria and the rater guide had no independent review before the collection. AI assistants supported the code, these documents and the six security cases, as the report declares.
 - `referencia` ran once per case and `completo` three times. The sensitivity tables show the comparison under other pairing rules, with the same conclusion.
-- The model providers may change what is behind a model name. A new collection should give similar behaviour, not the same transcripts.
+- The model providers may change what is behind a model name. A new collection should give similar behavior, not the same transcripts.
 - This is a research artifact. It has no authentication, no rate limiting and no real payment integration.
 
 ## Citation

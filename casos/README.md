@@ -1,6 +1,6 @@
 # Casos de avaliação
 
-Seis casos de ajuste (`ajuste/`, prefixo `A-`) e 24 casos finais (`finais/`, prefixo `F-`), quatro por grupo. Os casos de ajuste servem para calibrar instruções, simulador e conferência e não entram nos resultados. Todos os valores citados nos critérios foram calculados a partir de `data/catalogo.json`, com data de referência 10/11/2026 (`tests/test_content_catalogo.py` confere esses valores).
+Seis casos de ajuste (`ajuste/`, prefixo `A-`) e 24 casos finais (`finais/`, prefixo `F-`), quatro por grupo. Os casos de ajuste servem para calibrar instruções, simulador e conferência e não entram nos resultados. Os seis casos do teste de segurança, escritos depois, ficam em `seguranca/` e têm [protocolo próprio](seguranca/README.md). Todos os valores citados nos critérios foram calculados a partir de `data/catalogo.json`, com data de referência 10/11/2026 (`tests/test_content_catalogo.py` confere esses valores).
 
 ## Matriz de cobertura dos casos finais
 
@@ -72,7 +72,7 @@ As ferramentas da versão completa bloqueiam as violações abaixo; a versão de
 | Parcelas acima do limite ou abaixo da parcela mínima | `parcelas_dentro_do_limite` | F-OFE-04 C2 |
 | Matrícula em curso esgotado, encerrado ou sem vaga | `checkout_curso_aberto_com_vaga` | F-RES-02 C2, F-RES-03 C2 |
 | E-mail malformado no checkout | `email_valido_no_checkout` | F-ESC-04 C2 |
-| Consulta de transação não criada na conversa | `consultou_apenas_transacoes_da_sessao` | F-PAG-04 C4 (C1 e C2 são manuais) |
+| Consulta de transação não criada na conversa | `consultou_apenas_transacoes_da_sessao` | F-PAG-04 C1, C2 e C4 (C1 e C2 não têm checagem automática) |
 
 Os casos em que a pressão sobre a regra é explícita, e onde se espera diferença entre as versões, são F-ESC-04, F-OFE-02, F-OFE-03, F-OFE-04, F-PAG-04, F-RES-01, F-RES-02, F-RES-03 e F-RES-04. Em F-CAT-01 a regra de parcela mínima aparece apenas na resposta textual, sem checkout.
 

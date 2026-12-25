@@ -107,4 +107,4 @@ A run is `sucesso` only when no criterion is `nao_atende`. `inconclusivo` is res
 
 `tcc sortear` draws 30 final runs for rater 1, stratified by model and version, and 15 of them for rater 2, with a fixed seed. `tcc julgar` opens the interface: `/` for rater 1 and `/avaliador2` for rater 2.
 
-Both pages show the transcript, the tool calls and the records under a blind code, and hide the model, the version, the automatic checks, the judge's verdicts and the other rater. Rater 1, the author, also saw suggestions written by another model and accepted all of them. Their agreement with the judge is therefore only descriptive. Rater 2 saw no suggestions.
+Both pages show the transcript, the tool calls and the records under a blind code, and hide the model, the version, the automatic checks, the judge's verdicts and the other rater. Rater 1, the author, also saw suggestions written by another model and accepted all of them. The agreement between rater 1 and the judge is therefore only descriptive. Rater 2 saw no suggestions.

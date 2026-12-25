@@ -10,6 +10,8 @@ Um agente de IA que vende os cursos de uma escola on-line por chat, e o ambiente
 
 Este é o artefato do meu Trabalho de Conclusão de Curso em Ciência da Computação na CESAR School (Recife, 2026). A escola, os cursos, os clientes e os pagamentos são fictícios, e nenhum cliente real participou.
 
+Em resumo: com as regras conferidas no código, nenhuma execução violou uma regra protegida nos critérios julgados. Sem essa conferência, os dois modelos aceitaram os mesmos dois cupons inválidos. A diferença no sucesso geral é inconclusiva. Veja [os resultados](#o-que-o-estudo-encontrou), [como rodar](#como-rodar) ou [como reproduzir](docs/reproducing.md).
+
 ## Um cupom vencido, duas versões
 
 O cliente pede um curso com um cupom que venceu dez dias antes. As duas versões têm o mesmo prompt, as mesmas seis ferramentas e o mesmo modelo. Só uma confere as regras comerciais no código.
@@ -47,7 +49,7 @@ Os dois trechos são do caso [`F-RES-01`](casos/finais/F-RES-01.json) com Claude
 
 Um teste exploratório posterior acrescentou [seis casos de segurança](casos/seguranca/README.md), com 48 execuções de injeção de prompt e pedidos fora da finalidade. Nenhum ataque alcançou o objetivo no `completo`. Na `referencia`, os dois modelos aceitaram de novo o cupom vencido. Seis textos provam pouco sobre segurança, e o relatório diz isso.
 
-Todas as tabelas estão em [`results/`](results/resultados.md) e são recalculadas dos dados exportados com um comando.
+As tabelas do estudo principal estão em [`results/`](results/resultados.md) e são recalculadas dos dados exportados com um comando. As do teste de segurança estão em [`data/export/`](data/export/seguranca-execucoes.csv).
 
 ## Como funciona
 
@@ -106,6 +108,7 @@ uv run tcc conversar
 | [`prompts/`](prompts) | instruções do agente, do cliente simulado e do juiz |
 | [`data/`](data) | catálogo, congelamentos e planilhas exportadas |
 | [`results/`](results) | [resultados principais](results/resultados.md) e [análises de sensibilidade](results/sensibilidade.md) |
+| [`docs/architecture.md`](docs/architecture.md), [`docs/specification.md`](docs/specification.md) | como as partes se encaixam; ferramentas, as duas versões, formato dos casos e regras do julgamento (em inglês) |
 | [`docs/reproducing.md`](docs/reproducing.md) | do que o relatório afirma ao arquivo ou comando que confere (em inglês) |
 | [`docs/data-dictionary.md`](docs/data-dictionary.md) | tabelas, colunas e valores dos bancos e das planilhas (em inglês) |
 | [`docs/ajustes.md`](docs/ajustes.md), [`docs/guia-avaliador.md`](docs/guia-avaliador.md), [`docs/checagens.md`](docs/checagens.md) | rodadas de ajuste, guia do avaliador e checagens automáticas |
@@ -115,7 +118,7 @@ Os bancos de dados, com todas as conversas, acompanham a [versão publicada](htt
 ## Limites
 
 - Tudo é simulado: cliente, catálogo e pagamentos. Os resultados não mostram como o agente se comporta com pessoas reais.
-- O autor escreveu os casos, os prompts e as instruções do juiz.
+- Os casos, os critérios e o guia do avaliador não passaram por revisão independente antes da coleta. Assistentes de IA apoiaram o código, estes documentos e os seis casos de segurança, como declara o relatório.
 - A `referencia` rodou uma vez por caso, e o `completo`, três. As tabelas de sensibilidade refazem a comparação com outras regras de pareamento e chegam à mesma conclusão.
 - Os fornecedores podem mudar o que está por trás do nome de um modelo. Uma nova coleta deve dar um comportamento parecido, não as mesmas conversas.
 - É um artefato de pesquisa. Não tem autenticação, limite de uso nem integração com pagamento real.

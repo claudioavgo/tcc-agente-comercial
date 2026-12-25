@@ -14,7 +14,7 @@ uv run ruff format .
 ## Before you open a pull request
 
 - The tests pass. They include the hashes of the frozen inputs and the numbers of the report. If one of those fails, the change altered the study.
-- New behaviour has a test. No test calls a real model: `tests/engine_support.py` has a fake client.
+- New behavior has a test. No test calls a real model: `tests/engine_support.py` has a fake client.
 - Code and commit messages are in English. The commands, the case files and what the agent and the customer say are in Brazilian Portuguese, with full accents.
 - Names and structure explain the code, which has no comments.
 
